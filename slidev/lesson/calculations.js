@@ -26,8 +26,23 @@ export function correlate(input, weights, stride = 1) {
     window.reduce((sum, line, row) => sum + line.reduce((total, value, col) => total + value * weights[row][col], 0), 0))
 }
 
+export function correlationBreakdown(window, weights) {
+  const products = window.map((line, row) => line.map((value, col) => value * weights[row][col]))
+  const rowSums = products.map(line => line.reduce((sum, value) => sum + value, 0))
+  return { products, rowSums, value: rowSums.reduce((sum, value) => sum + value, 0) }
+}
+
 export function maxPool(input) {
   return scanWindows(input, 2, 2, 2, window => Math.max(...window.flat()))
+}
+
+export function splitAppleFrames(mode) {
+  const [train, validation, test] = mode === 'apple'
+    ? [['A1', 'A2', 'B1', 'B2'], ['C1', 'C2'], ['D1', 'D2']]
+    : [['A1', 'B1', 'C1', 'D1'], ['A2', 'B2'], ['C2', 'D2']]
+  const groupsBySplit = [train, validation, test].map(frames => new Set(frames.map(frame => frame[0])))
+  const shared = ['A', 'B', 'C', 'D'].filter(group => groupsBySplit.filter(groups => groups.has(group)).length > 1)
+  return { train, validation, test, shared }
 }
 
 export const training = { input: 2, target: 4, initialWeight: 0.5, rate: 0.1 }

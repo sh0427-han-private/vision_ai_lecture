@@ -1,12 +1,24 @@
-@import '@fontsource-variable/noto-sans-kr';
+@font-face {
+  font-family: 'Lecture Pretendard';
+  src: url('/redesign-fonts/PretendardVariable.woff2') format('woff2');
+  font-weight: 45 920;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lecture STIX Two Math';
+  src: url('/redesign-fonts/STIXTwoMath-Regular.woff2') format('woff2');
+  font-display: swap;
+}
 
 :root {
-  --lecture-ink: #111827;
-  --lecture-muted: #536b78;
-  --lecture-accent: #245f64;
-  --lecture-line: #c7d8de;
-  --lecture-surface: #f3f8fa;
-  --lecture-font: Inter, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', 'Noto Sans KR Variable', sans-serif;
+  --lecture-ink: #142a47;
+  --lecture-muted: #334963;
+  --lecture-blue: #15599c;
+  --lecture-accent: #145d62;
+  --lecture-line: #c8d9ee;
+  --lecture-surface: #f5f9fe;
+  --lecture-font: 'Lecture Pretendard', 'Malgun Gothic', sans-serif;
   font-family: var(--lecture-font);
 }
 
@@ -20,30 +32,41 @@
 }
 
 .slidev-layout.lecture :is(h1, h2, h3, p, figure) { margin: 0; padding: 0; }
-.slidev-layout.lecture h1 { color: inherit; font-size: 26.5px; line-height: 1.3; font-weight: 700; letter-spacing: -.04em; }
-.slidev-layout.lecture h2 { font-size: 17px; color: #245b6a; font-weight: 730; letter-spacing: -.025em; }
+.slidev-layout.lecture :is(h1, h2, h3, p, figcaption, button, select, label, summary, td, th, a, li, svg text) { letter-spacing: -1pt; }
+.slidev-layout.lecture h1 { color: var(--lecture-ink); font-size: 32.67px; line-height: 1.15; font-weight: 700; }
+.slidev-layout.lecture h2 { font-size: 17px; color: var(--lecture-ink); font-weight: 700; }
+.slidev-layout.lecture math { font-family: 'Lecture STIX Two Math', math; }
 .slidev-layout.lecture :is(p, figcaption) { line-height: 1.4; }
 .slidev-layout.lecture figcaption { margin-top: 6px; color: var(--lecture-muted); font-size: 13px; }
 
 .lecture-cover {
   display: grid;
-  width: 100%;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
   height: 100%;
-  place-items: center;
-  padding-bottom: 50px;
-  background: #f0f8f5;
+  align-items: center;
+  padding: 36px 44px 20px;
+  background: #fff;
 }
-.slidev-layout.lecture .lecture-cover h1 { font-size: 58px; color: #183f39; font-weight: 800; line-height: 1.15; }
+.slidev-layout.lecture .lecture-cover h1 { font-size: 55px; font-weight: 750; }
+.slidev-layout.lecture .lecture-cover p { margin-top: 14px; color: var(--lecture-muted); font-size: 20px; opacity: 1; }
+.lecture-cover ol { margin: 0; padding: 0; list-style: none; }
+.lecture-cover nav li { margin: 0; }
+.lecture-cover nav a { display: flex; justify-content: space-between; gap: 12px; padding: 11px 15px; border-bottom: 1px solid var(--lecture-line); color: var(--lecture-ink); font-size: 17px; }
+.lecture-cover nav a:hover { background: var(--lecture-surface); color: var(--lecture-blue); }
+.lecture-cover nav a span:last-child { color: var(--lecture-muted); white-space: nowrap; }
+.lecture-cover .course-start { display: inline-flex; gap: 12px; margin-top: 30px; padding: 9px 14px; border-radius: 6px; background: var(--lecture-blue); color: #fff; font-weight: 700; }
 
-.lecture-slide { display: flex; flex-direction: column; justify-content: center; gap: 11px; height: 100%; padding: 43px 57px; }
+.lecture-slide { display: flex; flex-direction: column; gap: 14px; height: 100%; padding: 36px 44px 20px; }
 .lecture-header, .lecture-body, .lecture-footer { flex: none; }
-.slidev-layout.lecture .lecture-lead { margin-top: 4px; color: #64748b; opacity: 1; font-size: 14px; }
-.lecture-body { display: flex; flex-direction: column; gap: 11px; }
-.lecture-footer { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; color: var(--lecture-muted); font-size: 11px; }
-.lecture-footer > :last-child { font-variant-numeric: tabular-nums; color: #64748b; }
+.slidev-layout.lecture .lecture-topic { margin-bottom: 5px; color: var(--lecture-blue); font-size: 13px; font-weight: 700; }
+.slidev-layout.lecture .lecture-lead { margin-top: 7px; color: var(--lecture-muted); opacity: 1; font-size: 16px; line-height: 1.38; }
+.lecture-body { display: flex; flex-direction: column; flex: 1; justify-content: safe center; gap: 11px; }
+.lecture-footer { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding-top: 7px; border-top: 1px solid #bddbdc; color: var(--lecture-accent); font-size: 13px; font-weight: 650; }
+.lecture-footer > :last-child { font-variant-numeric: tabular-nums; color: var(--lecture-muted); }
 
 .concept-cards { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 14px; }
-.concept-card { position: relative; padding: 11px 13px; background: #f6f9fa; border-top: 2px solid #a6bfc6; }
+.concept-card { position: relative; padding: 13px 15px; background: var(--lecture-surface); border: 1px solid var(--lecture-line); border-radius: 8px; }
 .concept-card p { margin-top: 4px !important; color: var(--lecture-muted); font-size: 14px; }
 .concept-flow { gap: 26px; align-items: stretch; }
 .concept-flow .flow-arrow { position: absolute; right: -23px; top: 50%; transform: translateY(-50%); color: var(--lecture-accent); font-size: 23px; }
@@ -56,8 +79,6 @@
 .opening-flow figure .apple-view { height: 120px; background: #eceff0; }
 .opening-process { display: grid; place-content: center; gap: 4px; height: 120px; padding: 10px; background: #eaf6f1; border: 1px solid #83b6a8; font-size: 14px; }
 .opening-process strong { color: #1f7365; font-size: 17px; }
-.presenter-line { font-size: 14px; font-weight: 700; color: #28685e; }
-.slidev-layout.lecture .presenter-line { margin-bottom: 5px; }
 .opening-examples .concept-card { border-top: 0; border-left: 2px solid #83b6a8; padding: 6px 10px; background: #f2f8f5; }
 .slidev-layout.lecture .opening-examples h2 { margin-bottom: 3px; font-size: 14px; }
 .opening-examples .concept-card p { margin-top: 1px !important; font-size: 13px; }
@@ -69,11 +90,14 @@
 .task-panel strong { color: #245b6a; font-size: 15px; }
 .task-panel .task-question { color: var(--lecture-muted); font-size: 12px; }
 .task-panel .task-answer { color: #245b6a; font-size: 13px; font-weight: 700; }
-.result-panel, .equation-panel { padding: 8px 12px; border-left: 2px solid var(--lecture-accent); background: var(--lecture-surface); color: var(--lecture-ink); }
+.task-challenge { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 22px; }
+.task-challenge figure .apple-view { height: 200px; border-radius: 8px; background: var(--lecture-surface); }
+.task-challenge .result-panel { margin-top: 13px; font-size: 15px; }
+.result-panel, .equation-panel { padding: 8px 12px; border-left: 3px solid var(--lecture-blue); background: #eef5fd; color: var(--lecture-ink); }
 .result-panel { font-size: 13px; }
 .result-panel p { margin-top: 3px !important; color: var(--lecture-accent); }
 .equation-panel { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
-.equation-panel span { font-family: ui-monospace, monospace; font-size: 17px; }
+.equation-panel span { font-family: 'Lecture STIX Two Math', var(--lecture-font); font-size: 17px; }
 
 .lecture-interaction { color: var(--lecture-ink); }
 .control-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; font-size: 14px; }
@@ -83,6 +107,7 @@
 .control-row button[aria-pressed='true'], .control-row button:hover { color: white; background: var(--lecture-accent); }
 .control-row button:disabled { opacity: .5; }
 .lecture-interaction :focus-visible { outline: 3px solid #b65e1e; outline-offset: 2px; }
+.lecture-cover :focus-visible { outline: 3px solid var(--lecture-blue); outline-offset: 3px; }
 .slidev-layout.lecture .lab-note { margin-top: 7px; color: var(--lecture-muted); font-size: 14px; }
 
 .pixel-lab { display: grid; grid-template-columns: 1fr 1.55fr; align-items: center; gap: 14px; }
@@ -96,7 +121,7 @@
 .gray-pair h2 { margin-bottom: 6px !important; font-size: 17px !important; }
 .matrix { display: grid; justify-content: start; gap: 3px; }
 .matrix-row { display: flex; gap: 3px; }
-.matrix-cell { display: grid; place-items: center; width: 39px; height: 34px; border: 1px solid var(--lecture-line); border-radius: 4px; background: #f1f6f4; font-family: ui-monospace, monospace !important; font-size: 16px !important; }
+.matrix-cell { display: grid; place-items: center; width: 39px; height: 34px; border: 1px solid var(--lecture-line); border-radius: 4px; background: #f5f9fe; font-family: var(--lecture-font) !important; font-variant-numeric: tabular-nums; font-size: 16px !important; }
 button.matrix-cell:hover, .matrix-cell.selected { background: #c5ece0; border-color: #298a78; font-weight: 780; }
 .gray-pair .matrix-cell { width: 33px; height: 27px; border-radius: 2px; font-size: 12px !important; }
 .lecture-interaction input[type='range'] { accent-color: #227a6a; }
@@ -221,3 +246,11 @@ button.matrix-cell:hover, .matrix-cell.selected { background: #c5ece0; border-co
 .confusion-table .false-result { background: #faeedb; }
 .confusion-table caption { margin-bottom: 8px; color: var(--lecture-muted); }
 .confusion-table strong { display: block; font-size: 29px; }
+
+.split-lab { display: grid; gap: 16px; }
+.split-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+.split-columns ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 0; margin: 10px 0 0; list-style: none; }
+.split-columns li { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin: 0; padding: 6px 9px; border: 1px solid var(--lecture-line); border-radius: 4px; background: #fff; font-weight: 700; }
+.split-columns li span { color: var(--lecture-muted); font-size: 12px; font-weight: 450; }
+.split-columns .shared-frame { border: 2px solid #9b5f20; background: #fff6e8; }
+.slidev-layout.lecture .split-lab .result-panel { padding: 8px 12px; font-size: 15px; }

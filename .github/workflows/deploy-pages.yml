@@ -8,6 +8,7 @@ on:
     paths:
       - 'slidev/**'
       - 'docs/**'
+      - 'scripts/write-slidev-entrypoints.mjs'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
 
@@ -42,18 +43,20 @@ jobs:
           npm test
           npm run build
 
-      - name: Stage both lecture formats
+      - name: Stage the interactive deck and preserve existing links
         run: |
-          mkdir -p docs/slidev
-          cp -R slidev/dist/. docs/slidev/
-          test -s docs/index.html
-          test -s docs/slidev/index.html
+          mkdir -p .pages/slidev
+          cp -R docs/. .pages/
+          cp -R slidev/dist/. .pages/slidev/
+          node scripts/write-slidev-entrypoints.mjs .pages
+          test -s .pages/index.html
+          test -s .pages/slidev/index.html
 
       - name: Upload docs artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
         with:
-          path: ./docs
+          path: ./.pages
 
   deploy:
     if: github.event_name != 'pull_request'

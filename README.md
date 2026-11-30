@@ -1,30 +1,22 @@
 # Vision AI 기초강의
 
-사진의 Pixel부터 CNN·학습·독립 평가까지 연결하는 초급 강의입니다. 승인 구성은 **Intro13 + Course42 = 55장 / 120분**입니다. 학생이 AI와 프로젝트를 진행할 때 Task·Label·데이터·평가 기준을 설명할 수 있는 기초를 목표로 합니다.
+사진의 픽셀부터 합성곱 신경망, 학습, 독립 평가까지 사과 검사 사례로 연결하는 입문 강의입니다. 표지와 본문 55장으로 구성된 120분 과정에서 학생은 결과를 예측하고 슬라이드 안에서 입력을 바꿔 확인합니다.
 
-[공개 강의](https://sh0427-han-private.github.io/vision_ai_lecture/) · [승인 스토리보드](planning/SLIDE_STORYBOARD.md) · [운영안](TWO_HOUR_LECTURE_PLAN.md) · [제작·검수 현황](automation/PROGRESS.md) · [Slidev 덱](slidev/README.md)
+[공개 강의](https://sh0427-han-private.github.io/vision_ai_lecture/) · [7개 단원과 120분 시간표](planning/LECTURE_REDESIGN_STORYBOARD.md) · [Slidev 실행 안내](slidev/README.md) · [장별 출처](slidev/SOURCES.md)
 
-이 개편은 별도 작업 브랜치에서 진행합니다. **작업 브랜치의 구현과 현재 공개 Pages 버전은 다를 수 있습니다.** 최종 검수 후에도 main 병합과 공개 배포에는 사용자 승인이 필요합니다.
+## 슬라이드에서 해볼 실습
 
-| 구간 | 슬라이드 | 분 | 내용 |
-|---|---|---:|---|
-| A | P01–13 | 26 | Vision AI 개관, Pixel·RGB·영상, 시각적 변화 |
-| B | P14–18 | 10 | Task·Label, Rule-based와 데이터 학습 |
-| C | P19–27 | 23 | CNN 필요성·전체 구조, 퍼셉트론·AND/XOR·비선형성 |
-| D | P28–36 | 22 | Kernel·Feature Map·채널·Stride·Padding·Pooling |
-| E | P37–40 | 9 | Dataset·Train/Validation/Test·Group Split·증강 |
-| F | P41–47 | 15 | Loss·Gradient·CNN Training·전이학습 |
-| G | P48–52 | 10 | Threshold·혼동행렬·Precision/Recall·IoU |
-| H | P53–55 | 5 | 같은 사과 사례로 전체 원리 복습 |
+- P05·P06·P09에서 밝기, RGB 위치, 해상도를 바꿔 픽셀을 비교합니다.
+- P18에서 결함의 면적을 구할 수 있는 정답 형식을 고릅니다. P23·P27에서 결정 경계와 예측을 비교합니다.
+- P30에서 픽셀 밝기를 조절해 특징 맵을 읽습니다. P32–P34에서 이동 간격, 패딩, 풀링의 영향을 확인합니다.
+- P39·P41·P48에서 사진 분할, 학습 단계, 불량 임계값에 따라 결과가 달라지는 것을 확인합니다.
 
-`docs/index.html`의 **Vision AI 기초** 표지에서 시작합니다. 표지의 화살표, 오른쪽 방향키 또는 스페이스바로 Intro 1장에 들어갑니다. 본문은 목차와 이전/다음 버튼으로 탐색할 수 있으며, 제목과 번호는 [Manifest](docs/two_hour_manifest.json)와 [Outline](docs/lecture_outline.js)을 기준으로 합니다.
+강사와 학생은 같은 슬라이드 링크를 사용합니다. Pages 빌드에서는 기존 Intro·Course·학습 보기 링크를 새 덱의 대응 장으로 연결합니다. 기존 HTML 소스와 검증 도구는 이전 자료의 검수 및 링크 대조에 사용합니다.
 
-관련 개념 안에 흑백·RGB Pixel, 해상도, AND/XOR 경계, Gradient Descent, 임계값 실습을 배치합니다. 별도 Lab·외부 CDN을 요구하지 않습니다. 같은 사과 사진·로컬 CNN 구조를 재사용하며, 실제 Feature Map과 교육용 수치 예제를 구분합니다.
+## 개발과 검증
 
-참고 노트: [Vision AI 입문](lectures/01_intro/README.md), [AI 기초](lectures/02_ai_basics/README.md), [Vision AI](lectures/03_vision_ai/README.md). 노트의 과거 번호보다 현재 Manifest와 승인 스토리보드를 우선합니다.
+개발 전 [AGENTS.md](AGENTS.md), [PROJECT_GUIDE.md](PROJECT_GUIDE.md), [HTML_DESIGN_RULES.md](HTML_DESIGN_RULES.md)를 확인합니다. Slidev 폴더의 `npm test`로 장 번호와 실습 계산을 검증하고, `npm run build`로 정적 덱을 만듭니다. `python scripts/verify_curriculum_overhaul.py`는 기존 HTML 소스를 검증합니다.
 
-이미지·Figure의 실제 사용 출처와 생성 이력은 [assets/SOURCES.md](assets/SOURCES.md)에 기록합니다. 정밀 수식·Tensor·Kernel은 자체 SVG/HTML로 검산하고, 외부 Figure를 사용한 슬라이드에는 원문 출처를 표시합니다.
+[강의 참고 노트](lectures/01_intro/README.md) · [이미지·그림 출처와 생성 이력](assets/SOURCES.md)
 
-개발 전 [AGENTS.md](AGENTS.md), [PROJECT_GUIDE.md](PROJECT_GUIDE.md), [HTML_DESIGN_RULES.md](HTML_DESIGN_RULES.md)를 확인합니다. 최종 정적 검증은 `python scripts/verify_curriculum_overhaul.py`, 브라우저 검증은 `scripts/verify_learning_routes.py`, `scripts/verify_intro_pixel_interactive.py`, `scripts/audit_visual_slides.py`를 사용합니다. 서버의 docs 루트를 `AUDIT_BASE_URL`로 지정하며 Playwright와 Chromium이 필요합니다.
-
-120분은 계획된 배분입니다. 실제 강의 리허설·초보 수강생 피드백·공개 배포 검증은 실제 수행한 경우에만 완료로 기록합니다.
+작업 브랜치와 공개 Pages의 내용은 배포 시점에 따라 다를 수 있습니다. main 병합과 공개 배포에는 사용자 승인이 필요합니다. 120분 배분은 리허설에서 실제 시간을 기록해 조정합니다.

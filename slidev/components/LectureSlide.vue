@@ -1,11 +1,15 @@
 <script setup>
-defineProps({ number: String, concept: String, title: String, lead: String, foot: String })
+import { computed } from 'vue'
+import { courseUnits } from '../lesson/course.js'
+
+const props = defineProps({ number: String, concept: String, title: String, lead: String, foot: String })
+const unit = computed(() => courseUnits.find(({ last }) => Number(props.number.slice(1)) <= last))
 </script>
 
 <template>
   <article class="lecture-slide" :data-concept="concept" :data-lecture-number="number">
     <header class="lecture-header">
-      <p v-if="concept === 'start'" class="presenter-line">안녕하세요. 저는 Vision AI를 하는 사람입니다.</p>
+      <p class="lecture-topic">{{ unit?.name }}</p>
       <h1>{{ title }}</h1>
       <p v-if="lead" class="lecture-lead">{{ lead }}</p>
     </header>

@@ -7,6 +7,10 @@
 3. 수정 대상 HTML/CSS와 바로 앞뒤 슬라이드
 4. 관련 asset 및 `assets/SOURCES.md`
 
+## 강의자료 디자인 템플릿
+
+강의자료를 새로 만들거나 개편할 때는 [Design Template Library](https://github.com/sh0427-han/design-template-library)를 참고합니다. [강의 제작·수정 가이드](https://github.com/sh0427-han/design-template-library/blob/main/docs/REFERENCE_REUSE_WORKFLOW.md)에서 시작해 학습 목표에 맞는 패턴을 고르고, 해당 HTML/CSS 원본과 브라우저 검수 기준을 확인합니다.
+
 ## Core Rules
 
 - 대상은 Vision AI를 처음 접하는 비전공자입니다.

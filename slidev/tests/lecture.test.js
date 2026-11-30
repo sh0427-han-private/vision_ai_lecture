@@ -2,16 +2,16 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import {
-  addPadding, adjustBrightness, appleBoxes, convolutionInput, correlate, edgeKernel,
+  addPadding, adjustBrightness, appleBoxes, convolutionInput, correlate, correlationBreakdown, crop, edgeKernel,
   evaluate, logic, luma, maxPool, nextWeight, overlap, paddingInput, poolInput, regression, sumKernel,
 } from '../lesson/calculations.js'
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8')
 
-test('56-slide order, titles, unique identities and 120 minutes match the HTML manifest', () => {
+test('the interactive deck preserves 56 addresses and the HTML manifest concept IDs', () => {
   const manifest = JSON.parse(read('../../docs/two_hour_manifest.json'))
   const entry = read('../slides.md')
-  assert.equal((entry.match(/data-lecture-number="cover"/g) ?? []).length, 1)
+  assert.match(entry, /<CourseContents\s*\/>/)
   const imports = [...entry.matchAll(/^src: \.\/units\/([A-H]\.md)$/gm)].map(match => match[1])
   assert.deepEqual(imports, [...'ABCDEFGH'].map(letter => `${letter}.md`))
   let nextSlide = 0
@@ -25,7 +25,7 @@ test('56-slide order, titles, unique identities and 120 minutes match the HTML m
       const expected = entries[nextSlide++]
       assert.equal(number, `P${String(nextSlide).padStart(2, '0')}`)
       assert.equal(concept, expected.concept)
-      assert.equal(JSON.parse(title), expected.title)
+      assert.ok(JSON.parse(title).trim())
       assert.ok(unit.includes(`number="${number}" concept="${concept}"`))
     }
   }
@@ -34,12 +34,62 @@ test('56-slide order, titles, unique identities and 120 minutes match the HTML m
   assert.equal(manifest.blocks.reduce((sum, block) => sum + block.minutes, 0), 120)
 })
 
+test('staged Pages links land on the matching Slidev slides', async () => {
+  const { legacySlide } = await import('../../scripts/write-slidev-entrypoints.mjs')
+  assert.equal(legacySlide({ first: 2, count: 13 }, '#slide-last'), 14)
+  assert.equal(legacySlide({ first: 15, count: 42 }, '#slide-21'), 35)
+  assert.equal(legacySlide({ first: 15, count: 42 }, '#slide-99'), 56)
+  assert.equal(legacySlide({ first: 15, count: 42 }, '#slide-0'), 15)
+  assert.equal(legacySlide({ first: 1, hashFirst: 2, count: 13 }, ''), 1)
+  assert.equal(legacySlide({ first: 1, hashFirst: 2, count: 13 }, '#slide-7'), 8)
+  assert.equal(legacySlide({ first: 1, concepts: { 'split-check': 40 } }, '#ref-split-check'), 40)
+  assert.equal(legacySlide({ first: 1, concepts: {} }, '#ref-unknown'), 1)
+  assert.equal(legacySlide({ first: 1, concepts: {} }, '#ref-__proto__'), 1)
+})
+
+test('the seven published course units cover every slide and total 120 minutes', async () => {
+  const { courseUnits } = await import('../lesson/course.js')
+  assert.equal(courseUnits.length, 7)
+  assert.equal(courseUnits.reduce((sum, unit) => sum + unit.minutes, 0), 120)
+  let first = 1
+  for (const unit of courseUnits) {
+    assert.equal(unit.first, first)
+    assert.ok(unit.last >= first)
+    first = unit.last + 1
+  }
+  assert.equal(first, 56)
+})
+
+test('splitting by apple keeps every frame while removing overlap between datasets', async () => {
+  const { splitAppleFrames } = await import('../lesson/calculations.js')
+  assert.equal(typeof splitAppleFrames, 'function')
+  const byFrame = splitAppleFrames('frame')
+  const byApple = splitAppleFrames('apple')
+  assert.deepEqual(byFrame.shared, ['A', 'B', 'C', 'D'])
+  assert.deepEqual(byApple, { train: ['A1', 'A2', 'B1', 'B2'], validation: ['C1', 'C2'], test: ['D1', 'D2'], shared: [] })
+  for (const { train, validation, test } of [byFrame, byApple]) {
+    assert.deepEqual([train.length, validation.length, test.length], [4, 2, 2])
+    assert.deepEqual([...train, ...validation, ...test].sort(), ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'D1', 'D2'])
+  }
+})
+
 test('convolution, stride, padding and pooling produce the approved teaching arrays', () => {
   assert.deepEqual(correlate(convolutionInput, edgeKernel), [[-6, 12, 16], [-6, 8, 15], [-4, 2, 7]])
   assert.deepEqual(correlate(convolutionInput, edgeKernel, 2), [[-6, 16], [-4, 7]])
   assert.deepEqual(correlate(paddingInput, sumKernel), [[45]])
   assert.deepEqual(correlate(addPadding(paddingInput, 1), sumKernel), [[12, 21, 16], [27, 45, 33], [24, 39, 28]])
   assert.deepEqual(maxPool(poolInput), [[6, 4], [7, 9]])
+})
+
+test('the convolution walkthrough shows all nine signed products before adding them', () => {
+  const first = correlationBreakdown(crop(convolutionInput, 0, 0, 3), edgeKernel)
+  assert.deepEqual(first.products, [[1, 0, -3], [4, 0, -6], [7, 0, -9]])
+  assert.deepEqual(first.rowSums, [-2, -2, -2])
+  assert.equal(first.value, -6)
+
+  const right = correlationBreakdown(crop(convolutionInput, 0, 1, 3), edgeKernel)
+  assert.deepEqual(right.rowSums, [2, 4, 6])
+  assert.equal(right.value, 12)
 })
 
 test('grayscale and light clipping preserve the original image math', () => {

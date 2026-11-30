@@ -2,10 +2,10 @@
 layout: lecture
 lectureNumber: P19
 concept: cnn-why
-title: "왜 CNN인가? · 사과의 작은 특징 반복 탐색"
+title: "작은 무늬가 어디에 있어도 찾아야 합니다"
 ---
 
-<LectureSlide number="P19" concept="cnn-why" title="왜 CNN인가? · 사과의 작은 특징 반복 탐색" lead="작은 반점이 사진의 왼쪽이나 오른쪽에 있어도 같은 종류의 작은 패턴을 찾아야 합니다." foot="같은 작은 가중치 세트를 여러 위치에 사용합니다.">
+<LectureSlide number="P19" concept="cnn-why" title="작은 무늬가 어디에 있어도 찾아야 합니다" lead="사과 표면의 반점은 한 곳에만 생기지 않습니다. 여러 위치를 같은 방식으로 살펴보면 공통 모양을 찾을 수 있습니다." foot="합성곱 신경망은 여러 위치에서 같은 커널을 사용합니다.">
 <AppleComparisons :cases="[[&quot;왼쪽으로 이동&quot;,&quot;같은 사진의 위치를 이동한 실습용 예시&quot;,{}],[&quot;기준 위치&quot;,&quot;같은 표면 패턴&quot;,{}],[&quot;오른쪽으로 이동&quot;,&quot;동일한 필터를 다시 사용&quot;,{}]]" frame />
 <p class="featured-stat">작은 영역을 계산 → 창을 이동 → 같은 계산을 반복</p>
 </LectureSlide>
@@ -21,10 +21,10 @@ title: "왜 CNN인가? · 사과의 작은 특징 반복 탐색"
 layout: lecture
 lectureNumber: P20
 concept: cnn-overview
-title: "CNN Architecture 전체 그림 · 사과 판정까지"
+title: "합성곱 신경망은 특징을 모아 예측합니다"
 ---
 
-<LectureSlide number="P20" concept="cnn-overview" title="CNN Architecture 전체 그림 · 사과 판정까지" lead="사과 사진이 특징값을 거쳐 정상·불량 점수로 바뀌는 전체 구조입니다." foot="이 그림은 강의용 가상 모델입니다.">
+<LectureSlide number="P20" concept="cnn-overview" title="합성곱 신경망은 특징을 모아 예측합니다" lead="사진에서 특징을 뽑는 단계와 그 특징으로 답을 내는 단계를 그림에서 따라가 보세요." foot="합성곱 신경망(Convolutional Neural Network, CNN)은 사진의 주변 픽셀을 함께 계산합니다.">
 <NetworkDiagram />
 </LectureSlide>
 
@@ -40,10 +40,10 @@ P28은 Conv A 같은 층 안의 한 위치를 확대합니다. P35는 별도 모
 layout: lecture
 lectureNumber: P21
 concept: perceptron
-title: "퍼셉트론 · 하나의 W와 b로 판정"
+title: "입력에 가중치를 곱해 판단 점수를 만듭니다"
 ---
 
-<LectureSlide number="P21" concept="perceptron" title="퍼셉트론 · 하나의 W와 b로 판정" lead="두 입력에 같은 가중치 W를 쓰면, 값을 모아 더한 뒤 편향 b로 판정 기준을 조정할 수 있습니다." foot="한 장의 입문 예제입니다. 일반 퍼셉트론은 입력별로 다른 가중치를 쓸 수 있습니다.">
+<LectureSlide number="P21" concept="perceptron" title="입력에 가중치를 곱해 판단 점수를 만듭니다" lead="퍼셉트론(Perceptron)은 입력의 가중합에 편향을 더해 점수를 만든 뒤 기준을 적용합니다." foot="여러 입력이 있을 때는 입력마다 곱할 가중치가 있습니다.">
 <ConceptCards :items="[[&quot;입력 둘&quot;,&quot;두 값을 작은 숫자로 둡니다.&quot;,&quot;x₁, x₂&quot;],[&quot;가중합&quot;,&quot;공유한 W로 입력을 곱한 뒤 b를 더합니다.&quot;,&quot;z = W(x₁+x₂)+b&quot;],[&quot;판정&quot;,&quot;z가 0 이상이면 1, 작으면 0&quot;,&quot;0 또는 1&quot;]]" flow />
 </LectureSlide>
 
@@ -58,10 +58,10 @@ title: "퍼셉트론 · 하나의 W와 b로 판정"
 layout: lecture
 lectureNumber: P22
 concept: and-rule
-title: "AND Gate · 두 입력이 모두 1일 때"
+title: "AND의 정답은 두 입력이 모두 1일 때입니다"
 ---
 
-<LectureSlide number="P22" concept="and-rule" title="AND Gate · 두 입력이 모두 1일 때" lead="두 입력의 값이 모두 1인 경우에만 정답이 1입니다." foot="네 점을 좌표에 찍으면 어떤 점을 분리해야 하는지 볼 수 있습니다.">
+<LectureSlide number="P22" concept="and-rule" title="AND의 정답은 두 입력이 모두 1일 때입니다" lead="네 입력 조합을 표에서 찾고 좌표 그림과 대조하세요." foot="AND의 두 부류는 직선 하나로 나눌 수 있습니다.">
 <LogicGate kind="and" />
 </LectureSlide>
 
@@ -76,10 +76,10 @@ title: "AND Gate · 두 입력이 모두 1일 때"
 layout: lecture
 lectureNumber: P23
 concept: and-gate
-title: "AND Gate · Weight와 Bias로 직선 이동"
+title: "직선을 움직여 AND의 정답을 맞춰봅니다"
 ---
 
-<LectureSlide number="P23" concept="and-gate" title="AND Gate · Weight와 Bias로 직선 이동" lead="직선 하나로 (1,1)과 나머지 세 점을 나눌 수 있습니다." foot="여기서는 z = W x₁ + x₂ + b의 부호를 사용합니다.">
+<LectureSlide number="P23" concept="and-gate" title="직선을 움직여 AND의 정답을 맞춰봅니다" lead="가중치와 편향을 바꿔 네 점의 예측을 비교하세요. 어느 설정에서 정답과 모두 일치할까요?" foot="여기서는 결정 경계를 탐색합니다. 가중치가 자동으로 학습되는 실습은 뒤에서 다룹니다.">
 <LogicGate kind="and" interactive />
 </LectureSlide>
 
@@ -94,10 +94,10 @@ title: "AND Gate · Weight와 Bias로 직선 이동"
 layout: lecture
 lectureNumber: P24
 concept: xor-rule
-title: "XOR Gate · 입력이 다를 때만 1"
+title: "XOR의 정답은 두 입력이 다를 때입니다"
 ---
 
-<LectureSlide number="P24" concept="xor-rule" title="XOR Gate · 입력이 다를 때만 1" lead="입력이 서로 다를 때만 정답이 1입니다. 좌표 그림에서는 같은 정답이 대각선에 놓입니다." foot="XOR의 정답 두 집합 사이에 직선 하나를 그어 봅니다.">
+<LectureSlide number="P24" concept="xor-rule" title="XOR의 정답은 두 입력이 다를 때입니다" lead="네 점의 정답을 좌표에 놓으면 서로 같은 부류의 점이 대각선에 있습니다." foot="XOR은 직선 하나로 네 점의 정답을 모두 나눌 수 없습니다.">
 <LogicGate kind="xor" />
 </LectureSlide>
 
@@ -112,10 +112,10 @@ title: "XOR Gate · 입력이 다를 때만 1"
 layout: lecture
 lectureNumber: P25
 concept: nonlinear
-title: "비선형성 · 깊어져도 직선이면?"
+title: "직선 관계만 이어도 결과는 직선 관계입니다"
 ---
 
-<LectureSlide number="P25" concept="nonlinear" title="비선형성 · 깊어져도 직선이면?" lead="중간에 비선형 연산이 없으면, 가중합과 편향을 여러 번 적용해도 하나의 가중합과 편향으로 합칠 수 있습니다." foot="분류 점수에 문턱값 하나를 적용하면 경계는 직선 하나입니다.">
+<LectureSlide number="P25" concept="nonlinear" title="직선 관계만 이어도 결과는 직선 관계입니다" lead="입력에서 가중합과 편향을 여러 번 적용해도 하나의 가중합과 편향으로 합칠 수 있습니다." foot="선형층 사이에 비선형 연산을 넣으면 표현할 수 있는 관계가 달라집니다.">
 <ConceptCards :items="[[&quot;첫 층&quot;,&quot;입력을 한 번 변환&quot;,&quot;u = 2x + 1&quot;],[&quot;둘째 층&quot;,&quot;첫 층 출력을 다시 변환&quot;,&quot;v = 3u + 2&quot;],[&quot;한 번에 계산&quot;,&quot;두 식을 이어 하나의 식으로 표현&quot;,&quot;v = 6x + 5&quot;]]" flow />
 </LectureSlide>
 
@@ -131,10 +131,10 @@ title: "비선형성 · 깊어져도 직선이면?"
 layout: lecture
 lectureNumber: P26
 concept: relu
-title: "ReLU · 비선형성의 시작"
+title: "ReLU는 음수를 0으로 바꿉니다"
 ---
 
-<LectureSlide number="P26" concept="relu" title="ReLU · 비선형성의 시작" lead="ReLU는 음수를 0으로 놓고, 0 이상의 값은 그대로 통과시킵니다." foot="이 꺾이는 규칙 때문에 층들의 조합이 더 다양한 경계를 표현할 수 있습니다.">
+<LectureSlide number="P26" concept="relu" title="ReLU는 음수를 0으로 바꿉니다" lead="정류 선형 함수(Rectified Linear Unit, ReLU)에 음수, 0, 양수를 넣었을 때 나오는 값을 비교합니다." foot="0에서 기울기가 바뀌기 때문에 전체를 한 직선으로 나타낼 수 없습니다.">
 <ConceptCards :items="[[&quot;음수&quot;,&quot;0으로 바뀝니다.&quot;,&quot;−3 → 0&quot;],[&quot;0&quot;,&quot;그대로입니다.&quot;,&quot;0 → 0&quot;],[&quot;양수&quot;,&quot;그대로입니다.&quot;,&quot;2 → 2&quot;]]" />
 <p class="featured-stat">ReLU(t) = max(0, t)</p>
 </LectureSlide>
@@ -151,10 +151,10 @@ title: "ReLU · 비선형성의 시작"
 layout: lecture
 lectureNumber: P27
 concept: xor-gate
-title: "XOR · 선형층을 쌓아도 직선 하나"
+title: "XOR에 선형과 비선형 경계를 적용해봅니다"
 ---
 
-<LectureSlide number="P27" concept="xor-gate" title="XOR · 선형층을 쌓아도 직선 하나" lead="직선 하나로는 XOR를 나누기 어렵지만, 두 ReLU를 조합하면 두 경계 사이의 영역을 만들 수 있습니다." foot="ReLU(t) + ReLU(−t) = |t|입니다. 이 실습은 그 결과를 이용합니다.">
+<LectureSlide number="P27" concept="xor-gate" title="XOR에 선형과 비선형 경계를 적용해봅니다" lead="먼저 선형 설정에서 틀리는 점을 찾고, 비선형 예시를 켜서 표가 어떻게 바뀌는지 확인하세요." foot="이 실습의 곡절 있는 경계는 비선형 변환의 교육용 예시입니다.">
 <LogicGate kind="xor" interactive />
 </LectureSlide>
 
