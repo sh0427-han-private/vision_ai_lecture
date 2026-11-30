@@ -2,10 +2,10 @@
 layout: lecture
 lectureNumber: P37
 concept: dataset
-title: "데이터셋 · 어떤 사진으로 배우나"
+title: "운영 중 만날 조건을 사진에 담습니다"
 ---
 
-<LectureSlide number="P37" concept="dataset" title="데이터셋 · 어떤 사진으로 배우나" lead="데이터셋은 사진과 정답의 묶음입니다. 실전에서 마주칠 조건을 생각하며 수집해야 합니다." foot="어두운 사진이나 작은 결함을 빠뜨리면 모델이 그 상황에서 어떻게 판단하는지 알기 어렵습니다.">
+<LectureSlide number="P37" concept="dataset" title="운영 중 만날 조건을 사진에 담습니다" lead="정상 사과, 작은 결함, 다른 조명에서의 결함이 모두 데이터에 있는지 살펴봅니다." foot="촬영 조건뿐 아니라 같은 불량 기준을 일관되게 적용했는지도 확인합니다.">
 <AppleComparisons :cases="[[&quot;정상&quot;,&quot;정상 라벨&quot;,{&quot;normal&quot;:true}],[&quot;작은 결함&quot;,&quot;불량 라벨&quot;,{&quot;mode&quot;:&quot;mark&quot;}],[&quot;다른 조명&quot;,&quot;같은 불량 기준&quot;,{&quot;mode&quot;:&quot;mark&quot;,&quot;filter&quot;:&quot;brightness(.48)&quot;}]]" />
 </LectureSlide>
 
@@ -21,10 +21,10 @@ title: "데이터셋 · 어떤 사진으로 배우나"
 layout: lecture
 lectureNumber: P38
 concept: split
-title: "Train · Validation · Test"
+title: "학습·검증·테스트는 서로 다른 일을 합니다"
 ---
 
-<LectureSlide number="P38" concept="split" title="Train · Validation · Test" lead="학습 데이터로 가중치를 맞추고, 검증 데이터로 모델과 기준을 고릅니다. 테스트는 마지막에 결과를 확인합니다." foot="독립된 사과 그룹을 사용합니다. 700·150·150은 교육용 장수 예시입니다.">
+<LectureSlide number="P38" concept="split" title="학습·검증·테스트는 서로 다른 일을 합니다" lead="학습용은 가중치를 맞추고, 검증용은 모델과 기준을 고르는 데 씁니다. 테스트는 기준을 정한 뒤 확인합니다." foot="700·150·150장은 교육용 예시입니다. 같은 사과의 사진은 집합을 넘나들지 않게 합니다.">
 <ConceptCards :items="[[&quot;학습 · Train&quot;,&quot;가중치 갱신에 사용&quot;,&quot;700장&quot;],[&quot;검증 · Validation&quot;,&quot;모델 및 임계값 선택&quot;,&quot;150장&quot;],[&quot;테스트 · Test&quot;,&quot;기준을 고정한 뒤 최종 확인&quot;,&quot;150장&quot;]]" flow />
 </LectureSlide>
 
@@ -40,11 +40,11 @@ title: "Train · Validation · Test"
 layout: lecture
 lectureNumber: P39
 concept: leakage
-title: "Video Group Split · 데이터 누출 방지"
+title: "같은 사과의 사진을 한 집합에 모읍니다"
 ---
 
-<LectureSlide number="P39" concept="leakage" title="Video Group Split · 데이터 누출 방지" lead="같은 사과의 연속 프레임은 매우 비슷합니다. 낱장 무작위로 나누면 양쪽에 비슷한 사진이 포함될 수 있습니다." foot="새로운 사과에서도 맞는지 보려면 같은 사과를 모두 한 그룹으로 묶어 분할합니다.">
-<ConceptCards :items="[[&quot;낱장 분할&quot;,&quot;학습 A1·B1 / 테스트 A2·B2. A와 B가 두 집합에 모두 있습니다.&quot;,&quot;사과 A, B 중복&quot;],[&quot;그룹 분할&quot;,&quot;사과 A의 모든 프레임은 학습, 사과 B의 모든 프레임은 테스트에 둡니다.&quot;,&quot;사과 A | 사과 B&quot;]]" />
+<LectureSlide number="P39" concept="leakage" title="같은 사과의 사진을 한 집합에 모읍니다" lead="사진 수는 동일합니다. 두 분할 방식을 바꿔 어느 사과가 여러 집합에 겹치는지 확인하세요." foot="A1과 A2는 같은 사과 A의 사진입니다. 집합 사이 중복은 새 사과에서의 성능을 가릴 수 있습니다.">
+<SplitLab />
 </LectureSlide>
 
 <!--
@@ -58,10 +58,10 @@ title: "Video Group Split · 데이터 누출 방지"
 layout: lecture
 lectureNumber: P40
 concept: augment
-title: "Data Augmentation · 같은 정답, 다른 조건"
+title: "사진을 자르거나 확대하면 정답 위치도 옮깁니다"
 ---
 
-<LectureSlide number="P40" concept="augment" title="Data Augmentation · 같은 정답, 다른 조건" lead="훈련 사진의 위치를 옮기거나 크기를 바꾸면, 검출용 박스와 분할용 마스크도 함께 옮겨야 합니다." foot="증강은 학습 집합에서만 만들고, 의미가 바뀌는 변환은 과제에 맞는지 확인합니다.">
+<LectureSlide number="P40" concept="augment" title="사진을 자르거나 확대하면 정답 위치도 옮깁니다" lead="사과 사진을 확대했을 때, 불량 박스가 계속 같은 반점을 가리키는지 비교합니다." foot="데이터 증강(Augmentation)은 학습 자료에 적용하고 변환에 맞춰 박스와 마스크를 갱신합니다.">
 <AppleComparisons :cases="[[&quot;기준 이미지&quot;,&quot;사과와 정답 박스&quot;,{&quot;mode&quot;:&quot;box&quot;}],[&quot;같은 내용 확대&quot;,&quot;사과 위치를 확대하면 박스도 함께 확대&quot;,{&quot;mode&quot;:&quot;box&quot;,&quot;zoom&quot;:true}]]" />
 </LectureSlide>
 

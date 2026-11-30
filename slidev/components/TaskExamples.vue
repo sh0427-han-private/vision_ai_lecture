@@ -1,16 +1,39 @@
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
+
+const props = defineProps({ challenge: Boolean })
 
 const options = [
   { name: '분류', english: 'Classification', question: '이 사진은 정상인가요, 불량인가요?', output: '이미지 전체 · 불량', mode: 'photo' },
   { name: '검출', english: 'Detection', question: '표면의 결함은 어디에 있나요?', output: '결함의 이름과 박스 좌표', mode: 'box' },
   { name: '분할', english: 'Segmentation', question: '어느 픽셀까지가 결함인가요?', output: '결함에 속하는 픽셀의 마스크', mode: 'mask' },
 ]
-const active = ref(0)
+const active = ref(props.challenge ? null : 0)
+const selected = computed(() => options[active.value])
+const feedback = [
+  '분류 라벨은 불량이 있다는 사실을 알려 주지만, 불량 픽셀을 가리키지 않습니다.',
+  '검출 박스는 결함 위치를 둘러싸므로 박스 안의 정상 영역도 함께 포함합니다.',
+  '분할 마스크에서 결함에 해당하는 픽셀만 세면 면적을 구할 수 있습니다.',
+]
 </script>
 
 <template>
-  <div class="lecture-interaction task-layout" @keydown.stop @touchstart.stop @touchend.stop>
+  <div v-if="challenge" class="lecture-interaction task-challenge">
+    <figure>
+      <AppleView :mode="selected?.mode ?? 'photo'" crop="425 130 330 210" />
+      <figcaption>같은 사과에서 고른 정답 형식을 표시합니다.</figcaption>
+    </figure>
+    <div>
+      <div class="control-row" aria-label="정답 형식 선택">
+        <button v-for="(option, i) in options" :key="option.name" type="button" :aria-pressed="active === i" @click="active = i">{{ option.name }}</button>
+      </div>
+      <div class="result-panel" aria-live="polite">
+        <p v-if="selected" :data-task-answer="active === 2 ? 'correct' : 'incorrect'">{{ feedback[active] }}</p>
+        <p v-else>세 형태 중 하나를 고르고, 반점에 속하는 픽셀만 셀 수 있는지 확인하세요.</p>
+      </div>
+    </div>
+  </div>
+  <div v-else class="lecture-interaction task-layout" @keydown.stop @touchstart.stop @touchend.stop>
     <div class="task-panels" aria-label="Vision AI 과제 선택">
       <button v-for="(option, i) in options" :key="option.name" class="task-panel" type="button" :aria-label="option.name" :aria-pressed="active === i" @click="active = i">
         <strong>{{ option.english }} · {{ option.name }}</strong>
@@ -20,7 +43,7 @@ const active = ref(0)
       </button>
     </div>
     <div class="result-panel" aria-live="polite">
-      <strong>{{ options[active].name }}</strong> · {{ options[active].output }}
+      <strong>{{ selected.name }}</strong> · {{ selected.output }}
       <p>그림의 박스와 마스크는 같은 사진에 사람이 표시한 정답 예시입니다.</p>
     </div>
   </div>

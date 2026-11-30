@@ -1,0 +1,260 @@
+<script setup>
+import { computed, ref } from 'vue'
+import { convolutionInput, correlate, correlationBreakdown, crop, edgeKernel } from '../lesson/calculations.js'
+
+defineProps({ stage: String, title: String, number: String, concept: String })
+
+const stages = { concept: '개념', worked: '풀이', practice: '실습' }
+const position = ref([0, 0])
+const originalPixel = convolutionInput[0][1]
+const pixelValue = ref(originalPixel)
+const input = computed(() => {
+  const [firstRow, ...remaining] = convolutionInput
+  const updatedRow = firstRow.slice()
+  updatedRow[1] = pixelValue.value
+  return [updatedRow, ...remaining]
+})
+const output = computed(() => correlate(input.value, edgeKernel))
+const breakdown = computed(() => correlationBreakdown(crop(input.value, ...position.value, 3), edgeKernel))
+const products = computed(() => breakdown.value.products)
+const rowSums = computed(() => breakdown.value.rowSums)
+const windowValues = crop(convolutionInput, 0, 0, 3)
+
+function inWindow(row, column) {
+  const [top, left] = position.value
+  return row >= top && row < top + 3 && column >= left && column < left + 3
+}
+
+function selected(row, column) {
+  return row === position.value[0] && column === position.value[1]
+}
+
+function select(row, column) {
+  position.value = [row, column]
+}
+
+function reset() {
+  pixelValue.value = originalPixel
+  select(0, 0)
+}
+
+function mathNumber(value) {
+  return String(value).replace('-', '−')
+}
+</script>
+
+<template>
+  <article class="convolution-sample" :class="{ 'in-course': number }" :data-stage="stage" :data-lecture-number="number" :data-concept="concept">
+    <header>
+      <p class="topic">특징 추출 · {{ stages[stage] }}</p>
+      <h1>{{ title }}</h1>
+      <p v-if="stage === 'concept'" class="lead">사진에서 작은 영역을 고르고, 위치별로 가중치를 곱해 특징의 반응을 구합니다.</p>
+      <p v-else-if="stage === 'worked'" class="lead">입력 창과 커널에서 같은 위치에 있는 값을 곱한 뒤 아홉 결과를 더합니다.</p>
+      <p v-else class="lead">밝기를 2에서 7로 올리기 전에 예측해 보세요. 특징 맵 첫 행에서 어느 값이 달라질까요?</p>
+    </header>
+
+    <div v-if="stage === 'concept'" class="figure">
+      <section class="panel">
+        <h2>입력 · 사진의 한 영역</h2>
+        <div class="pixel-diagram" aria-hidden="true">
+          <i v-for="index in 25" :key="index" :class="{ emphasized: inWindow(Math.floor((index - 1) / 5), (index - 1) % 5) }" />
+        </div>
+        <p>밝기값이 모인 창을 고릅니다.</p>
+      </section>
+      <span class="arrow" aria-hidden="true">→</span>
+      <section class="panel">
+        <h2>처리 · 커널로 곱하고 더하기</h2>
+        <div class="kernel-diagram" aria-hidden="true"><i v-for="index in 9" :key="index" /></div>
+        <p>커널은 각 위치에 곱할 가중치의 배열입니다.</p>
+      </section>
+      <span class="arrow" aria-hidden="true">→</span>
+      <section class="panel">
+        <h2>출력 · 특징 맵의 한 칸</h2>
+        <div class="output-diagram" aria-hidden="true"><i v-for="index in 9" :key="index" :class="{ emphasized: index === 1 }" /></div>
+        <p>한 위치에서 계산한 반응 하나를 기록합니다.</p>
+      </section>
+    </div>
+
+    <div v-else class="example">
+      <label v-if="stage === 'practice'" class="pixel-control">
+        <strong>픽셀 밝기 · 1행 2열</strong>
+        <input v-model.number="pixelValue" type="range" min="0" max="9" step="1" @keydown.stop>
+        <span>{{ pixelValue }}</span>
+      </label>
+      <div class="figure">
+        <section class="panel">
+          <h2>{{ stage === 'worked' ? '선택한 입력 창 · 3×3' : '입력 · 5×5' }}</h2>
+          <MatrixGrid v-if="stage === 'worked'" :values="windowValues" label="선택한 입력 창" />
+          <MatrixGrid v-else :values="input" :highlight="inWindow" label="입력 행렬" />
+        </section>
+        <span class="arrow" aria-hidden="true">{{ stage === 'worked' ? '×' : '→' }}</span>
+        <section class="panel">
+          <h2>커널 · 3×3</h2>
+          <MatrixGrid :values="edgeKernel" label="커널 가중치" />
+        </section>
+        <span class="arrow" aria-hidden="true">→</span>
+        <section class="panel">
+          <h2>{{ stage === 'worked' ? '위치별 곱 · 3×3' : '특징 맵 · 3×3' }}</h2>
+          <MatrixGrid v-if="stage === 'worked'" :values="products" label="아홉 곱셈의 결과" />
+          <MatrixGrid v-else :values="output" :highlight="selected" label="특징 맵" interactive @select="select" />
+        </section>
+      </div>
+      <div class="calculation" aria-live="polite">
+        <div>
+          <strong v-if="stage === 'worked'">행별 합을 더한 값</strong>
+          <strong v-else>{{ position[0] + 1 }}행 {{ position[1] + 1 }}열의 반응</strong>
+          <span v-if="stage === 'practice'" class="input-range">입력 {{ position[0] + 1 }}–{{ position[0] + 3 }}행 · {{ position[1] + 1 }}–{{ position[1] + 3 }}열</span>
+          <math :aria-label="`${rowSums.join(' 더하기 ')}는 ${breakdown.value}`">
+            <mrow>
+              <template v-for="(value, index) in rowSums" :key="index">
+                <mo v-if="index > 0">+</mo><mo>(</mo><mn>{{ mathNumber(value) }}</mn><mo>)</mo>
+              </template>
+              <mo>=</mo><mn>{{ mathNumber(breakdown.value) }}</mn>
+            </mrow>
+          </math>
+        </div>
+        <button v-if="stage === 'practice'" type="button" @click="reset">초기화</button>
+      </div>
+    </div>
+
+    <footer>
+      <p v-if="stage === 'concept'">같은 커널을 옮겨 적용하면 위치마다 얻은 반응이 특징 맵을 이룹니다.</p>
+      <p v-else-if="stage === 'worked'">왼쪽 위 입력 창의 예제입니다. 첫 곱은 1×1=1, 첫 행의 합은 1+0−3=−2입니다.</p>
+      <p v-else>특징 맵 첫 행의 1·2열을 눌러 보세요. 커널은 같지만 같은 픽셀이 만나는 가중치가 달라집니다.</p>
+      <span v-if="number">{{ number }}</span>
+    </footer>
+  </article>
+</template>
+
+<style scoped>
+.convolution-sample {
+  --navy: #142a47;
+  --blue: #15599c;
+  --teal: #145d62;
+  --border: #c8d9ee;
+  display: flex;
+  flex-direction: column;
+  gap: 27px;
+  height: 100%;
+  padding: 54px 66px 30px;
+  background: #fff;
+  color: var(--navy);
+  font-family: 'Lecture Pretendard', sans-serif;
+  font-size: 25px;
+  line-height: 1.4;
+}
+
+.convolution-sample.in-course { width: 1440px; height: 810px; zoom: .6666666667; }
+
+.convolution-sample[data-stage] :deep(*) { letter-spacing: -1pt; }
+.convolution-sample .topic { margin: 0 0 8px; color: var(--blue); font-size: 19px; font-weight: 700; }
+.convolution-sample h1 { margin: 0; color: var(--navy); font-size: 49px; font-weight: 700; line-height: 1.13; }
+.convolution-sample .lead { margin: 14px 0 0; color: #334963; font-size: 24px; line-height: 1.38; opacity: 1; }
+
+.figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 45px minmax(0, 1fr) 45px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 12px;
+}
+
+[data-stage='concept'] .figure { flex: 1; max-height: 433px; }
+.example { display: flex; flex-direction: column; gap: 14px; }
+.arrow { align-self: center; text-align: center; color: var(--blue); font-size: 42px; }
+
+.pixel-control {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 55px;
+  padding: 7px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #f5f9fe;
+  font-size: 22px;
+}
+
+.pixel-control input { width: 260px; accent-color: var(--blue); cursor: pointer; }
+.pixel-control span { min-width: 2ch; color: var(--blue); font-weight: 700; }
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 22px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #f5f9fe;
+  text-align: center;
+}
+
+.example .panel { justify-content: flex-start; }
+.convolution-sample .panel h2 { margin: 0; color: var(--navy); font-size: 22px; font-weight: 700; }
+.convolution-sample .panel p { margin: 0; color: #334963; font-size: 21px; }
+
+.pixel-diagram, .kernel-diagram, .output-diagram {
+  display: grid;
+  grid-template-columns: repeat(3, 47px);
+  grid-auto-rows: 47px;
+  gap: 5px;
+  min-height: 200px;
+  align-content: center;
+}
+
+.pixel-diagram { grid-template-columns: repeat(5, 36px); grid-auto-rows: 36px; }
+.pixel-diagram i, .kernel-diagram i, .output-diagram i { border: 1px solid #adbfda; border-radius: 4px; background: #e6eef9; }
+.pixel-diagram .emphasized, .kernel-diagram i { border-color: #5485be; background: #c5dcf7; }
+.output-diagram .emphasized { border-color: #217b81; background: #97cecd; }
+
+.convolution-sample :deep(.matrix) { width: max-content; gap: 5px; }
+.convolution-sample :deep(.matrix-row) { gap: 5px; }
+.convolution-sample :deep(.matrix-cell) {
+  width: 48px;
+  height: 44px;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid #adbfda;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--navy);
+  font-family: inherit !important;
+  font-size: 22px !important;
+}
+
+.convolution-sample :deep(.matrix-cell.selected) { border: 2px solid #287586; background: #c8e6e7; color: #11444f; font-weight: 700; }
+.convolution-sample :deep(button.matrix-cell) { cursor: pointer; }
+.convolution-sample :deep(button.matrix-cell:not(.selected):hover) { background: #e0edfa; }
+.convolution-sample :deep(button:focus-visible) { outline: 3px solid #15599c; outline-offset: 2px; }
+
+.calculation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 72px;
+  padding: 10px 22px;
+  border-left: 4px solid var(--blue);
+  background: #eef5fd;
+}
+
+.calculation div { display: flex; align-items: center; gap: 22px; }
+.calculation strong { font-size: 22px; }
+.input-range { color: #334963; font-size: 20px; }
+.calculation math { color: var(--navy); font-family: 'Lecture STIX Two Math', math; font-size: 29px; }
+.calculation button {
+  padding: 6px 14px;
+  border: 1px solid #7c9dc1;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--blue);
+  font: inherit;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.convolution-sample footer { display: flex; justify-content: space-between; gap: 24px; margin-top: auto; padding-top: 11px; border-top: 1px solid #bddbdc; color: var(--teal); }
+.convolution-sample footer p { margin: 0; color: inherit; font-size: 20px; font-weight: 700; }
+.convolution-sample footer span { color: #334963; font-size: 19px; }
+</style>
