@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import test from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { runInNewContext } from 'node:vm'
 import {
   addPadding, adjustBrightness, appleBoxes, convolutionInput, correlate, correlationBreakdown, crop, edgeKernel,
   evaluate, logic, luma, maxPool, nextWeight, overlap, paddingInput, poolInput, regression, sumKernel,
@@ -8,7 +13,8 @@ import {
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8')
 
-test('the interactive deck preserves 56 addresses and the HTML manifest concept IDs', () => {
+test('the interactive deck preserves its current titles and the historical slide IDs', () => {
+  const approvedTitles = JSON.parse(read('./slidev-titles.json'))
   const manifest = JSON.parse(read('../../docs/two_hour_manifest.json'))
   const entry = read('../slides.md')
   assert.match(entry, /<CourseContents\s*\/>/)
@@ -19,17 +25,23 @@ test('the interactive deck preserves 56 addresses and the HTML manifest concept 
   for (const [index, file] of imports.entries()) {
     const unit = read(`../units/${file}`)
     const slides = [...unit.matchAll(/^lectureNumber: (P\d+)\nconcept: ([\w-]+)\ntitle: (".*")\n/gm)]
+    const headings = [...unit.matchAll(/<(?:LectureSlide|ConvolutionSample)\b[^>]*>/g)]
+      .map(([tag]) => ['number', 'concept', 'title'].map(name => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1]))
+    assert.equal(headings.length, slides.length, file)
     const block = manifest.blocks[index]
     assert.equal(slides.length, block.end - block.start + 1, file)
-    for (const [, number, concept, title] of slides) {
+    for (const [slideIndex, [, number, concept, title]] of slides.entries()) {
       const expected = entries[nextSlide++]
       assert.equal(number, `P${String(nextSlide).padStart(2, '0')}`)
       assert.equal(concept, expected.concept)
-      assert.ok(JSON.parse(title).trim())
-      assert.ok(unit.includes(`number="${number}" concept="${concept}"`))
+      const heading = JSON.parse(title)
+      assert.ok(heading.trim(), number)
+      assert.equal(heading, approvedTitles[number], `${number}: Slidev title changed`)
+      assert.deepEqual(headings[slideIndex], [number, concept, heading], `${number}: visible heading differs`)
     }
   }
   assert.equal(nextSlide, 55)
+  assert.equal(Object.keys(approvedTitles).length, nextSlide)
   assert.equal(new Set(entries.map(slide => slide.concept)).size, 55)
   assert.equal(manifest.blocks.reduce((sum, block) => sum + block.minutes, 0), 120)
 })
@@ -45,6 +57,43 @@ test('staged Pages links land on the matching Slidev slides', async () => {
   assert.equal(legacySlide({ first: 1, concepts: { 'split-check': 40 } }, '#ref-split-check'), 40)
   assert.equal(legacySlide({ first: 1, concepts: {} }, '#ref-unknown'), 1)
   assert.equal(legacySlide({ first: 1, concepts: {} }, '#ref-__proto__'), 1)
+})
+
+test('generated Pages entrypoints preserve representative legacy URLs', t => {
+  const stage = mkdtempSync(join(tmpdir(), 'vision-ai-pages-'))
+  t.after(() => rmSync(stage, { recursive: true, force: true }))
+  mkdirSync(join(stage, 'slidev'))
+  writeFileSync(join(stage, 'slidev', 'index.html'), '<!doctype html>')
+  const generator = fileURLToPath(new URL('../../scripts/write-slidev-entrypoints.mjs', import.meta.url))
+  execFileSync(process.execPath, [generator, stage])
+
+  const base = 'https://example.test/vision_ai_lecture/'
+  const cases = [
+    ['index.html', 1],
+    ['intro.html#slide-1', 2],
+    ['intro.html#slide-last', 14],
+    ['vision_ai_course.html#slide-1', 15],
+    ['vision_ai_course.html#slide-last', 56],
+    ['cnn.html', 20],
+    ['docs/index.html#slide-7', 8],
+    ['docs/intro.html#slide-last', 14],
+    ['docs/vision_ai_course.html#slide-last', 56],
+    ['learning/index.html#ref-sharing', 31],
+    ['learning/activities.html#ref-kernel-check', 31],
+    ['learning/activities.html#ref-split-check', 40],
+    ['learning/index.html#ref-unknown', 1],
+  ]
+  for (const [legacy, slide] of cases) {
+    const legacyUrl = new URL(legacy, base)
+    const html = readFileSync(join(stage, legacy.split('#')[0]), 'utf8')
+    const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1]
+    assert.ok(script, legacy)
+    let destination
+    runInNewContext(script, {
+      location: { hash: legacyUrl.hash, replace: path => { destination = new URL(path, legacyUrl).href } },
+    }, { timeout: 500 })
+    assert.equal(destination, `${base}slidev/#/${slide}`, legacy)
+  }
 })
 
 test('the seven published course units cover every slide and total 120 minutes', async () => {

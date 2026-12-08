@@ -44,7 +44,7 @@
 - 실습은 독립적인 Lab 페이지가 아니라 **관련 개념의 슬라이드 안에 직접 구성**합니다. 별도 iframe/목차는 만들지 않습니다.
 - Kernel은 필터 종류, Gaussian σ, 잡음 조건 등 의미 있는 조작을 적용하고 행렬 Weight는 읽기 전용으로 표시합니다. Median처럼 가중합이 아닌 알고리즘을 혼동하지 않게 구분합니다.
 - 학습 원리 시각화에서는 Weight 값을 사용자에게 직접 변경시키지 않습니다. 실제 Gradient Descent가 학습을 수행하도록 합니다.
-- 실제 Input → Process → Output 대응을 계산으로 검증하고, 기존 manifest 제목·슬라이드 수·Deep Link를 보존합니다.
+- 실제 Input → Process → Output 대응을 계산으로 검증하고, 기존 HTML manifest 제목·슬라이드 수·Deep Link를 보존합니다. 현재 Slidev 제목은 별도로 `slidev/tests/slidev-titles.json`에서 검증하며, 제목 변경 절차는 `slidev/README.md`를 따릅니다.
 - 구현은 docs/interactive_lessons.js, docs/interactive_lessons.css를 재사용합니다.
 
 ## Before Editing

@@ -11,7 +11,7 @@ npm ci
 npm run dev -- --bind 127.0.0.1
 ```
 
-터미널에 출력된 슬라이드 주소를 엽니다. 강사와 학생이 같은 화면을 사용하며, 발표자 화면과 펜 도구는 꺼져 있습니다. `npm test`는 장 번호, 이전 링크 매핑과 계산값을 확인합니다. `npm run build`는 `/vision_ai_lecture/slidev/`에서 사용할 `dist/`를 생성합니다.
+터미널에 출력된 슬라이드 주소를 엽니다. 강사와 학생이 같은 화면을 사용하며, 발표자 화면과 펜 도구는 꺼져 있습니다. `npm test`는 본문 55장 제목과 장 번호, 이전 링크 매핑, 실습 계산값을 확인합니다. `npm run build`는 `/vision_ai_lecture/slidev/`에서 사용할 `dist/`를 생성합니다.
 
 ## 합성곱 개편 검토본
 
@@ -26,6 +26,7 @@ npm run dev -- redesign-preview.md --bind 127.0.0.1
 ## 내용 관리
 
 - `slides.md`가 표지와 `units/A.md`~`units/H.md`를 불러옵니다. 표지의 단원 구간과 시간은 `lesson/course.js`에 있습니다. [장별 출처](SOURCES.md)
+- 현재 강의 제목은 Slidev 본문을 기준으로 합니다. 제목을 의도적으로 바꾸면 본문의 메타데이터와 화면 제목을 함께 수정하고, 검토 후 `tests/slidev-titles.json`의 해당 장을 갱신합니다. `docs/two_hour_manifest.json`과 `docs/lecture_outline.js`의 기존 HTML 제목은 이력으로 보존합니다. 장 번호와 개념 ID는 이전 주소를 유지하기 위해 바꾸지 않습니다.
 - 픽셀값은 로컬 사진에서 읽고, 교육용 계산은 `lesson/calculations.js`에 둡니다. 수업에서는 P05·P18·P30·P39·P41·P48에서 결과를 예측한 뒤 학생이 직접 조작합니다.
 - P35는 공식 SqueezeNet1.1 가중치와 생성 사과 사진을 사용합니다. 다시 계산하려면 CPU용 PyTorch 2.9.1, torchvision 0.24.1, Pillow, NumPy 환경에서 `python scripts/render_feature_maps.py`를 실행합니다. [입력 해시와 층별 기록](figures/apple-feature-maps.json)
 
