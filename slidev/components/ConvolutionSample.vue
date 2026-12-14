@@ -33,6 +33,13 @@ function select(row, column) {
   position.value = [row, column]
 }
 
+function nextOutput() {
+  const [row, column] = position.value
+  const width = output.value[0].length
+  const index = (row * width + column + 1) % (output.value.length * width)
+  select(Math.floor(index / width), index % width)
+}
+
 function reset() {
   pixelValue.value = originalPixel
   select(0, 0)
@@ -113,14 +120,17 @@ function mathNumber(value) {
             </mrow>
           </math>
         </div>
-        <button v-if="stage === 'practice'" type="button" @click="reset">초기화</button>
+        <div v-if="stage === 'practice'" class="scan-controls" @keydown.stop>
+          <button type="button" @click="nextOutput">다음 출력 칸</button>
+          <button type="button" @click="reset">초기화</button>
+        </div>
       </div>
     </div>
 
     <footer>
       <p v-if="stage === 'concept'">같은 커널을 옮겨 적용하면 위치마다 얻은 반응이 특징 맵을 이룹니다.</p>
       <p v-else-if="stage === 'worked'">왼쪽 위 입력 창의 예제입니다. 첫 곱은 1×1=1, 첫 행의 합은 1+0−3=−2입니다.</p>
-      <p v-else>특징 맵 첫 행의 1·2열을 눌러 보세요. 커널은 같지만 같은 픽셀이 만나는 가중치가 달라집니다.</p>
+      <p v-else>다음 출력 칸을 눌러 입력 창의 이동을 보세요. 커널은 같지만 같은 픽셀이 만나는 가중치가 달라집니다.</p>
       <span v-if="number">{{ number }}</span>
     </footer>
   </article>
@@ -240,6 +250,7 @@ function mathNumber(value) {
 }
 
 .calculation div { display: flex; align-items: center; gap: 22px; }
+.calculation .scan-controls { gap: 8px; white-space: nowrap; }
 .calculation strong { font-size: 22px; }
 .input-range { color: #334963; font-size: 20px; }
 .calculation math { color: var(--navy); font-family: 'Lecture STIX Two Math', math; font-size: 29px; }
