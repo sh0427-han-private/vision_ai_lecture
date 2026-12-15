@@ -48,4 +48,9 @@ function closeTrace() {
 }
 .trace-launch:hover { background: var(--lecture-ink); }
 .trace-launch:focus-visible { outline: 3px solid #b65e1e; outline-offset: 2px; }
+/* Short landscape viewports can place Slidev's transparent navigation over the bottom of the slide. */
+@media (orientation: landscape) and (max-height: 600px) {
+  .feature-input { display: grid; align-content: start; grid-template-columns: minmax(0, 1fr); }
+  .feature-input .trace-launch { grid-row: 3; }
+}
 </style>
