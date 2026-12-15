@@ -29,7 +29,52 @@ def activation_image(values):
     return Image.fromarray(colors).resize((PANEL, PANEL), Image.Resampling.NEAREST)
 
 
+def forward_trace(model, weights, features, image_tensor, metadata):
+    # SqueezeNet1.1 in eval mode: dropout is inactive. Each of the 1,000
+    # filters uses all 512 channels at each of the 13×13 locations.
+    _, conv, relu, _ = model.classifier
+    assert not model.training and conv.kernel_size == (1, 1)
+    maps = relu(conv(features))[0]
+    assert maps.shape == (1000, 13, 13)
+    scores = maps.mean(dim=(1, 2))
+    reference = model(image_tensor.unsqueeze(0))[0]
+    torch.testing.assert_close(scores, reference, atol=1e-5, rtol=0)
+    top = scores.topk(3).indices
+    torch.testing.assert_close(top, reference.topk(3).indices)
+
+    checkpoint = Path(torch.hub.get_dir()) / 'checkpoints' / Path(weights.url).name
+    digest = hashlib.sha256(checkpoint.read_bytes()).hexdigest()
+    if digest != 'b8a52dc049b60e4b6ab68ad0df457362afab8b6304b2febdc1650a5dab4d7e7b':
+        raise ValueError('Unexpected SqueezeNet1.1 checkpoint')
+    pixel = image_tensor[:, 112, 112]
+    transform = weights.transforms()
+    rgb = ((pixel * torch.tensor(transform.std) + torch.tensor(transform.mean)) * 255).round().int()
+    return {
+        'featuresSha256': hashlib.sha256(metadata.encode()).hexdigest(),
+        'weightsSha256': digest,
+        'device': str(image_tensor.device),
+        'normalized': pixel.tolist(),
+        'rgb': rgb.tolist(),
+        'maxAbsError': (scores - reference).abs().max().item(),
+        'scores': scores.tolist(),
+        'examples': [
+            {'index': i, 'label': weights.meta['categories'][i], 'cells': maps[i].flatten().tolist()}
+            for i in top.tolist()
+        ],
+    }
+
+
+def save_if_changed(image, path):
+    # PNG compression varies between Pillow releases; preserve identical pixels.
+    if path.exists():
+        with Image.open(path) as previous:
+            if np.array_equal(previous, image):
+                return
+    image.save(path)
+
+
 def main():
+    torch.set_num_threads(1)
     weights = SqueezeNet1_1_Weights.IMAGENET1K_V1
     image = Image.open(SOURCE).convert('RGB')
     transform = weights.transforms()
@@ -56,8 +101,6 @@ def main():
 
     assert [stage['shape'] for stage in stages] == [[111, 111, 64], [27, 27, 256], [13, 13, 512]]
     OUT.mkdir(exist_ok=True)
-    source_crop.save(OUT / 'apple-feature-input.png')
-    sheet.save(OUT / 'apple-feature-maps.png')
     metadata = {
         'source': str(SOURCE.relative_to(ROOT.parent)).replace('\\', '/'),
         'inputSha256': hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
@@ -70,7 +113,17 @@ def main():
         'display': 'Four highest-spatial-variance channels per stage. Each channel uses its own 2nd–99th percentile display range.',
         'stages': stages,
     }
-    (OUT / 'apple-feature-maps.json').write_text(json.dumps(metadata, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    record = json.dumps(metadata, indent=2, ensure_ascii=False) + '\n'
+    with torch.inference_mode():
+        trace = forward_trace(model, weights, activation, input_tensor, record)
+    save_if_changed(source_crop, OUT / 'apple-feature-input.png')
+    save_if_changed(sheet, OUT / 'apple-feature-maps.png')
+    (OUT / 'apple-feature-maps.json').write_text(record, encoding='utf-8', newline='\n')
+    payload = json.dumps(trace, separators=(',', ':'), allow_nan=False)
+    (OUT / 'apple-forward.json').write_text(payload + '\n', encoding='utf-8', newline='\n')
+    print('P35 forward max absolute error:', trace['maxAbsError'])
+    for item in trace['examples']:
+        print(item['index'], item['label'], trace['scores'][item['index']])
     print('P35 feature maps:', stages)
 
 
