@@ -79,6 +79,8 @@ test('generated Pages entrypoints preserve representative legacy URLs', t => {
     ['docs/intro.html#slide-last', 14],
     ['docs/vision_ai_course.html#slide-last', 56],
     ['learning/index.html#ref-sharing', 31],
+    ['learning/index.html#ref-actual-map', 36],
+    ['vision_ai_course.html#slide-22', 36],
     ['learning/activities.html#ref-kernel-check', 31],
     ['learning/activities.html#ref-split-check', 40],
     ['learning/index.html#ref-unknown', 1],

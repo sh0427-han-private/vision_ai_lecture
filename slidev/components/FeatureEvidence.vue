@@ -1,4 +1,6 @@
 <script setup>
+import { nextTick, ref } from 'vue'
+import { onSlideLeave } from '@slidev/client'
 import input from '../figures/apple-feature-input.png?url'
 import maps from '../figures/apple-feature-maps.png?url'
 import metadata from '../figures/apple-feature-maps.json'
@@ -6,14 +8,25 @@ import metadata from '../figures/apple-feature-maps.json'
 const stageNames = ['얕은 층', '중간 층', '깊은 층']
 const panelSize = 96
 const panelStep = 102
+const following = ref(false)
+const launch = ref(null)
+onSlideLeave(() => { following.value = false })
+
+function closeTrace() {
+  following.value = false
+  nextTick(() => launch.value?.focus({ preventScroll: true }))
+}
 </script>
 
 <template>
-  <div class="feature-evidence">
+  <CnnTrace v-if="following" @close="closeTrace" />
+  <div v-else class="feature-evidence">
     <figure class="feature-stage feature-input">
       <h2>입력 사진</h2><p>224×224×3</p>
       <img :src="input" alt="공식 전처리를 거친 224×224 사과 사진">
       <figcaption>모델에 넣은 교육용 사과</figcaption>
+      <button ref="launch" class="trace-launch" type="button" @keydown.enter.stop @keydown.space.stop
+        @click.stop="following = true">CNN 따라 보기 <span aria-hidden="true">→</span></button>
     </figure>
     <figure v-for="(stage, row) in metadata.stages" :key="stage.layer" class="feature-stage" :class="`feature-stage-${row}`">
       <h2>{{ stageNames[row] }}</h2><p>{{ stage.shape.join('×') }}</p>
@@ -26,3 +39,9 @@ const panelStep = 102
     </figure>
   </div>
 </template>
+
+<style scoped>
+.trace-launch { width: 100%; margin-top: 9px; padding: 7px; color: white; background: var(--lecture-blue); font-size: 15px; font-weight: 700; border-radius: 5px; }
+.trace-launch:hover { background: var(--lecture-ink); }
+.trace-launch:focus-visible { outline: 3px solid #b65e1e; outline-offset: 2px; }
+</style>
