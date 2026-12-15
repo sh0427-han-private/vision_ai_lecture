@@ -39,7 +39,7 @@ onMounted(() => forward.value.focus({ preventScroll: true }))
 
 <template>
   <section class="lecture-interaction cnn-trace" aria-label="사과 한 장으로 CNN 따라 보기"
-    @click.stop @touchstart.stop @touchend.stop @keydown.enter.stop @keydown.space.stop
+    @pointerdown.stop @click.stop @touchstart.stop @touchend.stop @keydown.enter.stop @keydown.space.stop
     @keydown.left.stop.prevent="go(step - 1)" @keydown.right.stop.prevent="go(step + 1)" @keydown.esc.stop.prevent="$emit('close')">
     <div class="trace-header">
       <ol aria-label="CNN 계산 순서">
