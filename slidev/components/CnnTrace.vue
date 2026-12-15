@@ -215,4 +215,9 @@ onMounted(() => forward.value.focus({ preventScroll: true }))
   .trace-scene { animation: appear .18s ease-out; }
   @keyframes appear { from { opacity: .45; transform: translateY(3px); } }
 }
+/* Keep the walkthrough controls above Slidev's bottom navigation in short landscape viewports. */
+@media (orientation: landscape) and (max-height: 600px) {
+  .lecture-interaction.cnn-trace { grid-template-rows: 38px 44px 1fr; }
+  .cnn-trace .trace-actions { grid-row: 2; }
+}
 </style>
