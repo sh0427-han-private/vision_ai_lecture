@@ -1,13 +1,14 @@
 <script setup>
 import { computed, useId } from 'vue'
-import { shoeExamples, shoePatch } from '../lesson/representation-examples.js'
+import { shoeExamples, shoePatch, shoePatchLaces } from '../lesson/representation-examples.js'
 
-const props = defineProps({ shoe: { type: String, required: true }, masked: Boolean, patch: Boolean, outlinePatch: Boolean, decorative: Boolean })
+const props = defineProps({ shoe: { type: String, required: true }, masked: Boolean, patch: Boolean, proposal: Boolean, decorative: Boolean })
 const specimen = computed(() => shoeExamples.find(item => item.id === props.shoe))
 const patchViewBox = Object.values(shoePatch).join(' ')
 const id = useId()
-const alt = computed(() => props.patch ? specimen.value.name + '에서 가렸던 부분의 원래 그림'
-  : specimen.value.name + (props.masked ? ', 가운데 네모 영역을 가림' : props.outlinePatch ? ', 원래 그림에 가렸던 위치를 표시' : ''))
+const alt = computed(() => props.patch
+  ? (props.proposal ? '가렸던 부분의 예측 예시. 수평에 가까운 신발 끈 두 줄.' : '가렸던 부분의 원래 그림. 기울어진 신발 끈 세 줄.')
+  : specimen.value.name + (props.masked ? ', 가운데 네모 영역을 가림' : ''))
 </script>
 
 <template>
@@ -27,7 +28,7 @@ const alt = computed(() => props.patch ? specimen.value.name + '에서 가렸던
         <path d="M18 72q0-5 5-8l13-6 17-7 10-11q4-5 9-3l14 8q7 4 15-1l11-8q5-4 10 1l14 13 4 20-6 7H18Z" :fill="specimen.fill"/>
         <path d="M22 65l19-4 28 4 29-12 18-10 17 10q3 7 4 14H99L83 76H22Z" :fill="specimen.trim" stroke="none"/>
         <path d="M57 52l14-7 23 9-7 9-23 4z" :fill="specimen.fill"/>
-        <path d="M64 51l15 6m-21-1 14 6m2-15 13 5" stroke="#f7fafc" stroke-width="2.6" stroke-linecap="round"/>
+        <path :d="proposal ? shoePatchLaces.proposal : shoePatchLaces.original" data-shoe-laces stroke="#f7fafc" stroke-width="2.6" stroke-linecap="round"/>
         <path d="M18 71q32 6 57 3l24-5h40v8q-1 5-6 5H26q-9 0-8-11Z" fill="#f8f4e9"/>
         <path d="M34 78h36m31-2h25" stroke="#a6b3bb" stroke-width="1.2" stroke-linecap="round"/>
       </template>
@@ -46,7 +47,6 @@ const alt = computed(() => props.patch ? specimen.value.name + '에서 가렸던
       </template>
     </g>
     <rect v-if="masked" v-bind="shoePatch" :fill="'url(#'+id+'-cover)'" stroke="#223c59" stroke-width="1.2"/>
-    <rect v-if="outlinePatch" v-bind="shoePatch" fill="none" stroke="#d49e34" stroke-width="1.6" stroke-dasharray="3 2"/>
   </svg>
 </template>
 

@@ -5,7 +5,7 @@ concept: cnn-why
 title: "작은 무늬가 어디에 있어도 찾아야 합니다"
 ---
 
-<LectureSlide number="P19" concept="cnn-why" title="작은 무늬가 어디에 있어도 찾아야 합니다" lead="컨베이어에서 사과 위치가 달라지면 반점도 사진 속 다른 곳에 잡힙니다. 위치마다 새 규칙이 필요할까요?" foot="두 그림은 같은 사진을 옮긴 예시입니다. 한 번에 작은 창만 보되, 창을 옮겨도 커널의 가중치는 그대로 씁니다.">
+<LectureSlide number="P19" concept="cnn-why" title="작은 무늬가 어디에 있어도 찾아야 합니다" lead="컨베이어에서 사과 위치가 달라지면 반점도 사진 속 다른 곳에 잡힙니다. 위치마다 새 규칙이 필요할까요?" foot="같은 사진을 옮긴 예입니다. 작은 창을 옮겨도 같은 계산을 씁니다.">
 <LocalWindowStory />
 </LectureSlide>
 

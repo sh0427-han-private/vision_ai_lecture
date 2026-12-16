@@ -5,6 +5,9 @@ import { anomalyCutoffs, anomalyResults, defaultAnomalyCutoff, normalReference }
 const mode = ref('groups')
 const cutoff = ref(defaultAnomalyCutoff)
 const results = computed(() => anomalyResults(cutoff.value))
+const scoreOf = id => anomalyResults(defaultAnomalyCutoff).find(part => part.id === id).difference
+const dentScore = scoreOf('dent')
+const reflectionScore = scoreOf('reflection')
 </script>
 
 <template>
@@ -48,14 +51,23 @@ const results = computed(() => anomalyResults(cutoff.value))
         </div>
         <figcaption>점선은 같은 비교 위치입니다. 그림과 숫자는 교육용이며 실제 검사 결과가 아닙니다.</figcaption>
       </figure>
-      <aside class="p46-note">정상 부품의 반사도 기준에서 멀어질 수 있습니다. 이상 후보에 올랐다는 것만으로 불량을 확정하지 않습니다.</aside>
+      <aside class="p46-note feature-review">
+        <div data-feature-limit>
+          <strong>이 점수에서 ‘기준 이상’만 고르면 둘을 가를 수 없습니다.</strong>
+          <p>찍힘 {{ dentScore }}가 후보라면 정상 반사 {{ reflectionScore }}도 후보입니다.</p>
+        </div>
+        <div>
+          <strong>무엇을 바꿔 별도로 남겨 둔 부품에서 검증할까요?</strong>
+          <ul><li data-feature-followup="acquisition">조명·촬영 조건 고정</li><li data-feature-followup="shape">표면의 경계·형태 비교</li><li data-feature-followup="references">정상 부품 여러 개를 기준으로</li></ul>
+        </div>
+      </aside>
     </div>
   </section>
 </template>
 
 <style scoped>
 .anomaly-lesson, .anomaly-groups, .anomaly-example { display: grid; gap: 8px; }
-.anomaly-example { gap: 6px; }
+.anomaly-example { gap: 4px; }
 .anomaly-groups :deep([data-feature-branches]) { max-height: 241px; }
 .anomaly-modes { justify-content: center; }
 .anomaly-modes button { font-size: 15px; }
@@ -65,9 +77,14 @@ const results = computed(() => anomalyResults(cutoff.value))
 .anomaly-case { padding: 6px 9px; border: 1px solid var(--lecture-line); border-top: 3px solid #8baec5; border-radius: 4px; background: var(--lecture-surface); text-align: center; }
 .anomaly-case.reference { border: 1px dashed #507b97; border-top: 3px solid #507b97; }
 .anomaly-case .case-truth { color: var(--lecture-muted); font-size: 13px; margin-top: 2px; }
-.anomaly-case .anomaly-part { height: 76px; }
+.anomaly-case .anomaly-part { height: 67px; }
 .anomaly-case > p { font-size: 14px; }
 .anomaly-case .anomaly-status { background: #e9f3f2; color: #22595d; border-radius: 3px; padding: 3px; margin-top: 5px; font-size: 15px; font-weight: 740; }
 .anomaly-case[data-candidate='true'] .anomaly-status { background: #f5e6d3; color: #824510; }
 .p46-note { border-left: 2px solid #7caea8; background: #eef7f5; color: #244e61; padding: 5px 10px; font-size: 14px; font-weight: 620; }
+.feature-review { display: grid; grid-template-columns: .87fr 1.13fr; gap: 14px; padding-block: 4px; }
+.feature-review > :last-child { border-left: 1px solid #b8d6d0; padding-left: 12px; }
+.feature-review ul { display: flex; flex-wrap: wrap; gap: 2px 8px; margin: 0; padding: 0; list-style: none; }
+.feature-review li { margin: 0; font-size: 12px; font-weight: 650; }
+.feature-review li:not(:first-child) { border-left: 1px solid #a9cbc3; padding-left: 8px; }
 </style>
