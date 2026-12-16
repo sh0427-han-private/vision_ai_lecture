@@ -87,7 +87,9 @@ title: "픽셀 밝기를 바꿔 흑백 배열을 읽어봅니다"
 </LectureSlide>
 
 <!--
-사진의 6×6 영역을 한 칸 옮기고 두 격자에서 같은 위치를 찾게 합니다. 밝기를 바꿀 때 255에서 잘리는 값도 짚습니다.
+운영안: 밝기 예시를 한 번만 바꾸고 숫자와 같은 명암을 확인합니다.
+
+동일 좌표의 숫자와 명암을 비교합니다. 255를 넘는 값은 255로 제한합니다.
 
 참고
 - Szeliski, Computer Vision: Algorithms and Applications, 2판, 영상 형성과 처리: https://link.springer.com/book/10.1007/978-3-030-34372-9
@@ -105,7 +107,9 @@ title: "한 픽셀에서 빨강·초록·파랑을 읽습니다"
 </LectureSlide>
 
 <!--
-다른 색의 픽셀 두 곳을 골라 세 채널의 상대값을 비교합니다. RGB 표시는 원본 픽셀 위치와 일치합니다.
+운영안: 사과의 점 하나만 확인하고 P07의 같은 좌표로 연결합니다.
+
+RGB 표시는 원본 픽셀 위치와 일치합니다.
 
 참고
 - Szeliski, Computer Vision: Algorithms and Applications, 2판, 영상 형성과 처리: https://link.springer.com/book/10.1007/978-3-030-34372-9
@@ -123,7 +127,9 @@ title: "RGB 사진을 채널별로 펼쳐 봅니다"
 </LectureSlide>
 
 <!--
-앞 장에서 고른 한 지점의 RGB가 모든 지점에 반복된다고 생각하게 합니다. 각 채널 이미지는 같은 사진을 채널별로 읽은 교육용 컬러 표현입니다.
+운영안: 같은 좌표 한 번만 짚고 다음 영상 사례로 진행합니다.
+
+각 위치에 R·G·B 세 값이 있는 구조가 모든 픽셀에 반복됩니다. 각 채널 이미지는 같은 사진을 채널별로 읽은 교육용 컬러 표현입니다.
 
 세 채널은 같은 128×192 축소 RGB 사진에서 꺼냅니다. x는 왼쪽, y는 위쪽부터 0으로 셉니다. 배열 축은 예를 들어 H×W×3 또는 3×H×W 순서일 수 있습니다.
 
@@ -139,13 +145,14 @@ concept: video-frames
 title: "프레임을 시간순으로 쌓으면 영상이 됩니다"
 ---
 
-<LectureSlide number="P08" concept="video-frames" title="프레임을 시간순으로 쌓으면 영상이 됩니다" lead="한 시점의 영상 프레임은 이미지 한 장입니다. 프레임 번호를 따라 시간 순서를 읽습니다." foot="그림은 한 사진으로 만든 예시입니다. 디코딩한 RGB 프레임은 T×H×W×3으로 표현할 수 있습니다.">
-<AppleComparisons :cases="[[&quot;프레임 1&quot;,&quot;t₁&quot;,{}],[&quot;프레임 2&quot;,&quot;t₂&quot;,{}],[&quot;프레임 3&quot;,&quot;t₃&quot;,{}],[&quot;프레임 4&quot;,&quot;t₄&quot;,{}]]" frame />
-<p class="featured-stat">한 장 H×W×3  →  T장 T×H×W×3</p>
+<LectureSlide number="P08" concept="video-frames" title="프레임을 시간순으로 쌓으면 영상이 됩니다" lead="서로 지나가는 카트가 잠깐 겹칩니다. 보이는 위치에 박스만 그리면 같은 카트를 한 번만 셀 수 있을까요?" foot="같은 크기의 RGB 프레임 H×W×3을 T장 쌓으면 T×H×W×3입니다. 프레임 사이에서 같은 대상을 이어가는 작업을 추적(Tracking)이라고 합니다.">
+<CartTracking />
 </LectureSlide>
 
 <!--
-입력 원본 한 장을 옮겨 만든 교육용 프레임 시뮬레이션입니다. 압축 파일의 내부 구조를 그린 화면은 아닙니다.
+진행 3분. 첫 1분: 그림을 왼쪽에서 오른쪽으로 읽고 실제 카트 수를 묻습니다. “프레임 2에서 A가 화면에 없다는 건 카트가 사라졌다는 뜻일까요?”
+다음 1분: 같은 ID로 연결합니다. 실제 카트의 표시 A·B와 추적기가 단 번호 1·2는 다릅니다. “다시 보인 A에 어느 ID를 붙여야 할까요?”
+마지막 1분: ID가 바뀐 경우를 누르고 “박스는 그대로인데 왜 3대가 되었을까요?”를 묻습니다. 예시 집계 방식은 영상에 나타난 고유 ID 수입니다. 실제 모델의 출력이나 압축 구조가 아닙니다.
 
 참고
 - Szeliski, Computer Vision: Algorithms and Applications, 2판, 영상 형성과 처리: https://link.springer.com/book/10.1007/978-3-030-34372-9

@@ -1,5 +1,7 @@
 # Vision AI 기초강의 · 승인된 55장 / 120분 운영안
 
+> 현재 Slidev 강의는 본편 55장·120분 뒤 P56–59 보충 18분을 같은 덱에서 이어갑니다. 본편 최신 시간표와 보충 운영안은 [Slidev 안내](slidev/README.md)를 참고하세요. 이 문서의 기존 55장 식별자와 주소는 유지합니다.
+
 승인 구성은 **Intro 13장 + Course 42장 = 55장**입니다. 순서·개별 시간은 [스토리보드](planning/SLIDE_STORYBOARD.md), 실제 구현 순서·제목은 [Manifest](docs/two_hour_manifest.json)와 [목차](docs/lecture_outline.js)를 기준으로 합니다. 제작·검수 상태는 [진행 기록](automation/PROGRESS.md)을 확인합니다. 과거 59/58장 운영안은 Git 이력에 보존되어 있습니다.
 
 | 구간 | 전역 계획 번호 | Course 번호 | 장수 | 분 | 학습 질문 |

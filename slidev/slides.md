@@ -5,7 +5,7 @@ title: Vision AI 기초
 routerMode: hash
 aspectRatio: 16/9
 canvasWidth: 960
-duration: 120min
+duration: 138min
 colorSchema: light
 presenter: false
 drawings:
@@ -61,4 +61,8 @@ src: ./units/G.md
 
 ---
 src: ./units/H.md
+---
+
+---
+src: ./units/I.md
 ---
