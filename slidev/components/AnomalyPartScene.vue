@@ -2,7 +2,11 @@
 import { useId } from 'vue'
 import { pixelGray } from '../lesson/anomaly-demo.js'
 
-defineProps({ scene: { type: String, required: true }, gray: { type: Number, required: true } })
+defineProps({
+  scene: { type: String, required: true },
+  gray: { type: Number, required: true },
+  revealed: { type: Boolean, default: true },
+})
 
 const metal = useId()
 const sceneLabel = {
@@ -14,7 +18,7 @@ const sceneLabel = {
 </script>
 
 <template>
-  <svg class="anomaly-part" viewBox="0 9 210 101" role="img" :aria-label="`${sceneLabel[scene]} 개념도. 점선 안의 회색 밝기는 ${gray}.`">
+  <svg class="anomaly-part" viewBox="0 9 210 101" role="img" :aria-label="`${revealed ? sceneLabel[scene] : '비교 부품'} 개념도. 점선 안의 회색 밝기는 ${gray}.`">
     <defs>
       <linearGradient :id="metal" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" stop-color="#d0dee4"/>

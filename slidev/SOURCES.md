@@ -2,7 +2,7 @@
 
 슬라이드별 참고 원문과 그림 출처입니다. 각 원문은 해당 개념과 계산을 확인하는 데 사용했습니다.
 
-- P08의 고정 카메라와 공, P14의 A0-17 운송장, P36의 컵·숟가락, P46의 금속 부품, P56–59의 보충 신발·가림은 직접 그린 교육용 장면입니다. 모델 실행, 실제 제품 결과 또는 성능을 기록한 자료가 아닙니다. 신발의 거리와 가림의 정답은 그림과 함께 만든 수치입니다.
+- P08의 공과 횡단보도 연속 사진, P14의 A0-17 운송장, P36의 컵·숟가락, P46의 금속 부품과 고리, P56–59의 보충 신발·가림은 직접 그린 교육용 장면입니다. 모델 실행, 실제 제품 결과 또는 성능을 기록한 자료가 아닙니다. 신발의 거리와 가림의 정답은 그림과 함께 만든 수치입니다.
 - P01의 강아지 앨범과 P14의 앨범·청소기·화상 회의 장면은 직접 그린 SVG 예시입니다. 기기 화면의 캡처나 실제 모델 결과가 아닙니다. P02의 개념 영역도는 비율을 뜻하지 않습니다. P31의 RGB 배열과 출력은 [합성 입력과 계산 코드](lesson/channel-demo.js)로부터 그립니다.
 - P39/P54의 사과 썸네일은 기존 반점 사진, 정상 사과 합성 이미지, `docs/assets/intro_photos/apple.webp`, `docs/assets/generated/capture_conditions.jpg`의 첫 장면입니다. 사과 ID·정답·프레임은 분할 설명용이며 실제 관측치가 아닙니다.
 - P04: [Central Park in Autumn](https://commons.wikimedia.org/wiki/File:Central_Park_in_Autumn.jpg), Paul Harrison / Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Commons의 1,280×853 미리보기를 같은 크기의 RGB PNG로 변환한 사진입니다. 보관용 원본 해상도가 아닙니다. 제공받은 시연 자료의 PNG를 바이트 그대로 사용합니다(SHA-256: 8473b68d435a26e2b640a107fcf9b9428c39b15ec4524f051c305f05dca54975). 채널 분리·부분 확대·숫자 표시는 교육용 변형이며 사진 및 변형에 같은 라이선스를 적용합니다.
@@ -22,7 +22,7 @@
 | P05 | `gray` | 픽셀 밝기를 바꿔 흑백 배열을 읽어봅니다 | [Szeliski, Computer Vision: Algorithms and Applications, 2판, 영상 형성과 처리](https://link.springer.com/book/10.1007/978-3-030-34372-9) |
 | P06 | `rgb` | 한 픽셀에서 빨강·초록·파랑을 읽습니다 | [Szeliski, Computer Vision: Algorithms and Applications, 2판, 영상 형성과 처리](https://link.springer.com/book/10.1007/978-3-030-34372-9) |
 | P07 | `hwc` | RGB 사진을 채널별로 펼쳐 봅니다 | [Szeliski, Computer Vision: Algorithms and Applications, 2판, 영상 형성과 처리](https://link.springer.com/book/10.1007/978-3-030-34372-9) · [Stanford CS231n, Conv Layer 및 Pooling Layer](https://cs231n.github.io/convolutional-networks/) |
-| P08 | `video-frames` | 프레임을 시간순으로 쌓으면 영상이 됩니다 | [Szeliski, Computer Vision: Algorithms and Applications, 2판, 영상 형성과 처리](https://link.springer.com/book/10.1007/978-3-030-34372-9) |
+| P08 | `video-frames` | 프레임을 시간순으로 쌓으면 영상이 됩니다 | [Szeliski, Computer Vision: Algorithms and Applications, 2판, 영상 형성과 처리](https://link.springer.com/book/10.1007/978-3-030-34372-9), [Tesla 차량 설명서](https://www.tesla.com/ownersmanual/models/en_us/GUID-2CB60804-9CEA-4F4B-8B04-09B991368DC5.html), [Tesla FSD (Supervised) 운전자 감독 안내](https://www.tesla.com/support/fsd) |
 | P09 | `resolution` | 해상도를 낮추면 반점을 알아볼 수 있을까요? | [Szeliski, Computer Vision: Algorithms and Applications, 2판, 영상 형성과 처리](https://link.springer.com/book/10.1007/978-3-030-34372-9) |
 | P10 | `lighting` | 같은 반점도 조명에 따라 다르게 기록됩니다 | [Szeliski, Computer Vision: Algorithms and Applications, 2판, 영상 형성과 처리](https://link.springer.com/book/10.1007/978-3-030-34372-9) · [Geirhos 외, Shortcut learning in deep neural networks](https://www.nature.com/articles/s42256-020-00257-z) |
 | P11 | `transform` | 사진을 변형하면 남는 정보가 달라집니다 | [Szeliski, Computer Vision: Algorithms and Applications, 2판, 영상 형성과 처리](https://link.springer.com/book/10.1007/978-3-030-34372-9) |
