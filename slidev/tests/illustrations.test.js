@@ -14,13 +14,32 @@ test('P01 and P14 share three drawn examples of different outputs', async () => 
     assert.match(src,new RegExp('data-output="'+out+'"'))
 })
 
-test('P02 highlights intersection and leaves a traditional vision region outside AI', () => {
+test('P02 uses nested SVG ellipses and highlights only the AI/CV intersection', () => {
   const src = read('components/VisionSets.vue')
-  assert.match(read('units/A.md'), /<VisionSets\s+\/>/)
-  assert.match(src,/data-set="ai-ml-dl"/)
-  assert.match(src,/data-set="cv"/)
-  assert.match(src,/data-set="vision-ai"[^>]+:clip-path=/)
-  assert.match(src,/전통 영상 처리/)
+  const p02 = read('units/A.md').split('lectureNumber: P02')[1].split('lectureNumber:')[0]
+  assert.match(p02, /<VisionSets\s+\/>/)
+  const find = name => {
+    const tag = src.match(new RegExp('<ellipse[^>]*data-set="' + name + '"[^>]*>'))?.[0]
+    assert.ok(tag, name)
+    return ['cx','cy','rx','ry'].map(attr => Number(tag.match(new RegExp(' ' + attr + '="([0-9.]+)"'))?.[1]))
+  }
+  const ai = find('ai'), ml = find('ml'), dl = find('dl'), cv = find('cv')
+  const inside = (shape,x,y) => ((x-shape[0])/shape[2])**2 + ((y-shape[1])/shape[3])**2 < 1
+  const perimeter = ([cx,cy,rx,ry]) => Array.from({length:360},(_,i) => {
+    const a = i * Math.PI / 180
+    return [cx + rx*Math.cos(a), cy + ry*Math.sin(a)]
+  })
+  assert.ok(perimeter(ml).every(p=>inside(ai,...p)))
+  assert.ok(perimeter(dl).every(p=>inside(ml,...p)))
+  for (const shape of [ai, ml, dl]) {
+    assert.ok(perimeter(cv).some(p=>inside(shape,...p)))
+    assert.ok(perimeter(cv).some(p=>!inside(shape,...p)))
+  }
+  assert.match(src, /useId\(\)/)
+  assert.match(src, /data-set="vision-ai"[^>]+:clip-path=/)
+  assert.match(src, /컴퓨터 비전.*Computer Vision/s)
+  assert.match(src, /[부품 ]3개/)
+  assert.match(p02, /넓이는 비율/)
 })
 
 test('workflow, method choice and RGB-to-features are drawn examples', () => {

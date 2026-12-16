@@ -25,12 +25,12 @@ concept: ai-ml-dl-cv
 title: "AI 기술로 사진의 문제를 풉니다"
 ---
 
-<LectureSlide number="P02" concept="ai-ml-dl-cv" title="AI 기술로 사진의 문제를 풉니다" lead="AI·ML·DL은 기술의 범위이고, 컴퓨터 비전은 사진과 영상의 문제를 다루는 분야입니다." foot="초록 실선은 컴퓨터 비전, 짙은 겹침은 Vision AI입니다. 영역의 크기는 비율이 아닙니다.">
+<LectureSlide number="P02" concept="ai-ml-dl-cv" title="AI 기술로 사진의 문제를 풉니다" lead="컴퓨터 비전은 사진·영상을 다루는 분야입니다. 문제에 따라 AI 없이도 풀 수 있습니다." foot="컴퓨터 비전과 AI의 겹침을 Vision AI로 표시했습니다. 개념도이며 넓이는 비율을 뜻하지 않습니다.">
 <VisionSets />
 </LectureSlide>
 
 <!--
-왼쪽의 포함 관계와 초록 경계의 겹침을 차례로 읽습니다. DL은 여러 층의 신경망을 쓰는 ML의 한 갈래입니다. 컴퓨터 비전은 AI 없이 전통 영상 처리만으로도 가능하며 이 개념 그림은 포함 관계와 겹침을 설명합니다.
+왼쪽의 포함 관계와 초록 경계의 겹침을 차례로 읽습니다. DL은 여러 층의 신경망을 쓰는 ML의 한 갈래입니다. 고정 카메라에서 밝은 바닥과 어두운 부품이 잘 구분된다면 밝기 기준으로 이진화하고, 서로 붙은 픽셀을 한 덩어리로 묶어 부품 수를 셀 수 있습니다. AI가 쓰였는지는 딥러닝 사용 여부와 같은 기준이 아닙니다. 반대로 음성 인식처럼 영상과 무관한 문제에 AI를 쓸 수도 있습니다. 그림은 영역 간 관계를 이해하기 위한 개념도입니다.
 
 참고
 - MIT 6.S191, Lecture 1 Intro to Deep Learning: https://introtodeeplearning.com/#schedule
