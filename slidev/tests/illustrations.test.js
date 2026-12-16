@@ -4,11 +4,13 @@ import test from 'node:test'
 
 const read = p => readFileSync(new URL('../'+p, import.meta.url),'utf8')
 
-test('P01 and P14 share three drawn examples of different outputs', async () => {
+test('P01 introduces the album and P14 keeps three drawn output examples', async () => {
   const { everyday } = await import('../lesson/everyday.js')
   assert.deepEqual(everyday.map(it => it.scene), ['album', 'floor', 'meeting'])
-  for (const file of ['OpeningExample','TaskExamples'])
-    assert.match(read('components/'+file+'.vue'), /<EverydayScene /)
+  assert.match(read('components/OpeningExample.vue'), /<EverydayScene scene="album"/)
+  const tasks = read('components/TaskExamples.vue')
+  assert.match(tasks, /<EverydayScene /)
+  assert.match(tasks, /everyday/)
   const src=read('components/EverydayScene.vue')
   for (const out of ['selection','box','mask'])
     assert.match(src,new RegExp('data-output="'+out+'"'))
@@ -43,7 +45,7 @@ test('P02 uses nested SVG ellipses and highlights only the AI/CV intersection', 
 })
 
 test('workflow, method choice and RGB-to-features are drawn examples', () => {
-  for (const [unit,cmp] of [['A','InspectionSteps'],['B','InspectionOptions'],['D','ChannelFilters']])
+  for (const [unit,cmp] of [['A','InspectionIntroduction'],['B','InspectionOptions'],['D','ChannelFilters']])
     assert.match(read('units/'+unit+'.md'),new RegExp('<'+cmp+'\\s*\\/>'))
   assert.match(read('components/ChannelFilters.vue'),/data-output-map/)
 })

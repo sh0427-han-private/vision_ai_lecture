@@ -1,53 +1,47 @@
-<script setup>
-import { computed } from 'vue'
-import { useNav, useSlideContext } from '@slidev/client'
-import { everyday } from '../lesson/everyday.js'
-
-const { $clicks } = useSlideContext()
-const { next, prev, isPrintMode } = useNav()
-const marked = computed(() => isPrintMode.value || $clicks.value > 0)
-</script>
-
 <template>
-  <section class="lecture-interaction opening-case">
-    <figure>
-      <AppleView :mode="marked ? 'mark' : 'photo'" />
-      <figcaption aria-live="polite">
-        {{ marked ? '사람이 그린 원입니다. AI가 찾은 결과는 아닙니다.' : '어디를 먼저 살펴보시겠어요?' }}
-      </figcaption>
+  <section class="ai-opening">
+    <figure class="album-example">
+      <div class="album-query"><span>사진 검색</span><strong>강아지</strong></div>
+      <EverydayScene scene="album" />
+      <figcaption>파일 이름에 ‘강아지’가 없어도 사진에서 찾는 예</figcaption>
     </figure>
-    <div class="opening-aside">
-      <div class="control-row">
-        <button type="button" :aria-pressed="marked" @click.stop="marked ? prev() : next()"
-          @keydown.space.stop @keydown.esc.stop.prevent="$event.target.blur()">
-          {{ marked ? '표시 가리기' : '사람이 확인한 곳 보기' }}
-        </button>
-      </div>
-      <div v-if="marked" class="familiar">
-        <h2>생활 속 사진에도 질문을 던져 볼까요?</h2>
-        <div v-for="item in everyday" :key="item.where" class="familiar-example">
-          <EverydayScene :scene="item.scene" />
-          <div><span>{{ item.where }}</span><p>{{ item.question }}</p></div>
+    <div class="methods">
+      <article class="method-card">
+        <span class="method-sign" aria-hidden="true">↳</span>
+        <div>
+          <h2>사람이 규칙을 써 줍니다</h2>
+          <p>“귀가 뾰족하면 강아지.” 그럼 귀가 접힌 강아지는요?</p>
         </div>
-      </div>
-      <div v-else class="prompt">
-        <h2>서로 같은 곳을 보셨나요?</h2>
-        <p>출하를 보류한다면, 사진에서 그 근거를 짚어 보세요.</p>
-      </div>
+      </article>
+      <article class="method-card">
+        <span class="method-sign" aria-hidden="true">◫</span>
+        <div>
+          <h2>예시에서 기준을 배웁니다 · 머신러닝</h2>
+          <p>귀나 얼굴처럼 볼 특징은 사람이 고르고, 구분하는 기준은 예시 사진에서 배웁니다.</p>
+        </div>
+      </article>
+      <article class="method-card">
+        <span class="method-sign" aria-hidden="true">▤</span>
+        <div>
+          <h2>볼 특징까지 배웁니다 · 딥러닝</h2>
+          <p>여러 층의 신경망이 사진을 보며 구분에 쓸 특징도 배웁니다.</p>
+        </div>
+      </article>
     </div>
   </section>
 </template>
 
 <style scoped>
-.opening-case { display:grid; grid-template-columns: 456px 1fr; gap:36px; align-items:center }
-.opening-case .apple-view { height:304px; border-radius:5px }
-.opening-case figcaption { text-align:center; font-size:14px }
-.opening-aside { display:flex; flex-direction:column-reverse; gap:18px }
-.opening-aside h2 { font-size:21px }
-.opening-aside button { padding:8px 18px; font-size:15px; background:var(--lecture-accent); color:white }
-.opening-aside button[aria-pressed="true"] { background:white; color:var(--lecture-accent) }
-.prompt p { margin-top:10px !important; max-width:294px; font-size:18px; color:var(--lecture-muted) }
-.familiar-example { display:grid; grid-template-columns:115px 1fr; gap:11px; align-items:center; margin-top:10px }
-.familiar span { display:block; color:var(--lecture-accent); font-size:14px; font-weight:650 }
-.familiar p { font-size:17px; font-weight:600 }
+.ai-opening { display:grid; grid-template-columns: .97fr 1.03fr; gap: 25px; align-items:center; }
+.ai-opening .album-example { min-width:0; padding:15px; border:1px solid var(--lecture-line); border-radius:10px; background:var(--lecture-surface); }
+.album-query { display:flex; align-items:center; gap:12px; margin-bottom:9px; }
+.album-query span { color:var(--lecture-muted); font-size:15px; font-weight:700; }
+.album-query strong { padding:4px 17px; border-radius:6px; border:1px solid var(--lecture-line); background:#fff; color:var(--lecture-ink); font-size:19px; }
+.album-example :deep(svg) { display:block; width:100%; height:auto; }
+.album-example figcaption { margin-top:8px; font-size:14px; }
+.methods { display:grid; gap:9px; }
+.method-card { display:grid; grid-template-columns:33px 1fr; gap:10px; align-items:start; padding:11px 12px; border:1px solid var(--lecture-line); border-radius:8px; background:var(--lecture-surface); }
+.method-sign { display:grid; place-items:center; width:32px; height:32px; border-radius:6px; background:#e6eff6; color:var(--lecture-blue); font-size:23px; font-weight:750; }
+.method-card h2 { font-size:19px; }
+.method-card p { margin:3px 0 0 !important; color:var(--lecture-muted); font-size:15px; }
 </style>
