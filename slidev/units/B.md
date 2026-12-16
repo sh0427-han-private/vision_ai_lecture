@@ -5,7 +5,7 @@ concept: task
 title: "검사 질문이 달라지면 정답 형식도 달라집니다"
 ---
 
-<LectureSlide number="P14" concept="task" title="검사 질문이 달라지면 정답 형식도 달라집니다" lead="같은 사과 사진에 붙인 세 가지 정답입니다. 하나를 고르면 생활 속 예시도 함께 볼 수 있습니다." foot="박스와 마스크는 사람이 그린 정답 예시입니다. 제품마다 사용하는 방법은 다를 수 있습니다.">
+<LectureSlide number="P14" concept="task" title="검사 질문이 달라지면 정답 형식도 달라집니다" lead="사진은 그대로입니다. ‘불량인가, 어디인가, 얼마나 넓은가’에 따라 붙이는 정답이 달라집니다." foot="표시한 값은 사람이 붙이는 정답 예시입니다. 모델이 나중에 예측할 답과 같은 형식입니다.">
 <TaskExamples />
 </LectureSlide>
 
@@ -24,7 +24,7 @@ concept: rules
 title: "판단 규칙은 사람이 조건을 적습니다"
 ---
 
-<LectureSlide number="P15" concept="rules" title="판단 규칙은 사람이 조건을 적습니다" lead="사람이 갈색의 범위를 정하고, 컴퓨터가 반점 한 점의 RGB 값을 그 범위와 비교합니다." foot="여기서 정한 범위는 예시입니다. 갈색 한 점만으로 사과가 불량인지 확정할 수는 없습니다.">
+<LectureSlide number="P15" concept="rules" title="판단 규칙은 사람이 조건을 적습니다" lead="사람이 갈색의 범위를 정하고, 컴퓨터가 반점 한 점의 RGB 값을 그 범위와 비교합니다." foot="색 범위는 예시입니다. 한 점을 후보로 남기는 규칙이지, 사과 전체의 불량을 판정하는 기준은 아닙니다.">
 <BrownRule />
 </LectureSlide>
 
@@ -76,7 +76,7 @@ concept: task-model-data
 title: "이 검사에 필요한 정답을 골라봅니다"
 ---
 
-<LectureSlide number="P18" concept="task-model-data" title="이 검사에 필요한 정답을 골라봅니다" lead="결함이 차지하는 면적을 픽셀 수로 재려면 어떤 정답을 붙여야 할까요?" foot="정답 형식을 정하면 모아야 할 사진과 표시할 정보도 정해집니다.">
+<LectureSlide number="P18" concept="task-model-data" title="이 검사에 필요한 정답을 골라봅니다" lead="결함이 차지하는 면적을 픽셀 수로 재려면 어떤 정답을 붙여야 할까요?" foot="마스크에서 결함 칸만 셉니다. 실제 면적(㎟)에는 촬영 배율이나 픽셀 크기 보정도 필요합니다.">
 <TaskExamples challenge />
 </LectureSlide>
 

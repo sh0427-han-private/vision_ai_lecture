@@ -4,14 +4,14 @@ import { studySplit } from '../lesson/teaching-visual-values.js'
 
 <template>
   <figure class="study-split">
-    <p>칸 하나 = 사진 10장</p>
+    <p>칸 하나 = 사진 10장 · 세 집합은 사과별로 겹치지 않게 나눕니다.</p>
     <div class="split-tiles">
       <section v-for="part in studySplit" :key="part.name" :data-study-split="part.tone">
         <h2>{{ part.name }} <strong>{{ part.samples }}장</strong></h2>
         <div class="tile-field" :style="{ '--tile-columns': part.columns }" aria-hidden="true">
           <i v-for="tile in part.tiles" :key="tile" class="split-tile"/>
         </div>
-        <p>{{ part.role }}</p>
+        <p>{{ part.tone === 'validation' ? '모델·알림 기준 선택' : part.tone === 'test' ? '고정 기준으로 평가' : part.role }}</p>
       </section>
     </div>
   </figure>

@@ -20,20 +20,20 @@ function reset() {
 </script>
 
 <template>
-  <div class="lecture-interaction training-lab" @keydown.stop @touchstart.stop @touchend.stop>
-    <div class="training-context"><AppleView zoom/><span>사과 사진과 정답으로 배우는 원리를 작은 숫자 예제로 확인합니다.</span></div>
+  <div class="lecture-interaction training-lab" @keydown.stop @keydown.esc.prevent="$event.target.blur()" @touchstart.stop @touchend.stop>
+    <div class="training-context"><AppleView zoom/><span>사과 판정과는 다른 작은 예제입니다. 예측이 틀리면 값을 어떻게 바꾸는지만 살펴봅니다.</span></div>
     <div class="training-layout">
       <section class="training-calculation">
         <h2>정답 4를 맞히도록 학습시키면?</h2>
-        <div class="training-input"><span>입력 {{ training.input }}</span><span aria-hidden="true">→</span><span>예측 = W × 입력</span><span aria-hidden="true">→</span><span>정답 {{ training.target }}</span></div>
-        <div class="training-equation" aria-live="polite">ŷ = {{ format(weight) }} × 2 = <strong data-learning="prediction">{{ format(result.predicted) }}</strong></div>
+        <div class="training-input"><span>고정 입력 {{ training.input }}</span><span aria-hidden="true">·</span><span>비교할 정답 {{ training.target }}</span></div>
+        <div class="training-equation" aria-live="polite">예측 = {{ format(weight) }} × {{ training.input }} = <strong data-learning="prediction">{{ format(result.predicted) }}</strong></div>
         <div class="control-row">
           <button class="training-step" type="button" :disabled="steps >= 8" @click="train">학습 1단계</button>
           <button type="button" @click="reset">초기화</button>
           <span>{{ steps }}회 갱신</span>
         </div>
         <p>가중치 W = <b data-learning="weight">{{ format(weight) }}</b></p>
-        <p>손실 = ({{ format(result.predicted) }} − 4)² = <b data-learning="loss">{{ format(result.loss) }}</b></p>
+        <p>손실 = ({{ format(result.predicted) }} − {{ training.target }})² = <b data-learning="loss">{{ format(result.loss) }}</b></p>
       </section>
       <section class="training-chart">
         <h2>예측이 정답에 가까워지는 과정</h2>

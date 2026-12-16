@@ -2,7 +2,11 @@
 import { onMounted, ref } from 'vue'
 import { apple } from '../lesson/assets.js'
 const channels = ref([])
+const sourcePhoto = ref('')
+const location = { x:118, y:45 }
+const rgb = ref([])
 const error = ref('')
+
 
 onMounted(async () => {
   try {
@@ -15,6 +19,9 @@ onMounted(async () => {
     const context = canvas.getContext('2d', { willReadFrequently: true })
     context.drawImage(image, 0, 0, canvas.width, canvas.height)
     const buffer = context.getImageData(0, 0, canvas.width, canvas.height).data
+    const source = canvas.toDataURL('image/png')
+    const i = (location.y * canvas.width + location.x) * 4
+    rgb.value = Array.from(buffer.slice(i, i+3))
     channels.value = ['R', 'G', 'B'].map((name, channel) => {
       const layer = context.createImageData(canvas.width, canvas.height)
       for (let i = 0; i < buffer.length; i += 4) {
@@ -24,6 +31,7 @@ onMounted(async () => {
       context.putImageData(layer, 0, 0)
       return { name, src: canvas.toDataURL('image/png') }
     })
+    sourcePhoto.value = source
   } catch {
     error.value = '사진을 숫자로 읽을 수 없습니다.'
   }
@@ -31,12 +39,22 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div v-if="channels.length" class="channel-picture">
-    <figure><AppleView/><figcaption>RGB 사진</figcaption></figure>
-    <figure v-for="channel in channels" :key="channel.name">
-      <img :src="channel.src" :alt="`${channel.name} 채널의 위치별 값`">
-      <figcaption>{{ channel.name }} 채널 · H×W</figcaption>
-    </figure>
+  <div v-if="sourcePhoto" class="rgb-map-example" data-input-shape="128×192×3">
+    <div class="channel-picture" :style="{ '--pick-x': (location.x + .5)/192*100+'%', '--pick-y': (location.y+.5)/128*100+'%' }">
+      <figure><div class="marked"><img :src="sourcePhoto" alt="192×128로 줄인 사과 사진"><i /></div><figcaption>RGB 사진 · 128×192×3</figcaption></figure>
+      <figure v-for="(channel,i) in channels" :key="channel.name">
+        <div class="marked"><img :src="channel.src" :alt="`${channel.name} 채널의 위치별 값`"><i /></div>
+        <figcaption>{{ channel.name }} 채널 · 이 점은 <b>{{ rgb[i] }}</b></figcaption>
+      </figure>
+    </div>
+    <p class="featured-stat" data-source-rgb>같은 위치 (x {{ location.x }}, y {{ location.y }})  →  RGB ({{ rgb.join(', ') }})</p>
   </div>
   <p v-else role="status">{{ error || '색 채널 계산 중' }}</p>
 </template>
+
+<style scoped>
+.rgb-map-example { display:grid; gap:15px }
+.rgb-map-example .marked { position:relative }
+.marked i { position:absolute; left:var(--pick-x); top:var(--pick-y); width:13px; height:13px; transform:translate(-50%,-50%); border:2px solid #fce04f; outline:2px solid #182b48; border-radius:50%; pointer-events:none }
+.channel-picture figcaption { font-size:15px }
+</style>

@@ -19,6 +19,9 @@ onMounted(async () => {
   }
 })
 const examples = computed(() => props.compare ? [rgb.value, dimPixel(rgb.value)] : [rgb.value])
+const x = value => 28 + value * 2.02
+const ordinate = i => 24 + i*39
+const passes = (v,i) => v >= range[i][0] && v <= range[i][1]
 </script>
 
 <template>
@@ -32,15 +35,26 @@ const examples = computed(() => props.compare ? [rgb.value, dimPixel(rgb.value)]
         <span>{{ i ? '밝기 × 0.48' : '반점 한 점' }}</span>
         <i :style="{ background: 'rgb(' + pixel.join(',') + ')' }"/>
         <b class="example-rgb">{{ pixel.join(' · ') }}</b>
-        <strong :class="{ miss: !isBrown(pixel) }">{{ isBrown(pixel) ? '후보' : '놓침' }}</strong>
+        <strong :class="{ miss: !isBrown(pixel) }">{{ isBrown(pixel) ? '후보' : '제외' }}</strong>
       </figcaption>
     </figure>
     <section>
-      <h2>{{ compare ? '같은 규칙인데 왜 놓쳤을까요?' : '갈색 후보를 고르는 규칙' }}</h2>
-      <div class="limits">
+      <h2>{{ compare ? '왜 이 점이 빠졌을까요?' : '갈색 후보를 고르는 규칙' }}</h2>
+      <svg v-if="compare" class="threshold-ranges" viewBox="0 0 296 146" role="img" aria-label="같은 RGB 허용 구간에 밝기 변화 전의 점과 변화 뒤의 사각형을 놓았습니다. 낮아진 R과 G는 구간 밖, B는 안입니다. 가로축은 값이 작을수록 왼쪽입니다.">
+        <g v-for="([lo,hi],i) in range" :key="i" :transform="'translate(0 '+ ordinate(i)+')'">
+          <text x="9" y="4">{{ 'RGB'[i] }}</text>
+          <path d="M28 0H281" stroke="#aabace" stroke-width="2"/>
+          <path :d="'M'+x(lo)+' 0H'+ x(hi)" stroke="#7db79d" stroke-width="8" />
+          <text :x="x(lo)" y="16">{{ lo }}</text><text :x="x(hi)" y="16">{{ hi }}</text>
+          <circle :cx="x(rgb[i])" cy="0" r="4.5" fill="#1a5f9a" stroke="white"/>
+          <rect :x="x(examples[1][i])-4" y="-4" width="8" height="8" :fill="passes(examples[1][i],i) ? '#174c41' : '#ab531e'" stroke="#fff"/>
+        </g>
+        <text x="131" y="141">● 원본　■ 어두운 예</text>
+      </svg>
+      <div v-else class="limits">
         <span v-for="([lo,hi],i) in range" :key="i">{{ 'RGB'[i] }} {{ lo }}~{{ hi }}</span>
       </div>
-      <p v-if="compare">밝기를 낮추자 R과 G가 하한보다 작아졌습니다.</p>
+      <p v-if="compare">낮아진 R·G가 통과 구간 밖입니다.</p>
       <p v-else>R, G, B가 모두 범위 안에 있어야 이 점을 후보로 남깁니다.</p>
     </section>
   </div>
@@ -66,4 +80,6 @@ const examples = computed(() => props.compare ? [rgb.value, dimPixel(rgb.value)]
 .compare .limits { flex-direction:column; font-size:15px; margin:12px 0 }
 .compare .limits span { padding:4px 12px }
 .compare p { font-size:16px }
+.threshold-ranges { width:100%; height:146px; display:block; margin-top:5px }
+.threshold-ranges text { text-anchor:middle; fill:#345477; font-size:12px; font-weight:650 }
 </style>

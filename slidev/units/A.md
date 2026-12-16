@@ -44,7 +44,7 @@ concept: vision-value
 title: "많은 사진에서 확인할 대상을 좁힙니다"
 ---
 
-<LectureSlide number="P03" concept="vision-value" title="많은 사진에서 확인할 대상을 좁힙니다" lead="검사할 사진이 계속 쌓일 때, 먼저 의심스러운 위치를 찾으면 사람이 확인할 범위를 줄일 수 있습니다." foot="찾은 후보만큼이나 놓친 실제 결함도 중요합니다.">
+<LectureSlide number="P03" concept="vision-value" title="많은 사진에서 확인할 대상을 좁힙니다" lead="검사할 사진이 계속 쌓일 때, 먼저 의심스러운 위치를 찾으면 사람이 확인할 범위를 줄일 수 있습니다." foot="후보 표시는 설명용입니다. 실제 검사는 놓친 결함과 잘못 표시한 곳을 따로 확인합니다.">
 <InspectionSteps />
 </LectureSlide>
 
@@ -118,12 +118,14 @@ concept: hwc
 title: "RGB 사진을 채널별로 펼쳐 봅니다"
 ---
 
-<LectureSlide number="P07" concept="hwc" title="RGB 사진을 채널별로 펼쳐 봅니다" lead="세 색 채널의 같은 위치를 맞추면 한 픽셀의 색을 복원할 수 있습니다." foot="표현 순서는 H×W×3 또는 3×H×W일 수 있습니다. 축 순서를 먼저 확인하세요.">
+<LectureSlide number="P07" concept="hwc" title="RGB 사진을 채널별로 펼쳐 봅니다" lead="세 색 채널의 같은 위치를 맞추면 한 픽셀의 색을 복원할 수 있습니다." foot="배열 모양은 값이 들어가는 틀입니다. 모양이 같아도 화소값이나 사진의 내용은 다를 수 있습니다.">
 <ImageEncoding />
 </LectureSlide>
 
 <!--
 앞 장에서 고른 한 지점의 RGB가 모든 지점에 반복된다고 생각하게 합니다. 각 채널 이미지는 같은 사진을 채널별로 읽은 교육용 컬러 표현입니다.
+
+세 채널은 같은 128×192 축소 RGB 사진에서 꺼냅니다. x는 왼쪽, y는 위쪽부터 0으로 셉니다. 배열 축은 예를 들어 H×W×3 또는 3×H×W 순서일 수 있습니다.
 
 참고
 - Szeliski, Computer Vision: Algorithms and Applications, 2판, 영상 형성과 처리: https://link.springer.com/book/10.1007/978-3-030-34372-9
@@ -156,7 +158,7 @@ concept: resolution
 title: "해상도를 낮추면 반점을 알아볼 수 있을까요?"
 ---
 
-<LectureSlide number="P09" concept="resolution" title="해상도를 낮추면 반점을 알아볼 수 있을까요?" lead="같은 위치를 같은 크기로 확대했습니다. 해상도를 바꿔 반점의 경계가 어떻게 달라지는지 비교하세요." foot="촬영에서 사라진 세부 정보는 모델에 입력되지 않습니다.">
+<LectureSlide number="P09" concept="resolution" title="해상도를 낮추면 반점을 알아볼 수 있을까요?" lead="같은 위치를 같은 크기로 확대했습니다. 해상도를 바꿔 반점의 경계가 어떻게 달라지는지 비교하세요." foot="촬영에서 사라진 세부 정보는 모델에 입력되지 않습니다. 작게 줄이기 전에 필요한 반점 크기를 확인합니다.">
 <ResolutionLab />
 </LectureSlide>
 
@@ -174,7 +176,7 @@ concept: lighting
 title: "같은 반점도 조명에 따라 다르게 기록됩니다"
 ---
 
-<LectureSlide number="P10" concept="lighting" title="같은 반점도 조명에 따라 다르게 기록됩니다" lead="같은 사과라도 조명을 바꾸면 표면과 배경의 밝기값이 함께 바뀝니다." foot="조명 때문에 달라진 픽셀값과 실제 결함의 변화를 구분합니다.">
+<LectureSlide number="P10" concept="lighting" title="같은 반점도 조명에 따라 다르게 기록됩니다" lead="같은 사과라도 조명을 바꾸면 표면과 배경의 밝기값이 함께 바뀝니다." foot="화면 밝기만 낮춘 예시입니다. 반점은 그대로지만 픽셀값은 달라질 수 있습니다.">
 <AppleComparisons :cases="[[&quot;원본&quot;,&quot;밝기 1.0×&quot;,{&quot;mode&quot;:&quot;mark&quot;,&quot;zoom&quot;:true}],[&quot;어두운 예&quot;,&quot;밝기 0.48×&quot;,{&quot;mode&quot;:&quot;mark&quot;,&quot;zoom&quot;:true,&quot;filter&quot;:&quot;brightness(.48)&quot;}]]" />
 </LectureSlide>
 
@@ -211,7 +213,7 @@ concept: diversity
 title: "겉모습이 달라도 같은 정답을 붙일 수 있습니다"
 ---
 
-<LectureSlide number="P12" concept="diversity" title="겉모습이 달라도 같은 정답을 붙일 수 있습니다" lead="사과의 모양과 색은 달라질 수 있습니다. 검사 기준에서 중요하지 않은 차이도 데이터에 포함합니다." foot="어떤 차이를 같은 종류로 볼지는 과제를 정할 때 합의합니다.">
+<LectureSlide number="P12" concept="diversity" title="겉모습이 달라도 같은 정답을 붙일 수 있습니다" lead="둘 다 사과입니다. 그런데 질문이 ‘출하해도 될까?’로 바뀌면 같은 정답일까요?" foot="‘무엇인가’와 ‘출하 가능한가’는 서로 다른 질문입니다. 정답은 검사 목적에 맞춰 붙입니다.">
 <AppleComparisons :cases="[[&quot;사진 A&quot;,&quot;종류 · 사과&quot;,{&quot;normal&quot;:true}],[&quot;사진 B&quot;,&quot;종류 · 사과&quot;,{&quot;mode&quot;:&quot;mark&quot;}]]" />
 </LectureSlide>
 
@@ -230,7 +232,7 @@ concept: relevant-change
 title: "작은 차이가 검사 결과를 바꿀 수 있습니다"
 ---
 
-<LectureSlide number="P13" concept="relevant-change" title="작은 차이가 검사 결과를 바꿀 수 있습니다" lead="조명이 달라진 사진과 반점이 생긴 사진을 비교합니다. 두 변화 중 어느 쪽이 불량 정답을 바꿀까요?" foot="검사 목표가 같다면 조명 변화와 결함 변화에 다른 기준을 적용합니다.">
+<LectureSlide number="P13" concept="relevant-change" title="작은 차이가 검사 결과를 바꿀 수 있습니다" lead="조명이 달라진 사진과 반점이 생긴 사진을 비교합니다. 두 변화 중 어느 쪽이 불량 정답을 바꿀까요?" foot="이 강의의 검사 기준: 표시된 반점이 있으면 불량. 조명만 바뀌면 정답은 그대로입니다.">
 <AppleComparisons :cases="[[&quot;정상&quot;,&quot;지정 반점 없음&quot;,{&quot;normal&quot;:true}],[&quot;불량&quot;,&quot;지정 반점 있음&quot;,{&quot;mode&quot;:&quot;mark&quot;}],[&quot;불량&quot;,&quot;같은 반점, 더 어두운 화면&quot;,{&quot;mode&quot;:&quot;mark&quot;,&quot;filter&quot;:&quot;brightness(.48)&quot;}]]" />
 </LectureSlide>
 

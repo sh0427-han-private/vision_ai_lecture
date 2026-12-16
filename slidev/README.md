@@ -57,3 +57,5 @@ npm run dev -- redesign-preview.md --bind 127.0.0.1
 Pages 워크플로는 정적 덱을 `.pages/slidev/`에 복사한 뒤 기존 표지, Intro, Course, 학습 보기의 주소를 만듭니다. 장별 주소는 기존 ID와 Slidev 장 번호를 대조해 연결합니다. 공개 전에 기존 주소, 새 장별 주소의 새로고침, 이미지, 글꼴과 실습을 같은 하위 경로에서 확인합니다.
 
 전체 장별 그림 검토는 [예시와 시각자료 전수표](VISUAL_AUDIT.md)에 기록했습니다.
+
+2차 개정에서 어떤 예를 바꾸고 무엇을 유지했는지는 [단원별 검토 기록](COURSE_REVIEW.md)에 있습니다.
