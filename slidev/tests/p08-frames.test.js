@@ -4,7 +4,7 @@ import test from 'node:test'
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
 
-test('P08 keeps the existing title and contains only the frame example', () => {
+test('P08 keeps the existing title and uses frames without reintroducing cart tracking', () => {
   const p08 = read('units/A.md').match(/lectureNumber: P08[\s\S]*?(?=lectureNumber: P09)/)?.[0]
   assert.ok(p08)
   assert.match(p08, /title: "프레임을 시간순으로 쌓으면 영상이 됩니다"/)

@@ -145,14 +145,19 @@ concept: video-frames
 title: "프레임을 시간순으로 쌓으면 영상이 됩니다"
 ---
 
-<LectureSlide number="P08" concept="video-frames" title="프레임을 시간순으로 쌓으면 영상이 됩니다" lead="고정 카메라에서 공이 왼쪽에서 오른쪽으로 굴러갑니다. 한 시점에 찍힌 그림 한 장이 프레임입니다." foot="같은 크기의 RGB 프레임 H×W×3을 T장 쌓으면 T×H×W×3입니다.">
+<LectureSlide number="P08" concept="video-frames" title="프레임을 시간순으로 쌓으면 영상이 됩니다" lead="한 시점에 찍힌 그림 한 장을 프레임이라고 합니다. 같은 카메라로 찍은 여러 장에서 위치를 비교해 보세요." foot="같은 크기의 RGB 프레임 H×W×3을 T장 쌓으면 T×H×W×3입니다.">
 <P08Frames />
 </LectureSlide>
 
 <!--
-진행 3분. 고정 카메라에서 0.25초 간격으로 찍었다고 가정한 네 그림을 왼쪽부터 읽습니다. “오른쪽 끝부터 보여 주면 어느 쪽으로 움직여 보일까요?” 답을 잠깐 기다립니다. ‘느리게 재생’을 한 번 누릅니다. 재생은 같은 네 장을 0.5초 간격으로 보여 줍니다. ‘다음 프레임’만 보이는 설정에서는 그림을 한 장씩 넘깁니다. T는 프레임 수입니다. “이번엔 장수가 아니라, 한 장 안에서 반점의 세부가 얼마나 남는지 볼게요.”
+3분 운영
+- 0:00–2:00 · 첫 그림부터 공의 위치를 짚고 “마지막 사진부터 보면 어느 쪽으로 굴러갈까요?”라고 묻는다. ‘느리게 재생’으로 같은 네 장을 원래 순서대로 한 번 보여 준다. 원래 촬영 간격은 0.25초, 느린 재생은 0.5초다. 동작 줄이기 환경은 ‘다음 프레임’을 세 번 누른다.
+- 2:00–3:00 · ‘도로 장면 보기’를 누른다. “다음 두 장에서 보행자는 어느 쪽으로 움직일까요?” 답을 듣고 ‘연속 사진 보기’로 도로 경계와 발의 위치를 비교한다. 사진 세 장에서 이미 움직인 방향은 확인해도 앞으로 어떻게 움직일지는 확정하지 못한다.
+- 테슬라 FSD (Supervised)는 카메라 입력을 신경망으로 처리하며 운전자의 지속적인 감독이 필요한 운전자 보조 기능이다. 이 고정 시점 그림은 실제 차량 화면이나 내부 판단 절차가 아니다. “움직임은 여러 장을 비교했죠. 한 장 안에 작은 반점은 얼마나 남을까요?”
 
 참고
+- Tesla, Model S Owner’s Manual, Full Self-Driving (Supervised): https://www.tesla.com/ownersmanual/models/en_us/GUID-2CB60804-9CEA-4F4B-8B04-09B991368DC5.html
+- Tesla, Full Self-Driving (Supervised) 지원 안내: https://www.tesla.com/support/fsd
 - Szeliski, Computer Vision: Algorithms and Applications, 2판, 영상 형성과 처리: https://link.springer.com/book/10.1007/978-3-030-34372-9
 -->
 
