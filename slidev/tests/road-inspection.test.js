@@ -47,3 +47,9 @@ test('P08 and P46 have consistent screen and presenter handoffs', () => {
     assert.match(guide.split('\n').find(line => line.startsWith('| [' + id + ']')), pattern)
   }
 })
+
+test('opening the data tab first cannot disclose the answers for A / B / C', () => {
+  const dataTab = read('components/InspectionData.vue')
+  assert.doesNotMatch(dataTab, /anomaly-demo|AnomalyPartScene|찍힘|반사/)
+  assert.match(dataTab, /고리/)
+})

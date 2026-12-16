@@ -1,20 +1,22 @@
 <script setup>
-import { anomalyResults, defaultAnomalyCutoff } from '../lesson/anomaly-demo.js'
-
-const samples = anomalyResults(defaultAnomalyCutoff)
-const normals = samples.filter(part => !part.defective)
+// Separate examples: this tab is available before the brightness quiz is revealed.
+const normals = [
+  { id: 'light', fill: '#c4d4de' },
+  { id: 'dark', fill: '#8cabb8' },
+]
+const samples = [{ id: 'chip', fill: '#c4d4de', chipped: true }, ...normals]
 </script>
 
 <template>
   <section class="data-choices" aria-label="검사 자료에 따라 방법 고르기">
-    <h2>사진이 얼마나 다르면 불량일까요?</h2>
+    <h2>고리 가장자리가 깨졌는지 검사하려면 어떤 자료가 필요할까요?</h2>
     <div class="data-columns">
       <article>
         <h3>정상·불량 정답이 있어요</h3>
         <div class="samples">
           <figure v-for="part in samples" :key="part.id">
-            <AnomalyPartScene :scene="part.id" :gray="part.gray" />
-            <figcaption>{{ part.defective ? '불량' : '정상' }}</figcaption>
+            <InspectionRing :fill="part.fill" :chipped="part.chipped" />
+            <figcaption>{{ part.chipped ? '불량' : '정상' }}</figcaption>
           </figure>
         </div>
         <strong>구별할 단서를 배워요</strong>
@@ -24,7 +26,7 @@ const normals = samples.filter(part => !part.defective)
         <h3>정상 사진만 있어요</h3>
         <div class="samples">
           <figure v-for="part in normals" :key="part.id">
-            <AnomalyPartScene :scene="part.id" :gray="part.gray" />
+            <InspectionRing :fill="part.fill" />
             <figcaption>정상</figcaption>
           </figure>
           <figure class="unknown">
@@ -37,10 +39,10 @@ const normals = samples.filter(part => !part.defective)
       <article>
         <h3>대표 사진이 부족해요</h3>
         <div class="samples">
-          <svg viewBox="0 0 200 70" role="img" aria-label="눈금과 양쪽 경계를 기준으로 찍힘의 폭을 재는 예">
+          <svg viewBox="0 0 200 70" role="img" aria-label="눈금과 양쪽 경계를 기준으로 깨진 부분의 폭을 재는 예">
             <rect x="10" y="4" width="180" height="25" rx="4" fill="#dceaf5" stroke="#6290af"/>
             <path v-for="n in 17" :key="n" :d="'M' + (10 + n * 10) + ' 29v-' + (n % 5 ? 8 : 16)" stroke="#315776" stroke-width="2"/>
-            <path d="M10 44H70Q100 72 130 44H190V68H10Z" fill="#bbcdd6"/>
+            <path d="M10 44H70L85 60L114 55L130 44H190V68H10Z" fill="#bbcdd6"/>
             <path d="M70 29V60M130 29V60" stroke="#a34e19" stroke-dasharray="3 2"/>
             <path d="M70 37H130M75 34L70 37L75 40M125 34L130 37L125 40" stroke="#a34e19" fill="none" stroke-width="2"/>
           </svg>
@@ -62,7 +64,7 @@ const normals = samples.filter(part => !part.defective)
 .data-columns strong { color: var(--lecture-accent); }
 .samples { display: flex; justify-content: center; align-items: center; height: 76px; gap: 5px; }
 .samples figure { flex: 1; text-align: center; }
-.samples :deep(.anomaly-part), .unknown div { height: 39px; }
+.samples figure svg, .unknown div { height: 39px; margin-inline: auto; }
 .samples figcaption { margin-top: 2px; font-weight: 650; }
 .unknown div { background: #e2ecf6; border-radius: 6px; color: #48647b; font-size: 24px; font-weight: 700; }
 .samples > svg { height: 67px; width: auto; }
