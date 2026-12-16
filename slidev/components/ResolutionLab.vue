@@ -37,7 +37,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="lecture-interaction resolution-lab" @keydown.stop @touchstart.stop @touchend.stop>
+  <div class="lecture-interaction resolution-lab" @keydown.esc.capture.prevent.stop="$event.target.blur()" @keydown.stop @touchstart.stop @touchend.stop>
     <div class="control-row">
       <button v-for="(width, i) in sizes" :key="width" type="button" :aria-pressed="selected === i" @click="selected = i">{{ width }}×{{ width * 9 / 16 }}</button>
     </div>

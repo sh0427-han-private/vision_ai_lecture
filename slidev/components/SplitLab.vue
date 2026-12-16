@@ -18,7 +18,7 @@ const labels = { train: '학습', validation: '검증', test: '테스트' }
         <h2>{{ label }} · {{ split[partition].length }}장</h2>
         <ul>
           <li v-for="frame in split[partition]" :key="frame" :class="{ 'shared-frame': split.shared.includes(frame[0]) }">
-            {{ frame[0] }}<span>{{ frame[1] }}번 사진</span>
+            <GroupPhoto :frame="frame" /><span>사과 <strong>{{ frame }}</strong></span>
           </li>
         </ul>
       </section>
@@ -28,3 +28,8 @@ const labels = { train: '학습', validation: '검증', test: '테스트' }
     </p>
   </div>
 </template>
+
+<style scoped>
+.split-lab .split-columns li { justify-content: start; gap: 8px; }
+.split-lab .split-columns li strong { color: var(--lecture-ink); font-size: 16px; }
+</style>

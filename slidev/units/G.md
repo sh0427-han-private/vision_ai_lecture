@@ -5,12 +5,12 @@ concept: threshold
 title: "불량 알림 기준을 바꾸면 어떤 오류가 늘까요?"
 ---
 
-<LectureSlide number="P48" concept="threshold" title="불량 알림 기준을 바꾸면 어떤 오류가 늘까요?" lead="임계값을 낮추기 전에 놓친 불량과 잘못 울린 알림 중 어느 쪽이 늘어날지 예측하세요." foot="교육용 100건은 기준 선택용입니다. 테스트에서는 같은 기준을 고정합니다.">
+<LectureSlide number="P48" concept="threshold" title="불량 알림 기준을 바꾸면 어떤 오류가 늘까요?" lead="하루 100건을 검사하고 알림은 25건까지 확인할 수 있습니다. 이 한도 안에서 불량을 가장 적게 놓치는 기준은 무엇일까요?" foot="교육용 검증 자료입니다. 세 기준을 비교한 뒤 하나를 고르고, 별도 테스트에서는 그 기준을 바꾸지 않습니다.">
 <ScoreExercise />
 </LectureSlide>
 
 <!--
-먼저 한 사과 점수 0.60을 비교하고, 실제 정상·불량 100건의 오분류를 확인합니다. 기준을 높여 놓치는 불량이 늘어나는지 묻습니다. 점수는 보정된 확률이 아닙니다.
+하루치로 가정한 검증용 100건입니다. 점수 0.60인 사과를 예로 들어 기준을 낮추면 어떤 오류가 늘지 먼저 예측하게 합니다. 0.30은 알림 50건·놓침 0건, 0.50은 22건·2건, 0.70은 13건·9건입니다. 점수는 보정된 확률이 아닙니다.
 
 참고
 - scikit-learn, Tuning the decision threshold: https://scikit-learn.org/stable/modules/classification_threshold.html
@@ -23,7 +23,7 @@ concept: confusion
 title: "정답과 예측을 네 칸으로 셉니다"
 ---
 
-<LectureSlide number="P49" concept="confusion" title="정답과 예측을 네 칸으로 셉니다" lead="세로의 실제 정답과 가로의 모델 예측을 교차해, 놓친 불량과 잘못 알린 정상을 찾습니다." foot="이 표는 앞 실습과 같은 100건을 기준 0.50에서 읽은 결과입니다.">
+<LectureSlide number="P49" concept="confusion" title="정답과 예측을 네 칸으로 셉니다" lead="기준을 0.50으로 놓고 ‘예측 · 불량’ 열을 더해 보세요. 하루에 알림을 몇 건 확인해야 할까요?" foot="찾아낸 불량 18건과 잘못 알린 정상 4건을 합하면 알림은 22건입니다. 하루 한도 25건 안에 듭니다.">
 <ScoreMatrix />
 </LectureSlide>
 
@@ -41,7 +41,7 @@ concept: imbalance
 title: "모두 정상이라고 해도 정확도는 80%입니다"
 ---
 
-<LectureSlide number="P50" concept="imbalance" title="모두 정상이라고 해도 정확도는 80%입니다" lead="정상 80건과 불량 20건에서 모든 사진을 정상으로 보내면, 무엇을 맞추고 무엇을 놓칠까요?" foot="정확도와 함께 실제 불량을 몇 개 찾았는지 확인해야 합니다.">
+<LectureSlide number="P50" concept="imbalance" title="모두 정상이라고 해도 정확도는 80%입니다" lead="같은 검증 자료에서 전부 정상으로 판정해 봅시다. 알림이 하나도 없으면 좋은 검사일까요?" foot="하루 알림 25건을 넘지 않아도 불량을 모두 놓칠 수 있습니다. 정확도만으로는 판단하기 어렵습니다.">
 <ScoreExercise mode="accuracy" />
 </LectureSlide>
 
@@ -59,7 +59,7 @@ concept: metrics
 title: "알림을 얼마나 믿고, 불량을 얼마나 찾았나요?"
 ---
 
-<LectureSlide number="P51" concept="metrics" title="알림을 얼마나 믿고, 불량을 얼마나 찾았나요?" lead="정밀도는 알림 중 실제 불량의 비율, 재현율은 실제 불량 중 찾아낸 비율입니다." foot="기준 0.50에서 두 비율의 분모는 각각 22건과 20건입니다.">
+<LectureSlide number="P51" concept="metrics" title="알림을 얼마나 믿고, 불량을 얼마나 찾았나요?" lead="정밀도는 알림 중 실제 불량의 비율이고, 재현율은 실제 불량 중 찾아낸 비율입니다." foot="이 검증 예시에서는 세 후보 중 0.50을 고릅니다. 기준을 고정한 뒤 별도 테스트에서 최종 성능을 확인합니다.">
 <ScoreExercise mode="metrics" />
 </LectureSlide>
 

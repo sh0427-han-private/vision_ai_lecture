@@ -1,12 +1,27 @@
+<script setup>
+const questions = [
+  ['input', '사진은 컴퓨터에 어떻게 들어가나요?', '픽셀마다 밝기나 RGB 값이 숫자 배열에 들어갑니다.'],
+  ['features', 'CNN은 작은 특징을 어떻게 찾나요?', '같은 커널을 옮기며 계산해 특징 맵의 한 칸씩 채웁니다.'],
+  ['training', '학습할 때 무엇이 바뀌나요?', '학습에서는 오차에 따라 가중치를 바꾸고, 추론에서는 고정합니다.'],
+  ['evaluation', '새 조명에서도 불량을 찾는지 어떻게 확인하나요?', '기준을 고정하고 처음 보는 사과에서 조명별로 놓친 불량과 잘못 울린 알림을 셉니다.'],
+]
+</script>
+
 <template>
-  <div class="recap-questions lecture-interaction" @keydown.stop @touchstart.stop @touchend.stop>
-    <details v-for="[question, answer] in [
-      ['사진은 컴퓨터에 어떻게 들어가나요?', '픽셀 위치마다 밝기 또는 RGB 숫자가 배열에 들어갑니다.'],
-      ['CNN은 작은 특징을 어떻게 찾나요?', '같은 커널로 여러 영역의 값을 계산해 특징 맵을 만듭니다.'],
-      ['학습할 때 무엇이 바뀌나요?', '예측과 정답으로 손실을 계산하고 커널과 분류기의 가중치를 갱신합니다.'],
-      ['새로운 사과에서도 잘 되는지 어떻게 확인하나요?', '검증에서 기준을 정한 뒤 처음 보는 사과 그룹의 오류를 확인합니다.'],
-    ]" :key="question">
-      <summary>{{ question }}</summary><p>{{ answer }}</p>
-    </details>
+  <div class="recap-questions lecture-interaction illustrated-recap" @keydown.stop @keydown.esc.prevent="$event.target.blur()" @touchstart.stop @touchend.stop>
+    <section v-for="[topic, question, answer] in questions" :key="topic" :data-recap-figure="topic">
+      <LessonMiniGraphic :topic="topic"/>
+      <details>
+        <summary>{{ question }}</summary><p>{{ answer }}</p>
+      </details>
+    </section>
   </div>
 </template>
+
+<style scoped>
+.illustrated-recap { grid-template-columns: 1fr 1fr; gap: 11px; }
+.illustrated-recap section { display: grid; grid-template-columns: 151px 1fr; gap: 10px; align-items: start; min-height: 139px; padding: 12px; background: var(--lecture-surface); border-top: 2px solid #91b0c3; }
+.illustrated-recap details { border: 0; padding: 0 4px; }
+.illustrated-recap details > summary { font-size: 16px; padding: 2px 0; }
+.illustrated-recap details > p { margin-top: 6px; padding: 0 !important; font-size: 14px; }
+</style>

@@ -13,11 +13,19 @@ import {
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8')
 
+test('the cover contains only the course title and the first unit follows it', () => {
+  const [, config, body, next] = read('../slides.md').split(/^---$/m)
+  assert.match(config, /^title: Vision AI 기초$/m)
+  assert.match(config, /^duration: 120min$/m)
+  const cover = body.replace(/<!--[\s\S]*?-->/g, '').trim()
+  assert.match(cover, /^<main\b[^>]*>\s*<h1>Vision AI 기초<\/h1>\s*<\/main>$/)
+  assert.equal(next.trim(), 'src: ./units/A.md')
+})
+
 test('the interactive deck preserves its current titles and the historical slide IDs', () => {
   const approvedTitles = JSON.parse(read('./slidev-titles.json'))
   const manifest = JSON.parse(read('../../docs/two_hour_manifest.json'))
   const entry = read('../slides.md')
-  assert.match(entry, /<CourseContents\s*\/>/)
   const imports = [...entry.matchAll(/^src: \.\/units\/([A-H]\.md)$/gm)].map(match => match[1])
   assert.deepEqual(imports, [...'ABCDEFGH'].map(letter => `${letter}.md`))
   let nextSlide = 0
@@ -174,7 +182,7 @@ test('thresholds reuse one 100-case cohort including ties at the threshold', () 
 test('AND and both XOR presets agree with the shown truth table', () => {
   const points = [[0, 0], [0, 1], [1, 0], [1, 1]]
   assert.deepEqual(points.map(([x, y]) => logic('and', x, y, 1, -1.2, false)), [0, 0, 0, 1])
-  assert.deepEqual(points.map(([x, y]) => logic('xor', x, y, 1, -0.5, false)), [0, 1, 1, 1])
+  assert.deepEqual(points.map(([x, y]) => logic('xor', x, y, 1, -1, false)), [1, 1, 1, 0])
   assert.deepEqual(points.map(([x, y]) => logic('xor', x, y, 1, -1, true)), [0, 1, 1, 0])
 })
 

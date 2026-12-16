@@ -24,12 +24,12 @@ concept: cnn-overview
 title: "합성곱 신경망은 특징을 모아 예측합니다"
 ---
 
-<LectureSlide number="P20" concept="cnn-overview" title="합성곱 신경망은 특징을 모아 예측합니다" lead="사진에서 특징을 뽑는 단계와 그 특징으로 답을 내는 단계를 그림에서 따라가 보세요." foot="합성곱 신경망(Convolutional Neural Network, CNN)은 사진의 주변 픽셀을 함께 계산합니다.">
-<NetworkDiagram />
+<LectureSlide number="P20" concept="cnn-overview" title="합성곱 신경망은 특징을 모아 예측합니다" lead="합성곱 신경망(CNN)은 사진 곳곳에서 특징을 찾고, 그 특징을 모아 질문에 맞는 점수를 계산합니다." foot="두 점수가 어떻게 나오는지 설명하는 가상 모델입니다. 가운데 격자는 실제 측정값이 아닙니다.">
+<InspectionOverview />
 </LectureSlide>
 
 <!--
-P28은 Conv A 같은 층 안의 한 위치를 확대합니다. P35는 별도 모델 SqueezeNet의 실제 특징을 봅니다. GAP은 채널별 공간 평균입니다.
+먼저 사진에서 특징을 모아 점수를 낸다는 흐름만 짚습니다. 다음은 점수 계산을 두 사과 포장 예시로 줄여 봅니다. P35는 별도 모델 SqueezeNet의 실제 추론, P36은 이 가상 모델의 상세 구조입니다.
 
 참고
 - Stanford CS231n, Conv Layer 및 Pooling Layer: https://cs231n.github.io/convolutional-networks/
@@ -43,12 +43,12 @@ concept: perceptron
 title: "입력에 가중치를 곱해 판단 점수를 만듭니다"
 ---
 
-<LectureSlide number="P21" concept="perceptron" title="입력에 가중치를 곱해 판단 점수를 만듭니다" lead="퍼셉트론(Perceptron)은 입력의 가중합에 편향을 더해 점수를 만든 뒤 기준을 적용합니다." foot="여러 입력이 있을 때는 입력마다 곱할 가중치가 있습니다.">
-<ConceptCards :items="[[&quot;입력 둘&quot;,&quot;두 값을 작은 숫자로 둡니다.&quot;,&quot;x₁, x₂&quot;],[&quot;가중합&quot;,&quot;공유한 W로 입력을 곱한 뒤 b를 더합니다.&quot;,&quot;z = W(x₁+x₂)+b&quot;],[&quot;판정&quot;,&quot;z가 0 이상이면 1, 작으면 0&quot;,&quot;0 또는 1&quot;]]" flow />
+<LectureSlide number="P21" concept="perceptron" title="입력에 가중치를 곱해 판단 점수를 만듭니다" lead="상자에 담긴 왼쪽 사과를 x₁, 오른쪽 사과를 x₂로 표시합니다. 초록 사과는 1, 빨간 사과는 0입니다." foot="퍼셉트론은 입력마다 가중치를 둡니다. 이 예에서는 점수 z가 0 이상이면 1, 음수면 0으로 판정합니다.">
+<GateExample />
 </LectureSlide>
 
 <!--
-작은 가중합의 의미를 P20의 신경망과 연결합니다. 다음 결정 경계에서 다루는 Step 판정은 합성곱 뒤의 ReLU와 구별합니다.
+가중치 w₁과 w₂는 서로 다른 연결에 붙습니다. 예시의 두 값은 우연히 둘 다 1이며, 편향 b는 −1.2입니다. 실습에서는 w₂를 1로 고정하고 w₁과 b만 바꿉니다. 이 단계의 0과 비교하는 판정은 ReLU와 다릅니다.
 
 참고
 - 위키독스 07-01 퍼셉트론, AND와 XOR: https://wikidocs.net/24958
@@ -61,7 +61,7 @@ concept: and-rule
 title: "AND의 정답은 두 입력이 모두 1일 때입니다"
 ---
 
-<LectureSlide number="P22" concept="and-rule" title="AND의 정답은 두 입력이 모두 1일 때입니다" lead="네 입력 조합을 표에서 찾고 좌표 그림과 대조하세요." foot="AND의 두 부류는 직선 하나로 나눌 수 있습니다.">
+<LectureSlide number="P22" concept="and-rule" title="AND의 정답은 두 입력이 모두 1일 때입니다" lead="주문 조건은 ‘초록 사과 두 개’입니다. 초록은 1, 빨강은 0으로 놓으면 어떤 상자를 포장해야 할까요?" foot="가로축은 왼쪽 사과(x₁), 세로축은 오른쪽 사과(x₂)입니다. 점 안의 숫자는 주문 조건에 따른 정답입니다.">
 <LogicGate kind="and" />
 </LectureSlide>
 
@@ -79,12 +79,12 @@ concept: and-gate
 title: "직선을 움직여 AND의 정답을 맞춰봅니다"
 ---
 
-<LectureSlide number="P23" concept="and-gate" title="직선을 움직여 AND의 정답을 맞춰봅니다" lead="가중치와 편향을 바꿔 네 점의 예측을 비교하세요. 어느 설정에서 정답과 모두 일치할까요?" foot="여기서는 결정 경계를 탐색합니다. 가중치가 자동으로 학습되는 실습은 뒤에서 다룹니다.">
+<LectureSlide number="P23" concept="and-gate" title="직선을 움직여 AND의 정답을 맞춰봅니다" lead="초록 사과 두 개만 포장하려면 직선이 어디를 지나야 할까요? w₁을 바꾸면 선이 기울고, b를 바꾸면 평행하게 움직입니다." foot="w₂를 1로 고정해 z = w₁x₁ + x₂ + b가 0 이상이면 포장합니다. 직접 경계를 바꿔 보는 실습이며 모델이 학습하는 과정은 아닙니다.">
 <LogicGate kind="and" interactive />
 </LectureSlide>
 
 <!--
-기본 W=1, b=−1.2에서 정답 네 개를 확인합니다. W는 기울기, b는 x₂ 절편 위치에 영향을 줍니다. 값 조작은 학습을 실행하는 과정이 아닙니다.
+기본 w₁=1, w₂=1, b=−1.2에서 네 개가 일치합니다. w₁을 1.2로 바꾸면 (1, 0)도 점수 0으로 통과합니다. 초기화한 다음 b만 −1로 바꾸면 (0, 1)까지 통과합니다.
 
 참고
 - 위키독스 07-01 퍼셉트론, AND와 XOR: https://wikidocs.net/24958
@@ -97,12 +97,12 @@ concept: xor-rule
 title: "XOR의 정답은 두 입력이 다를 때입니다"
 ---
 
-<LectureSlide number="P24" concept="xor-rule" title="XOR의 정답은 두 입력이 다를 때입니다" lead="네 점의 정답을 좌표에 놓으면 서로 같은 부류의 점이 대각선에 있습니다." foot="XOR은 직선 하나로 네 점의 정답을 모두 나눌 수 없습니다.">
+<LectureSlide number="P24" concept="xor-rule" title="XOR의 정답은 두 입력이 다를 때입니다" lead="이번 주문은 ‘빨강 하나, 초록 하나’입니다. 같은 네 상자에서 포장할 두 상자를 찾아보세요." foot="교차점은 두 선분에 모두 속합니다. 따라서 한 직선 양쪽에 포장할 상자와 제외할 상자를 따로 모을 수 없습니다.">
 <LogicGate kind="xor" />
 </LectureSlide>
 
 <!--
-(0,1)과 (1,0)이 1임을 확인합니다. 선을 움직인다는 가정에서 항상 한 점 이상이 잘못 분류됨을 관찰합니다.
+두 대각선은 정답이 같은 점을 이은 보조선이지 판정 경계가 아닙니다. 한쪽에 두 점이 모두 있으면 그 사이의 선분 전체도 같은 쪽에 있어야 합니다.
 
 참고
 - 위키독스 07-01 퍼셉트론, AND와 XOR: https://wikidocs.net/24958
@@ -115,8 +115,8 @@ concept: nonlinear
 title: "직선 관계만 이어도 결과는 직선 관계입니다"
 ---
 
-<LectureSlide number="P25" concept="nonlinear" title="직선 관계만 이어도 결과는 직선 관계입니다" lead="입력에서 가중합과 편향을 여러 번 적용해도 하나의 가중합과 편향으로 합칠 수 있습니다." foot="선형층 사이에 비선형 연산을 넣으면 표현할 수 있는 관계가 달라집니다.">
-<ConceptCards :items="[[&quot;첫 층&quot;,&quot;입력을 한 번 변환&quot;,&quot;u = 2x + 1&quot;],[&quot;둘째 층&quot;,&quot;첫 층 출력을 다시 변환&quot;,&quot;v = 3u + 2&quot;],[&quot;한 번에 계산&quot;,&quot;두 식을 이어 하나의 식으로 표현&quot;,&quot;v = 6x + 5&quot;]]" flow />
+<LectureSlide number="P25" concept="nonlinear" title="직선 관계만 이어도 결과는 직선 관계입니다" lead="점수에 가중치를 곱하고 편향을 더하는 계산만 두 번 하면, 직선 하나보다 복잡한 경계를 그릴 수 있을까요?" foot="두 층을 하나의 식으로 합칠 수 있습니다. 이런 층만 쌓아서는 XOR의 두 부류를 나눌 수 없습니다.">
+<TransferPlot />
 </LectureSlide>
 
 <!--
@@ -134,13 +134,12 @@ concept: relu
 title: "ReLU는 음수를 0으로 바꿉니다"
 ---
 
-<LectureSlide number="P26" concept="relu" title="ReLU는 음수를 0으로 바꿉니다" lead="정류 선형 함수(Rectified Linear Unit, ReLU)에 음수, 0, 양수를 넣었을 때 나오는 값을 비교합니다." foot="0에서 기울기가 바뀌기 때문에 전체를 한 직선으로 나타낼 수 없습니다.">
-<ConceptCards :items="[[&quot;음수&quot;,&quot;0으로 바뀝니다.&quot;,&quot;−3 → 0&quot;],[&quot;0&quot;,&quot;그대로입니다.&quot;,&quot;0 → 0&quot;],[&quot;양수&quot;,&quot;그대로입니다.&quot;,&quot;2 → 2&quot;]]" />
-<p class="featured-stat">ReLU(t) = max(0, t)</p>
+<LectureSlide number="P26" concept="relu" title="ReLU는 음수를 0으로 바꿉니다" lead="입력이 음수일 때만 출력을 0으로 바꿔 봅시다. 직선이 어디서 꺾일까요?" foot="ReLU는 0에서 기울기가 바뀝니다. 이렇게 한 직선으로 나타낼 수 없는 관계를 비선형이라고 합니다.">
+<TransferPlot relu />
 </LectureSlide>
 
 <!--
-다음 장에서 두 ReLU 출력을 합해 |t|를 만들 수 있음을 보여줍니다. ReLU 한 개만으로 XOR를 푼다는 인상을 주지 않습니다.
+정류 선형 함수(Rectified Linear Unit, ReLU)의 입력과 출력을 읽습니다. 원한다면 ReLU(−1) + ReLU(1) = 0 + 1 = 1을 확인합니다. 입력의 부호를 뒤집어 두 ReLU에 넣은 뒤 합하면 절댓값이 되고, 다음 장은 이 조합을 사용합니다.
 
 참고
 - MIT 6.S191, Lecture 1 Intro to Deep Learning: https://introtodeeplearning.com/#schedule
@@ -154,12 +153,12 @@ concept: xor-gate
 title: "XOR에 선형과 비선형 경계를 적용해봅니다"
 ---
 
-<LectureSlide number="P27" concept="xor-gate" title="XOR에 선형과 비선형 경계를 적용해봅니다" lead="먼저 선형 설정에서 틀리는 점을 찾고, 비선형 예시를 켜서 표가 어떻게 바뀌는지 확인하세요." foot="이 실습의 곡절 있는 경계는 비선형 변환의 교육용 예시입니다.">
+<LectureSlide number="P27" concept="xor-gate" title="XOR에 선형과 비선형 경계를 적용해봅니다" lead="빨강 하나와 초록 하나만 포장합니다. 같은 네 상자에서 직선을 한 번 꺾으면 어느 상자의 판정이 달라질까요?" foot="포장 기준은 두 경우 모두 점수 z ≥ 0입니다. 두 ReLU를 조합해 점수를 바꾸면 결정 경계 한쪽이 꺾입니다.">
 <LogicGate kind="xor" interactive />
 </LectureSlide>
 
 <!--
-직선 하나에서 3/4만 맞는 것을 확인하고 ReLU 조합을 누릅니다. 기본 조합에서는 t=x₁+x₂−1에 대해 |t|≤0.5를 만족하는 띠가 정답 두 점을 포함합니다.
+같은 네 입력과 포장 기준 z ≥ 0을 유지합니다. s = x₁ + x₂ − 1, d = x₁ − x₂로 두면 선형 점수는 z = d + 1.5 − 2s, 비선형 점수는 z = d + 1.5 − 2|s|입니다. |s| = ReLU(s) + ReLU(−s)로 계산합니다. s ≥ 0 쪽은 그대로이고 s < 0 쪽의 경계만 (−0.25, 1.25)에서 꺾입니다. 빨간 사과 두 개를 담은 (0, 0)은 점수가 3.5에서 −0.5로 바뀌어 제외됩니다.
 
 참고
 - 위키독스 07-01 퍼셉트론, AND와 XOR: https://wikidocs.net/24958

@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
+import { everyday } from '../lesson/everyday.js'
 
 const props = defineProps({ challenge: Boolean })
 
@@ -33,7 +34,7 @@ const feedback = [
       </div>
     </div>
   </div>
-  <div v-else class="lecture-interaction task-layout" @keydown.stop @touchstart.stop @touchend.stop>
+  <div v-else class="lecture-interaction task-layout" @keydown.esc.stop.prevent="$event.target.blur()" @keydown.space.stop @touchstart.stop @touchend.stop>
     <div class="task-panels" aria-label="Vision AI 과제 선택">
       <button v-for="(option, i) in options" :key="option.name" class="task-panel" type="button" :aria-label="option.name" :aria-pressed="active === i" @click="active = i">
         <strong>{{ option.english }} · {{ option.name }}</strong>
@@ -42,9 +43,20 @@ const feedback = [
         <span class="task-answer">정답 · {{ option.output }}</span>
       </button>
     </div>
-    <div class="result-panel" aria-live="polite">
-      <strong>{{ selected.name }}</strong> · {{ selected.output }}
-      <p>그림의 박스와 마스크는 같은 사진에 사람이 표시한 정답 예시입니다.</p>
+    <div class="result-panel everyday-result" aria-live="polite">
+      <EverydayScene :scene="everyday[active].scene" />
+      <div>
+        <span>{{ everyday[active].where }}</span>
+        <p>{{ everyday[active].question }}</p>
+        <strong>{{ everyday[active].answer }}</strong>
+      </div>
     </div>
   </div>
 </template>
+
+<style scoped>
+.everyday-result { display:grid; grid-template-columns:135px 1fr; align-items:center; gap:14px; padding-block:7px }
+.everyday-result span { font-size:13px; font-weight:650 }
+.everyday-result p { color:var(--lecture-ink); font-size:18px; font-weight:700 }
+.everyday-result strong { font-size:14px; color:var(--lecture-accent) }
+</style>

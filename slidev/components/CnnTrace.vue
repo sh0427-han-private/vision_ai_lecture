@@ -1,24 +1,40 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { useNav, useSlideContext } from '@slidev/client'
 import { apple } from '../lesson/assets.js'
 import input from '../figures/apple-feature-input.png?url'
 import tiles from '../figures/apple-feature-maps.png?url'
-import metadata from '../figures/apple-feature-maps.json'
+import FeatureEvidence from './FeatureEvidence.vue'
 import trace from '../figures/apple-forward.json'
 
-defineEmits(['close'])
+const { $clicks } = useSlideContext()
+const { isPrintMode, isPrintWithClicks } = useNav()
+// Slidev supplies a separate click context for each print page. For plain
+// browser printing, show the same summary without mutating the slide URL.
+const printing = ref(false)
+const beforePrint = () => { printing.value = true }
+const afterPrint = () => { printing.value = false }
+onMounted(() => {
+  window.addEventListener('beforeprint', beforePrint)
+  window.addEventListener('afterprint', afterPrint)
+})
+onUnmounted(() => {
+  window.removeEventListener('beforeprint', beforePrint)
+  window.removeEventListener('afterprint', afterPrint)
+})
+const summary = computed(() => (isPrintMode.value && !isPrintWithClicks.value)
+  || (printing.value && !isPrintMode.value))
+
 const names = { pomegranate: '석류', fig: '무화과', 'Granny Smith': '사과 품종' }
 const winner = trace.examples[0]
 const steps = [
-  ['입력', '사진 가운데를 잘라 내고, 색상별로 픽셀값을 조정합니다.', '모든 픽셀에 같은 방식으로 정규화를 적용합니다.'],
-  ['특징 추출', '층을 지나며 각 지도의 가로·세로는 줄고, 채널 수는 늘어납니다.', '각 층에서 한 채널씩 골랐습니다. 밝기는 채널마다 따로 조정했습니다.'],
-  ['분류부', '각 위치에서 512개 채널을 모두 조합해 후보별 반응 지도를 만듭니다.', '밝은 칸일수록 반응이 큽니다. 후보 번호는 순위가 아닙니다.'],
-  ['점수 집계', '가장 큰 한 칸이 아니라, 지도 전체의 평균이 이 후보의 점수입니다.', '1,000개의 평균을 비교하면 어떤 후보가 1위일까요?'],
-  ['모델의 답', `사과 사진을 본 모델이 가장 높은 점수를 준 후보는 ‘${names[winner.label] ?? winner.label}’입니다.`, '사진 속 물체를 분류한 점수입니다. 확률이나 불량 판정이 아닙니다.'],
+  ['입력', '사진 가운데를 자르고 빨강·초록·파랑 값을 각각 조정합니다.', '가운데 한 점을 예로 들었습니다. 다른 픽셀에도 같은 방식으로 정규화를 적용합니다.'],
+  ['특징 맵', '층이 깊어질수록 지도의 가로·세로는 줄고, 채널 수는 늘어납니다.', '층마다 채널 4개를 골랐습니다. 밝기를 따로 조정했으니 채널 간 밝기보다 무늬를 비교하세요.'],
+  ['후보별 지도', '각 위치에서 512개 채널을 모두 조합해 후보별 반응 지도를 만듭니다.', '밝은 칸일수록 반응이 큽니다. 후보 번호는 순위가 아닙니다.'],
+  ['169칸 평균', '가장 큰 한 칸이 아니라, 지도 전체의 평균이 이 후보의 점수입니다.', '1,000개의 평균을 비교하면 어떤 후보가 1위일까요?'],
+  ['최종 순위', `사과 사진을 본 모델이 가장 높은 점수를 준 후보는 ‘${names[winner.label] ?? winner.label}’입니다.`, '사과 품종인 Granny Smith는 3위입니다. 점수가 가장 높은 후보도 틀릴 수 있습니다.'],
 ]
-const step = ref(0)
-const forward = ref(null)
-const layers = ['얕은 층', '중간 층', '깊은 층']
+const step = computed(() => Math.min(steps.length - 1, Math.max(0, Math.trunc($clicks.value) || 0)))
 // Before the reveal, order by class ID, not score. Use the same scale in both views.
 const candidates = [...trace.examples].sort((a, b) => a.index - b.index)
 const sample = candidates[0]
@@ -26,28 +42,26 @@ const peak = Math.max(...sample.cells)
 const scale = Math.max(...candidates.flatMap(candidate => candidate.cells))
 const total = sample.cells.reduce((sum, x) => sum + x, 0)
 const score = index => trace.scores[index].toFixed(2)
-const last = steps.length - 1
-
-function go(index) {
-  if (index < 0 || index > last) return
-  step.value = index
-  forward.value.focus({ preventScroll: true })
-}
-
-onMounted(() => forward.value.focus({ preventScroll: true }))
 </script>
 
 <template>
-  <section class="lecture-interaction cnn-trace" aria-label="사과 한 장으로 CNN 따라 보기"
-    @pointerdown.stop @click.stop @touchstart.stop @touchend.stop @keydown.enter.stop @keydown.space.stop
-    @keydown.left.stop.prevent="go(step - 1)" @keydown.right.stop.prevent="go(step + 1)" @keydown.esc.stop.prevent="$emit('close')">
+  <section v-if="summary" class="trace-summary" aria-label="특징 맵과 분류 점수 요약">
+    <FeatureEvidence />
+    <p>각 층에서 네 채널을 골라 밝기를 따로 조정했습니다. 마지막 512개 채널을 조합해 후보별 지도를 만듭니다.</p>
+    <p>후보마다 13×13 지도 169칸의 평균을 냅니다. 예: 후보 {{ sample.index }}의 점수 ≈ {{ total.toFixed(2) }} ÷ 169 ≈ {{ score(sample.index) }}</p>
+    <div class="trace-results">
+      <strong v-for="({ label, index }, rank) in trace.examples" :key="index">
+        {{ rank + 1 }}위 · {{ names[label] }} ({{ label }}) {{ score(index) }}
+      </strong>
+    </div>
+  </section>
+  <section v-else class="lecture-interaction cnn-trace" aria-label="사과 한 장의 CNN 분류 과정" :data-step="step">
     <div class="trace-header">
       <ol aria-label="CNN 계산 순서">
         <li v-for="([label], i) in steps" :key="label" :aria-current="step === i ? 'step' : undefined">
           <b>{{ i + 1 }}</b> {{ label }}
         </li>
       </ol>
-      <button type="button" @click="$emit('close')">기본 화면</button>
     </div>
 
     <div class="trace-scene" :key="step">
@@ -78,20 +92,7 @@ onMounted(() => forward.value.focus({ preventScroll: true }))
         </div>
       </div>
 
-      <div v-else-if="step === 1" class="trace-flow">
-        <template v-for="(layer, i) in metadata.stages" :key="layer.layer">
-          <span v-if="i" class="trace-arrow" aria-hidden="true">→</span>
-          <figure class="trace-features">
-            <div class="trace-stack">
-              <svg :width="[139, 114, 88][i]" :viewBox="'0 ' + i * 102 + ' 96 96'" role="img"
-                :aria-label="layers[i] + ' 채널 ' + layer.channels[0] + '의 실제 반응'">
-                <image :href="tiles" width="402" height="300"/>
-              </svg>
-            </div>
-            <figcaption>{{ layers[i] }} · {{ layer.shape[0] }}×{{ layer.shape[1] }} · <b>{{ layer.shape[2] }}채널</b></figcaption>
-          </figure>
-        </template>
-      </div>
+      <FeatureEvidence v-else-if="step === 1" />
 
       <div v-else-if="step === 2 || step === 3" class="trace-flow">
         <template v-if="step === 2">
@@ -156,28 +157,23 @@ onMounted(() => forward.value.focus({ preventScroll: true }))
       </div>
     </div>
 
-    <div class="trace-actions">
-      <p role="status" aria-atomic="true"><span class="sr-only">{{ step + 1 }}단계. {{ steps[step][1] }} </span>{{ steps[step][2] }}</p>
-      <button v-if="step !== last" type="button" :disabled="step === 0" @click="go(0)">처음부터</button>
-      <button type="button" :disabled="step === 0" @click="go(step - 1)">이전</button>
-      <button ref="forward" type="button" @click="go(step === last ? 0 : step + 1)">
-        {{ step === last ? '처음부터' : step === last - 1 ? '모델의 답 보기' : '다음' }}
-      </button>
-    </div>
+    <p class="trace-tip" role="status" aria-atomic="true">
+      <span class="sr-only">{{ step + 1 }}단계. {{ steps[step][1] }} </span>{{ steps[step][2] }}
+    </p>
   </section>
 </template>
 
 <style scoped>
-.cnn-trace { display: grid; grid-template-rows: 38px 1fr 44px; height: 334px; font-size: 15px; font-variant-numeric: tabular-nums; }
-.trace-header, .trace-actions, .trace-header ol, .trace-header li { display: flex; align-items: center; }
-.trace-header ol { flex: 1; margin: 0 32px 0 0; padding: 0; list-style: none; }
+.cnn-trace { display: grid; grid-template-rows: 36px 1fr 34px; height: 334px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.trace-header, .trace-header ol, .trace-header li { display: flex; align-items: center; }
+.trace-header ol { flex: 1; margin: 0; padding: 0; list-style: none; }
 .trace-header li { margin: 0; gap: 7px; color: var(--lecture-muted); font-weight: 600; }
 .trace-header li:not(:last-child) { flex: 1; }
 .trace-header li:not(:last-child)::after { content: ''; flex: 1; border-top: 1px solid #bed0da; margin: 0 12px 0 6px; }
 .trace-header li b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #edf2f8; }
 .trace-header li[aria-current] { font-weight: 800; color: var(--lecture-blue); }
-.trace-header li[aria-current] b, .trace-actions button:last-child { color: white; background: var(--lecture-blue); }
-.trace-scene { display: grid; grid-template-rows: 37px 1fr; align-items: center; padding: 10px 0; }
+.trace-header li[aria-current] b { color: white; background: var(--lecture-blue); }
+.trace-scene { display: grid; grid-template-rows: 39px 1fr; align-items: center; }
 .cnn-trace .trace-scene h2 { font-size: 21px; text-align: center; }
 .trace-flow { display: flex; justify-content: space-evenly; align-items: center; text-align: center; }
 .trace-flow :is(img, svg) { margin-inline: auto; display: block; }
@@ -187,9 +183,7 @@ onMounted(() => forward.value.focus({ preventScroll: true }))
 .trace-pixel > div { display: grid; grid-template-columns: 30px 45px 40px 60px; align-items: center; margin: auto; font-size: 17px; }
 .trace-pixel div b { background: var(--lecture-surface); }
 .trace-pixel > strong { margin-bottom: 7px; }
-.trace-features { width: 196px; }
-.trace-stack { height: 147px; display: grid; place-items: center; }
-.trace-features b, .trace-ranking > div:first-of-type, .trace-comparison div:nth-of-type(2) { color: var(--lecture-accent); font-weight: 780; }
+.trace-ranking > div:first-of-type, .trace-comparison div:nth-of-type(2) { color: var(--lecture-accent); font-weight: 780; }
 .trace-operation strong, .trace-average strong { font-size: 20px; color: var(--lecture-blue); }
 .trace-operation strong:nth-of-type(2) { margin-top: 7px; }
 .trace-maps { display: grid; grid-auto-flow: column; column-gap: 11px; row-gap: 7px; }
@@ -205,19 +199,13 @@ onMounted(() => forward.value.focus({ preventScroll: true }))
 .trace-ranking > div { display: grid; grid-template-columns: 38px 172px 77px 201px 62px; gap: 7px; align-items: center; margin-top: 11px; }
 .trace-id { color: var(--lecture-muted); font-size: 14px; }
 .trace-ranking > div > b { font-size: 19px; text-align: right; }
-.trace-actions { gap: 8px; border-top: 1px solid var(--lecture-line); padding-top: 9px; }
-.trace-actions p { flex: 1; font-weight: 600; color: var(--lecture-accent); }
-.cnn-trace button { min-width: 70px; padding: 6px 13px; border: 1px solid #a9bfd1; border-radius: 5px; font-size: 15px; font-weight: 700; }
-.trace-actions button:last-child { min-width: 112px; border-color: var(--lecture-blue); }
-.cnn-trace button:disabled { color: #687987; background: #f4f7fa; }
-.cnn-trace button:enabled:hover { color: white; background: var(--lecture-ink); }
+.cnn-trace .trace-tip { border-top: 1px solid var(--lecture-line); padding-top: 8px; text-align: center; font-weight: 600; color: var(--lecture-accent); opacity: 1; }
+.trace-summary { display: grid; gap: 10px; text-align: center; font-size: 16px; }
+.trace-summary p { opacity: 1; }
+.trace-results { display: flex; justify-content: space-evenly; padding: 8px 0; background: var(--lecture-surface); }
+.trace-results strong:first-child { color: var(--lecture-accent); }
 @media (prefers-reduced-motion: no-preference) {
   .trace-scene { animation: appear .18s ease-out; }
   @keyframes appear { from { opacity: .45; transform: translateY(3px); } }
-}
-/* Keep the walkthrough controls above Slidev's bottom navigation in short landscape viewports. */
-@media (orientation: landscape) and (max-height: 600px) {
-  .lecture-interaction.cnn-trace { grid-template-rows: 38px 44px 1fr; }
-  .cnn-trace .trace-actions { grid-row: 2; }
 }
 </style>
