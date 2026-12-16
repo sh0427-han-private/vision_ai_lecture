@@ -18,7 +18,7 @@ const adjust = 6
           <g v-for="([label, row],i) in rows" :key="label" :transform="`translate(0 ${28+36*i})`">
             <text x="101" y="15" text-anchor="end">{{ label }}</text>
             <rect x="107" y="0" :width="row.alerts*adjust" height="19" rx="3" :fill="i ? '#a55b38' : '#397889'"/>
-            <text :x="112+row.alerts*adjust" y="15">{{ row.alerts }}건</text>
+            <text class="bar-count" :x="102+row.alerts*adjust" y="15" text-anchor="end">{{ row.alerts }}건</text>
           </g>
           <path :d="`M${107+capacity*adjust} 21V89`" stroke="#142b47" stroke-dasharray="4 3"/>
           <text :x="107+capacity*adjust" y="16" text-anchor="middle">확인 한도 {{ capacity }}건</text>
@@ -40,5 +40,6 @@ const adjust = 6
 .monitor-chart h2 { font-size:17px }
 .monitor-chart svg { display:block; width:100%; height:105px }
 .monitor-chart text { font-size:14px; fill:var(--lecture-ink); font-weight:650 }
+.monitor-chart .bar-count { fill:#fff; font-weight:730 }
 .monitor-chart figcaption { margin-top:0 !important; color:#394d63 }
 </style>
