@@ -58,12 +58,12 @@ concept: channels
 title: "채널을 함께 계산해 새로운 특징을 만듭니다"
 ---
 
-<LectureSlide number="P31" concept="channels" title="채널을 함께 계산해 새로운 특징을 만듭니다" lead="입력이 RGB라면 각 위치에 세 채널이 있습니다. 출력 특징 한 장을 만들 때는 커널이 입력 채널을 함께 봅니다." foot="서로 다른 커널은 서로 다른 출력 특징 채널을 만듭니다.">
-<ConceptCards :items="[[&quot;입력&quot;,&quot;세 채널에서 같은 공간 위치의 창을 읽습니다.&quot;,&quot;H×W×3&quot;],[&quot;필터 두 개&quot;,&quot;각 필터는 R·G·B 방향으로 이어지는 가중치를 갖습니다.&quot;,&quot;3×3×3 × 2&quot;],[&quot;출력&quot;,&quot;필터 하나마다 특징 맵 한 장이 만들어집니다.&quot;,&quot;H′×W′×2&quot;]]" flow />
+<LectureSlide number="P31" concept="channels" title="채널을 함께 계산해 새로운 특징을 만듭니다" lead="필터 하나가 R·G·B 세 채널을 함께 읽어 특징 맵 한 장을 만듭니다. 필터가 두 개라면 몇 장이 나올까요?" foot="이 예에서는 한 위치에서 3×3×3, 즉 27개 값에 가중치를 곱해 더하고 편향을 더합니다.">
+<ChannelFilters />
 </LectureSlide>
 
 <!--
-RGB 세 채널 자체가 출력 특징 세 장이라는 오해를 피합니다. 편향을 쓴다면 필터마다 하나가 더해집니다.
+5×5 합성 RGB 예시에서 세 채널에 동일 방향의 에지 가중치를 적용한 뒤 더합니다. 이동 간격 1, 패딩 0, 편향 0이므로 출력 한 장은 3×3입니다. R·G·B 색의 유지가 아니라 색 변화를 함께 살펴봅니다. 맵의 진한 칸이 반응이 큰 칸입니다. 실제 학습 가중치나 반점 검출 결과는 아닙니다.
 
 참고
 - Stanford CS231n, Conv Layer 및 Pooling Layer: https://cs231n.github.io/convolutional-networks/
@@ -132,10 +132,11 @@ layout: lecture
 lectureNumber: P35
 concept: actual-map
 title: "학습된 모델에서 특징 맵을 실제로 꺼내 봅니다"
+clicks: 4
 ---
 
-<LectureSlide number="P35" concept="actual-map" title="학습된 모델에서 특징 맵을 실제로 꺼내 봅니다" lead="같은 사과를 사전학습 모델에 넣고 여러 층에서 선택한 채널의 반응을 비교합니다." foot="SqueezeNet1.1의 실제 활성값을 표시했습니다. 사과 검사 성능을 측정한 결과는 아닙니다.">
-<FeatureEvidence />
+<LectureSlide number="P35" concept="actual-map" title="학습된 모델에서 특징 맵을 실제로 꺼내 봅니다" lead="사과라는 답이 출하 판정이 될까요? 224×224 사진을 본 실제 모델이 어떤 후보에 높은 점수를 줬는지 살펴봅시다." foot="SqueezeNet1.1로 미리 계산한 결과입니다. 분류 점수는 확률이나 사과의 불량 판정이 아닙니다.">
+<CnnTrace />
 </LectureSlide>
 
 <!--
@@ -153,7 +154,7 @@ concept: backbone
 title: "특징을 뽑는 부분과 답을 내는 부분을 나눕니다"
 ---
 
-<LectureSlide number="P36" concept="backbone" title="특징을 뽑는 부분과 답을 내는 부분을 나눕니다" lead="CNN 그림에서 특징 추출부(Backbone)와 과제별 출력부(Head)를 찾아 각각의 역할을 설명해 보세요." foot="사진 전체를 판정할지 위치를 찾을지에 따라 출력부가 달라집니다.">
+<LectureSlide number="P36" concept="backbone" title="특징을 뽑는 부분과 답을 내는 부분을 나눕니다" lead="앞의 224×224 모델은 물체의 종류를 예측했습니다. 이 64×64 예시 모델로 정상과 불량을 구분하려면 무엇이 필요할까요?" foot="출하 검사에는 검사 기준에 맞춘 정상·불량 정답으로 출력부를 학습하고, 새로운 사과로 성능을 확인해야 합니다.">
 <NetworkDiagram mode="backbone" />
 </LectureSlide>
 

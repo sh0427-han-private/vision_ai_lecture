@@ -9,6 +9,9 @@ const figure = computed(() => {
   // Use the checked-in drawing, including its local photo and accessible labels.
   let svg = source.replace('../vision_task_apple_reference.jpg', apple)
     .replace(/arch-(title|desc|arrow)\b/g, `$&-${identifier}`)
+    // Slidev preloads adjacent slides. Keep each embedded SVG's marker rule local.
+    .replace('<svg ', `<svg id="architecture-${identifier}" `)
+    .replace('.arch-path{', `#architecture-${identifier} .arch-path{`)
   if (props.compact) svg = svg.replace('height="430" viewBox="0 0 1280 430"', 'height="85" viewBox="0 0 1280 85"')
   for (const stage of props.highlight) {
     svg = svg.replace(`class="arch-node" data-arch-node="${stage}"`, `class="arch-node arch-hi" data-arch-node="${stage}"`)

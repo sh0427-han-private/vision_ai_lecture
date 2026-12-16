@@ -5,7 +5,7 @@ concept: task
 title: "검사 질문이 달라지면 정답 형식도 달라집니다"
 ---
 
-<LectureSlide number="P14" concept="task" title="검사 질문이 달라지면 정답 형식도 달라집니다" lead="같은 사과를 대상으로 분류, 검출, 분할을 골라 각각 어떤 답이 필요한지 비교하세요." foot="분류는 사진 전체, 검출은 위치, 분할은 픽셀 영역을 답합니다.">
+<LectureSlide number="P14" concept="task" title="검사 질문이 달라지면 정답 형식도 달라집니다" lead="같은 사과 사진에 붙인 세 가지 정답입니다. 하나를 고르면 생활 속 예시도 함께 볼 수 있습니다." foot="박스와 마스크는 사람이 그린 정답 예시입니다. 제품마다 사용하는 방법은 다를 수 있습니다.">
 <TaskExamples />
 </LectureSlide>
 
@@ -24,13 +24,12 @@ concept: rules
 title: "판단 규칙은 사람이 조건을 적습니다"
 ---
 
-<LectureSlide number="P15" concept="rules" title="판단 규칙은 사람이 조건을 적습니다" lead="간단한 계산에서는 규칙을 한 번 정해 다른 입력에도 그대로 적용할 수 있습니다." foot="어떤 예외를 포함할지 정하는 일도 규칙 설계에 포함됩니다.">
-<ConceptCards :items="[[&quot;입력 ①&quot;,&quot;같은 더하기 규칙으로 계산합니다.&quot;,&quot;1 + 1&quot;],[&quot;사람이 정한 규칙&quot;,&quot;두 수를 더한 값을 돌려줍니다.&quot;,&quot;add(a, b)&quot;],[&quot;입력 ②&quot;,&quot;입력을 바꾸어도 규칙은 같습니다.&quot;,&quot;2 + 1&quot;]]" flow />
-<p class="featured-stat">add(1, 1) = 2    ·    add(2, 1) = 3</p>
+<LectureSlide number="P15" concept="rules" title="판단 규칙은 사람이 조건을 적습니다" lead="사람이 갈색의 범위를 정하고, 컴퓨터가 반점 한 점의 RGB 값을 그 범위와 비교합니다." foot="여기서 정한 범위는 예시입니다. 갈색 한 점만으로 사과가 불량인지 확정할 수는 없습니다.">
+<BrownRule />
 </LectureSlide>
 
 <!--
-더하기 함수 두 번 실행을 예로 듭니다. 사람이 설정한 규칙은 다음 장 사진에서 조건을 늘려야 할 수 있습니다.
+사과 사진의 (x=589, y=224)에서 읽은 실제 RGB를 순서대로 확인합니다. 입력마다 같은 범위를 적용합니다. 이 예시의 범위를 갈색의 유일한 정의로 일반화하지 마세요.
 -->
 
 ---
@@ -40,9 +39,8 @@ concept: rules-image
 title: "갈색을 찾는 규칙은 어두워져도 통할까요?"
 ---
 
-<LectureSlide number="P16" concept="rules-image" title="갈색을 찾는 규칙은 어두워져도 통할까요?" lead="두 사진은 같은 반점을 보여 줍니다. 사진별로 갈색 범위를 어디에 두어야 할지 생각해 보세요." foot="사진과 정답으로 학습할 때도 사람이 불량 기준을 정합니다.">
-<AppleComparisons :cases="[[&quot;조명이 밝음&quot;,&quot;반점이 있는 불량 사진&quot;,{&quot;mode&quot;:&quot;mark&quot;,&quot;zoom&quot;:true}],[&quot;조명이 어두움&quot;,&quot;같은 반점이 어두워짐&quot;,{&quot;mode&quot;:&quot;mark&quot;,&quot;zoom&quot;:true,&quot;filter&quot;:&quot;brightness(.48)&quot;}]]" />
-<ConceptCards :items="[[&quot;사람이 만든 규칙&quot;,&quot;갈색을 몇 픽셀부터 반점으로 볼지 정합니다.&quot;],[&quot;사진+정답으로 학습&quot;,&quot;조건이 다른 사진과 라벨을 주고 모델의 가중치를 갱신합니다.&quot;]]" />
+<LectureSlide number="P16" concept="rules-image" title="갈색을 찾는 규칙은 어두워져도 통할까요?" lead="같은 반점의 밝기만 낮춰 봤습니다. 방금 정한 세 조건을 모두 만족할까요?" foot="밝기를 0.48배로 계산해 반올림한 예시입니다. 실제 조명을 바꿔 촬영한 사진은 아닙니다.">
+<BrownRule compare />
 </LectureSlide>
 
 <!--
@@ -59,8 +57,8 @@ concept: model-choice
 title: "가장 단순한 검사 방법부터 비교합니다"
 ---
 
-<LectureSlide number="P17" concept="model-choice" title="가장 단순한 검사 방법부터 비교합니다" lead="촬영 조건이 일정한지, 기존 모델이 충분한지, 새 정답을 모을 수 있는지부터 살펴봅니다." foot="후보 방법들의 차이는 처음 보는 사과로 같은 기준에서 비교합니다.">
-<ConceptCards :items="[[&quot;간단한 규칙&quot;,&quot;촬영 조건이 일정하고 명확한 기준을 손으로 정할 수 있을 때&quot;],[&quot;기존 모델&quot;,&quot;새 사진으로 검증했을 때 필요한 결과를 이미 내는 경우&quot;],[&quot;추가 학습&quot;,&quot;내 결함이나 촬영 환경에서 기존 성능이 부족하고 정답 자료가 있을 때&quot;]]" />
+<LectureSlide number="P17" concept="model-choice" title="가장 단순한 검사 방법부터 비교합니다" lead="촬영 조건이 일정한지, 기존 모델이 충분한지, 새 정답을 모을 수 있는지부터 살펴봅니다." foot="그림은 방법별 예시입니다. 성능은 처음 보는 같은 사과 사진으로 비교합니다.">
+<InspectionOptions />
 </LectureSlide>
 
 <!--

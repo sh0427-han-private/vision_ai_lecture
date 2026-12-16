@@ -79,7 +79,7 @@ const marker = computed(() => ({
 </script>
 
 <template>
-  <div class="lecture-interaction pixel-lab" @keydown.stop @touchstart.stop @touchend.stop>
+  <div class="lecture-interaction pixel-lab" @keydown.esc.capture.prevent.stop="$event.target.blur()" @keydown.stop @touchstart.stop @touchend.stop>
     <figure>
       <button class="photo-picker" type="button" :aria-label="gray ? '사진에서 6×6 영역 선택' : '사진에서 RGB 픽셀 선택'" @click="choose" @keydown="navigateImage">
         <img ref="image" :src="apple" alt="픽셀을 읽을 사과 사진" :style="gray ? { filter: `grayscale(1) brightness(${brightness})` } : undefined" @load="readImage" @error="failed = '사과 사진을 불러오지 못했습니다.'">

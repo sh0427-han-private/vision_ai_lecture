@@ -2,11 +2,14 @@
 
 슬라이드별 참고 원문과 그림 출처입니다. 각 원문은 해당 개념과 계산을 확인하는 데 사용했습니다.
 
+- P01/P14의 앨범·청소기·화상 회의 장면은 직접 그린 SVG 예시입니다. 기기 화면의 캡처나 실제 모델 결과가 아닙니다. P02의 개념 영역도는 비율을 뜻하지 않습니다. P31의 RGB 배열과 출력은 [합성 입력과 계산 코드](lesson/channel-demo.js)로부터 그립니다.
+- P39/P54의 사과 썸네일은 기존 반점 사진, 정상 사과 합성 이미지, `docs/assets/intro_photos/apple.webp`, `docs/assets/generated/capture_conditions.jpg`의 첫 장면입니다. 사과 ID·정답·프레임은 분할 설명용이며 실제 관측치가 아닙니다.
+- P04: [Central Park in Autumn](https://commons.wikimedia.org/wiki/File:Central_Park_in_Autumn.jpg), Paul Harrison / Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Commons의 1,280×853 미리보기를 같은 크기의 RGB PNG로 변환한 사진입니다. 보관용 원본 해상도가 아닙니다. 제공받은 시연 자료의 PNG를 바이트 그대로 사용합니다(SHA-256: 8473b68d435a26e2b640a107fcf9b9428c39b15ec4524f051c305f05dca54975). 채널 분리·부분 확대·숫자 표시는 교육용 변형이며 사진 및 변형에 같은 라이선스를 적용합니다.
 - 사과 사진 두 장은 본 저장소의 교육용 생성 자산입니다. P01의 타원과 P14/P40의 박스 및 마스크는 직접 그린 설명용 주석입니다. P08의 동영상 프레임은 사진 한 장을 옮겨 보여 주는 시뮬레이션입니다. [기존 이미지 기록](../assets/SOURCES.md)
 - P35는 저장소의 사과 사진을 실제 ImageNet 사전학습 SqueezeNet1.1에서 추론했습니다. 가중치 URL, 원본 해시, 전처리 및 출력 층·채널은 [계산 기록](figures/apple-feature-maps.json)에 기록했습니다. [재현 스크립트](scripts/render_feature_maps.py)는 같은 입력에서 [특징 맵과 최종 분류 점수](figures/apple-forward.json)를 함께 검증합니다.
 - P35 따라 보기: [torchvision 0.24.1의 SqueezeNet1.1](https://github.com/pytorch/vision/blob/v0.24.1/torchvision/models/squeezenet.py#L53-L95)과 공식 `IMAGENET1K_V1` 클래스 이름을 사용합니다. 중간 특징 맵은 채널마다 2–99 백분위로 밝기를 조정합니다. 분류부의 후보 지도 세 장은 세 지도 전체의 최댓값을 기준으로 같은 밝기 척도를 쓰며, 위치별 반응은 물체의 경계나 판정 이유를 의미하지 않습니다. 지도 평균은 색으로 변환하기 전의 값으로 구합니다. 표시 점수는 반올림한 모델 출력이며 확률이나 검사 성능이 아닙니다.
 - P20은 가상의 소형 구조, P28~34는 직접 검산하는 작은 행렬, P41~42는 1변수 회귀, P48~51은 교육용 100건입니다. 각 숫자를 만든 전제는 [강의 운영안](../TWO_HOUR_LECTURE_PLAN.md)과 [계산 코드](lesson/calculations.js)에서 확인할 수 있습니다.
-- P20·P36·P43은 기존 HTML 강의와 [같은 사과 CNN 도식](../docs/assets/lesson/cnn_apple_architecture.svg)을 사용합니다.
+- P36·P43·P44는 기존 HTML 강의와 [같은 사과 CNN 도식](../docs/assets/lesson/cnn_apple_architecture.svg)을 사용합니다.
 - 로컬 글꼴은 [디자인 템플릿의 Pretendard Variable과 STIX Two Math 배포본](https://github.com/sh0427-han/design-template-library/tree/main/templates/html/assets/fonts)을 사용합니다. OFL 라이선스는 `public/redesign-fonts/`에 있습니다.
 
 | 번호 | Concept | 제목 | 참고한 원문 |

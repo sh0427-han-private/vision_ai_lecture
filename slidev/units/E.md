@@ -25,7 +25,7 @@ title: "학습·검증·테스트는 서로 다른 일을 합니다"
 ---
 
 <LectureSlide number="P38" concept="split" title="학습·검증·테스트는 서로 다른 일을 합니다" lead="학습용은 가중치를 맞추고, 검증용은 모델과 기준을 고르는 데 씁니다. 테스트는 기준을 정한 뒤 확인합니다." foot="700·150·150장은 교육용 예시입니다. 같은 사과의 사진은 집합을 넘나들지 않게 합니다.">
-<ConceptCards :items="[[&quot;학습 · Train&quot;,&quot;가중치 갱신에 사용&quot;,&quot;700장&quot;],[&quot;검증 · Validation&quot;,&quot;모델 및 임계값 선택&quot;,&quot;150장&quot;],[&quot;테스트 · Test&quot;,&quot;기준을 고정한 뒤 최종 확인&quot;,&quot;150장&quot;]]" flow />
+<StudySplit />
 </LectureSlide>
 
 <!--
@@ -43,12 +43,12 @@ concept: leakage
 title: "같은 사과의 사진을 한 집합에 모읍니다"
 ---
 
-<LectureSlide number="P39" concept="leakage" title="같은 사과의 사진을 한 집합에 모읍니다" lead="사진 수는 동일합니다. 두 분할 방식을 바꿔 어느 사과가 여러 집합에 겹치는지 확인하세요." foot="A1과 A2는 같은 사과 A의 사진입니다. 집합 사이 중복은 새 사과에서의 성능을 가릴 수 있습니다.">
+<LectureSlide number="P39" concept="leakage" title="같은 사과의 사진을 한 집합에 모읍니다" lead="사진 수는 동일합니다. 두 분할 방식을 바꿔 어느 사과가 여러 집합에 겹치는지 확인하세요." foot="A1과 A2는 같은 사과 A의 사진을 뜻합니다. 이 중복 때문에 새 사과에서의 성능을 과대평가할 수 있습니다.">
 <SplitLab />
 </LectureSlide>
 
 <!--
-학생에게 A의 두 영상이 서로 다른 세션이면 어떻게 분할할지 묻습니다. 새 사과 평가의 경우 세션이 달라도 A는 합칩니다.
+개체마다 같은 로컬 사진을 약간 달리 잘라 두 프레임을 예시합니다. 실제 연속 촬영 자료는 아닙니다. A의 두 영상이 서로 다른 세션이면 어떻게 분할할지 묻습니다. 새 사과 평가의 경우 세션이 달라도 A는 합칩니다.
 
 참고
 - scikit-learn, Cross-validation iterators for grouped data: https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data

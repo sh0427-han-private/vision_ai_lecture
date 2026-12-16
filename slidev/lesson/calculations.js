@@ -99,7 +99,60 @@ export function adjustBrightness(value, multiplier) {
   return Math.min(255, Math.round(value * multiplier))
 }
 
+const gateScore = (x, y, weight, bias) => weight * x + y + bias // w₂ = 1
+const relu = t => Math.max(0, t)
+const xorOffset = 1.5
+const xorGain = 2
+
+export function xorScore(x, y, nonlinear) {
+  const s = x + y - 1
+  const d = x - y
+  return d + xorOffset - xorGain * (nonlinear ? relu(s) + relu(-s) : s)
+}
+
+function clipToPositive(polygon, score) {
+  return polygon.flatMap((point, i) => {
+    const next = polygon[(i+1) % polygon.length]
+    const now = score(...point)
+    const then = score(...next)
+    const output = now >= 0 ? [point] : []
+    if (now * then < 0) {
+      const t = now / (now - then)
+      output.push(point.map((v, j) => v + t * (next[j] - v)))
+    }
+    return output
+  })
+}
+
+export function xorPlot(nonlinear, min, max) {
+  // Both conditions g ≥ 0 and h ≥ 0 imply min(g, h) ≥ 0, the folded score.
+  const visible = [[min, min], [max, min], [max, max], [min, max]]
+  const straight = clipToPositive(visible, (x, y) => xorScore(x, y, false))
+  const region = nonlinear
+    ? clipToPositive(straight, (x, y) => x - y + xorOffset + xorGain * (x + y - 1))
+    : straight
+  // The actual decision boundary is the contiguous score-zero part of the polygon,
+  // excluding segments that only belong to the chart frame.
+  const onBoundary = region.map(point => Math.abs(xorScore(...point, nonlinear)) < 1e-9)
+  const start = onBoundary.findIndex((on, i) => on && !onBoundary[(i + region.length - 1) % region.length])
+  const boundary = []
+  for (let i = start; i >= 0 && onBoundary[i] && boundary.length < region.length; i = (i + 1) % region.length) boundary.unshift(region[i])
+  return { boundary, region }
+}
+
 export function logic(kind, x, y, weight, bias, nonlinear) {
-  const signal = weight * x + y + bias
-  return Number((kind === 'xor' && nonlinear ? 0.5 - Math.abs(signal) : signal) >= 0)
+  return Number((kind === 'xor' ? xorScore(x, y, nonlinear) : gateScore(x, y, weight, bias)) >= 0)
+}
+
+export function gateExercise(kind, options = {}) {
+  const xor = kind === 'xor'
+  // Only AND explores the parameters. XOR clamps its coefficients and changes only the fold.
+  const weight = options.weight ?? 1
+  const bias = options.bias ?? -1.2
+  const nonlinear = xor && options.nonlinear
+  const rows = [[0, 0], [0, 1], [1, 0], [1, 1]].map(([x, y]) => {
+    const score = xor ? xorScore(x, y, nonlinear) : gateScore(x, y, weight, bias)
+    return { x, y, target: Number(xor ? x !== y : x === 1 && y === 1), score, prediction: Number(score >= 0) }
+  })
+  return { weight, bias, rows }
 }

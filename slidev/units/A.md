@@ -3,14 +3,15 @@ layout: lecture
 lectureNumber: P01
 concept: start
 title: "카메라가 잡은 결함을 어떻게 찾을까요?"
+clicks: 1
 ---
 
-<LectureSlide number="P01" concept="start" title="카메라가 잡은 결함을 어떻게 찾을까요?" lead="카메라가 찍은 사과 사진에서 어디를 살펴봐야 하는지 알아보겠습니다." foot="사진 위 원은 사람이 결함 위치를 설명하려고 그린 표시입니다.">
+<LectureSlide number="P01" concept="start" title="카메라가 잡은 결함을 어떻게 찾을까요?" lead="이 사과를 출하해도 될까요?" foot="검사 기준을 정하려면 먼저 사진에서 어떤 단서를 볼지 골라야 합니다.">
 <OpeningExample />
 </LectureSlide>
 
 <!--
-스마트폰과 로봇청소기에서 AI가 무엇을 본다고 생각하는지 묻습니다. 사과 사례에서는 뒤에서 사진 한 장의 정상·불량 분류를 학습시킵니다.
+먼저 표시 없는 사진을 보여 주고 어디를 확인할지 묻습니다. 한 번 넘겨 사람이 그린 원을 공개합니다. 생활 속 세 질문은 P14에서 답의 형식과 연결합니다. 제품마다 내부 구현은 다릅니다.
 
 참고
 - MIT 6.S191, Lecture 3 Deep Computer Vision: https://introtodeeplearning.com/#schedule
@@ -24,12 +25,12 @@ concept: ai-ml-dl-cv
 title: "AI 기술로 사진의 문제를 풉니다"
 ---
 
-<LectureSlide number="P02" concept="ai-ml-dl-cv" title="AI 기술로 사진의 문제를 풉니다" lead="컴퓨터 비전은 사진과 영상의 문제를 다룹니다. 머신러닝과 딥러닝은 그 문제를 푸는 데 사용할 수 있는 기술입니다." foot="딥러닝은 신경망을 사용하는 머신러닝의 한 갈래입니다.">
-<ConceptCards :items="[[&quot;AI ⊃ 머신러닝 ⊃ 딥러닝&quot;,&quot;데이터로 판단 기준을 배우는 기술이 머신러닝입니다. 딥러닝은 여러 층의 신경망을 사용합니다.&quot;,&quot;기술&quot;],[&quot;컴퓨터 비전&quot;,&quot;사진 속 물체를 찾거나 움직임을 읽는 문제입니다. 전통 영상 처리와 AI 모두 활용합니다.&quot;,&quot;문제&quot;]]" />
+<LectureSlide number="P02" concept="ai-ml-dl-cv" title="AI 기술로 사진의 문제를 풉니다" lead="AI·ML·DL은 기술의 범위이고, 컴퓨터 비전은 사진과 영상의 문제를 다루는 분야입니다." foot="초록 실선은 컴퓨터 비전, 짙은 겹침은 Vision AI입니다. 영역의 크기는 비율이 아닙니다.">
+<VisionSets />
 </LectureSlide>
 
 <!--
-두 카드가 서로 다른 질문에 답한다는 점을 확인합니다. 왼쪽은 어떤 기술인가, 오른쪽은 어떤 입력과 문제인가입니다.
+왼쪽의 포함 관계와 초록 경계의 겹침을 차례로 읽습니다. DL은 여러 층의 신경망을 쓰는 ML의 한 갈래입니다. 컴퓨터 비전은 AI 없이 전통 영상 처리만으로도 가능하며 이 개념 그림은 포함 관계와 겹침을 설명합니다.
 
 참고
 - MIT 6.S191, Lecture 1 Intro to Deep Learning: https://introtodeeplearning.com/#schedule
@@ -44,8 +45,7 @@ title: "많은 사진에서 확인할 대상을 좁힙니다"
 ---
 
 <LectureSlide number="P03" concept="vision-value" title="많은 사진에서 확인할 대상을 좁힙니다" lead="검사할 사진이 계속 쌓일 때, 먼저 의심스러운 위치를 찾으면 사람이 확인할 범위를 줄일 수 있습니다." foot="찾은 후보만큼이나 놓친 실제 결함도 중요합니다.">
-<AppleComparisons :cases="[[&quot;반복 검사&quot;,&quot;같은 유형의 사과를 여러 장 촬영합니다.&quot;,{}],[&quot;후보 표시&quot;,&quot;사진에 결함으로 의심되는 위치를 표시합니다.&quot;,{&quot;mode&quot;:&quot;mark&quot;,&quot;zoom&quot;:true}]]" />
-<ConceptCards :items="[[&quot;여러 장 촬영&quot;,&quot;입력을 모읍니다.&quot;],[&quot;후보 제시&quot;,&quot;의심스러운 곳을 좁힙니다.&quot;],[&quot;사람 확인&quot;,&quot;결함인지 확인합니다.&quot;]]" flow />
+<InspectionSteps />
 </LectureSlide>
 
 <!--
@@ -61,14 +61,15 @@ layout: lecture
 lectureNumber: P04
 concept: photo-numbers
 title: "사진을 한 칸씩 읽으면 숫자 배열입니다"
+clicks: 2
 ---
 
-<LectureSlide number="P04" concept="photo-numbers" title="사진을 한 칸씩 읽으면 숫자 배열입니다" lead="사진의 같은 부분을 확대해 보세요. 컴퓨터는 픽셀마다 기록된 숫자를 입력으로 받습니다." foot="픽셀은 이미지에서 위치가 정해진 한 칸입니다.">
-<ImageEncoding />
+<LectureSlide number="P04" concept="photo-numbers" title="사진을 한 칸씩 읽으면 숫자 배열입니다" lead="사람은 장면을 알아봅니다. 컴퓨터는 같은 사진에서 어떤 값을 읽을까요?" foot="픽셀은 사진의 한 칸입니다. 이 사진은 한 칸에 빨강(R)·초록(G)·파랑(B) 값을 기록합니다.">
+<ParkPixels />
 </LectureSlide>
 
 <!--
-사진에서 반점 근처의 칸을 먼저 가리킨 뒤 오른쪽 대응 칸을 가리킵니다. 축소된 밝기값 배열이 원본의 모든 세부를 보존하지는 않습니다.
+약 80초 시연입니다. ① 사진에서 달리는 사람과 자전거를 찾습니다(15초). ② 전체 1,280×853 배열에서 한 채널의 일부를 읽습니다(30초). ③ 사진을 눌러 3×3 안에서 같은 위치의 색과 세 값을 비교합니다(35초). Esc로 선택을 마치고 다음 장에서 사과 사진 한 장의 밝기만 바꿔 봅니다.
 
 참고
 - Szeliski, Computer Vision: Algorithms and Applications, 2판, 영상 형성과 처리: https://link.springer.com/book/10.1007/978-3-030-34372-9
@@ -81,7 +82,7 @@ concept: gray
 title: "픽셀 밝기를 바꿔 흑백 배열을 읽어봅니다"
 ---
 
-<LectureSlide number="P05" concept="gray" title="픽셀 밝기를 바꿔 흑백 배열을 읽어봅니다" lead="사과 사진에서 작은 영역을 고른 뒤 밝기 조절값을 바꿔, 숫자와 명암이 함께 바뀌는지 확인하세요." foot="흑백 사진은 높이 H와 너비 W에 밝기값 하나씩을 저장합니다.">
+<LectureSlide number="P05" concept="gray" title="픽셀 밝기를 바꿔 흑백 배열을 읽어봅니다" lead="이번에는 사과 사진을 흑백으로 봅니다. 밝기를 바꾸면 같은 칸의 숫자와 명암은 어떻게 달라질까요?" foot="흑백 사진은 높이 H와 너비 W에 밝기값 하나씩을 저장합니다.">
 <PixelLab />
 </LectureSlide>
 
@@ -118,7 +119,7 @@ title: "RGB 사진을 채널별로 펼쳐 봅니다"
 ---
 
 <LectureSlide number="P07" concept="hwc" title="RGB 사진을 채널별로 펼쳐 봅니다" lead="세 색 채널의 같은 위치를 맞추면 한 픽셀의 색을 복원할 수 있습니다." foot="표현 순서는 H×W×3 또는 3×H×W일 수 있습니다. 축 순서를 먼저 확인하세요.">
-<ImageEncoding mode="channels" />
+<ImageEncoding />
 </LectureSlide>
 
 <!--

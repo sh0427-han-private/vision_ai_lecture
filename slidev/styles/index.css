@@ -41,21 +41,10 @@
 
 .lecture-cover {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 36px;
+  place-items: center;
   height: 100%;
-  align-items: center;
-  padding: 36px 44px 20px;
-  background: #fff;
 }
 .slidev-layout.lecture .lecture-cover h1 { font-size: 55px; font-weight: 750; }
-.slidev-layout.lecture .lecture-cover p { margin-top: 14px; color: var(--lecture-muted); font-size: 20px; opacity: 1; }
-.lecture-cover ol { margin: 0; padding: 0; list-style: none; }
-.lecture-cover nav li { margin: 0; }
-.lecture-cover nav a { display: flex; justify-content: space-between; gap: 12px; padding: 11px 15px; border-bottom: 1px solid var(--lecture-line); color: var(--lecture-ink); font-size: 17px; }
-.lecture-cover nav a:hover { background: var(--lecture-surface); color: var(--lecture-blue); }
-.lecture-cover nav a span:last-child { color: var(--lecture-muted); white-space: nowrap; }
-.lecture-cover .course-start { display: inline-flex; gap: 12px; margin-top: 30px; padding: 9px 14px; border-radius: 6px; background: var(--lecture-blue); color: #fff; font-weight: 700; }
 
 .lecture-slide { display: flex; flex-direction: column; gap: 14px; height: 100%; padding: 36px 44px 20px; }
 .lecture-header, .lecture-body, .lecture-footer { flex: none; }
@@ -73,15 +62,6 @@
 .card-evidence { margin-bottom: 5px; font-size: 22px; color: #315d69; font-weight: 740; }
 .apple-view { display: block; width: 100%; height: 100%; object-fit: contain; }
 
-.opening-flow { display: grid; grid-template-columns: 35fr 30px 35fr 30px 30fr; align-items: start; gap: 8px; text-align: center; }
-.opening-flow > span { color: var(--lecture-accent); font-size: 23px; }
-.opening-flow > span { margin-top: 47px; }
-.opening-flow figure .apple-view { height: 120px; background: #eceff0; }
-.opening-process { display: grid; place-content: center; gap: 4px; height: 120px; padding: 10px; background: #eaf6f1; border: 1px solid #83b6a8; font-size: 14px; }
-.opening-process strong { color: #1f7365; font-size: 17px; }
-.opening-examples .concept-card { border-top: 0; border-left: 2px solid #83b6a8; padding: 6px 10px; background: #f2f8f5; }
-.slidev-layout.lecture .opening-examples h2 { margin-bottom: 3px; font-size: 14px; }
-.opening-examples .concept-card p { margin-top: 1px !important; font-size: 13px; }
 .task-layout { display: grid; gap: 9px; }
 .task-panels { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; }
 .task-panel { display: grid; gap: 5px; justify-items: center; width: 100%; border: 0; border-top: 2px solid #a1b9c3; background: #f5f8fa; padding: 5px; text-align: center; }
@@ -107,7 +87,6 @@
 .control-row button[aria-pressed='true'], .control-row button:hover { color: white; background: var(--lecture-accent); }
 .control-row button:disabled { opacity: .5; }
 .lecture-interaction :focus-visible { outline: 3px solid #b65e1e; outline-offset: 2px; }
-.lecture-cover :focus-visible { outline: 3px solid var(--lecture-blue); outline-offset: 3px; }
 .slidev-layout.lecture .lab-note { margin-top: 7px; color: var(--lecture-muted); font-size: 14px; }
 
 .pixel-lab { display: grid; grid-template-columns: 1fr 1.55fr; align-items: center; gap: 14px; }
@@ -193,10 +172,6 @@ button.matrix-cell:hover, .matrix-cell.selected { background: #c5ece0; border-co
 .lecture-slide:is([data-lecture-number='P03'], [data-lecture-number='P16']) .comparison-photo { height: 125px; }
 .lecture-slide:is([data-lecture-number='P03'], [data-lecture-number='P16']) .concept-card { padding-block: 11px; }
 
-.encoding-layout { display: grid; grid-template-columns: 1fr 20px 1.35fr; gap: 16px; align-items: center; }
-.encoding-photo { position: relative; }
-.encoding-photo .photo-marker { top: 25%; left: 58.3333%; width: 8.3333%; height: 12.5%; }
-.encoding-matrix .matrix-cell { width: 32px; height: 25px; font-size: 13px !important; }
 .channel-picture, .resolution-images { display: grid; gap: 14px; align-items: start; }
 .channel-picture { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .channel-picture :is(img, svg) { width: 100%; border-radius: 8px; }
@@ -206,9 +181,6 @@ button.matrix-cell:hover, .matrix-cell.selected { background: #c5ece0; border-co
 .network-diagram { display: grid; gap: 9px; }
 .lecture-architecture svg { display: block; width: 100%; height: auto; overflow: hidden; }
 .slidev-layout.lecture .network-note { padding: 6px 8px; border-left: 2px solid #739aa6; background: #f5f8fa; color: #315d69; font-size: 13px; }
-.network-training .concept-card { padding: 10px; }
-.network-training .concept-card h2 { font-size: 17px; }
-.network-training .concept-card p { font-size: 14px; }
 
 .gate-lab { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 20px; }
 .gate-lab svg { width: 100%; height: 264px; }
