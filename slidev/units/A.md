@@ -2,16 +2,15 @@
 layout: lecture
 lectureNumber: P01
 concept: start
-title: "카메라가 잡은 결함을 어떻게 찾을까요?"
-clicks: 1
+title: "사진 앱은 어떻게 강아지를 찾을까요?"
 ---
 
-<LectureSlide number="P01" concept="start" title="카메라가 잡은 결함을 어떻게 찾을까요?" lead="이 사과를 출하해도 될까요?" foot="검사 기준을 정하려면 먼저 사진에서 어떤 단서를 볼지 골라야 합니다.">
+<LectureSlide number="P01" concept="start" title="사진 앱은 어떻게 강아지를 찾을까요?" lead="인공지능(AI)은 컴퓨터가 사진 속 대상을 알아보거나 질문에 답하는 등 지능이 필요한 일을 하게 하는 기술입니다." foot="같은 문제를 푸는 접근을 비교합니다. 앞의 방법이 사라진다는 뜻은 아닙니다.">
 <OpeningExample />
 </LectureSlide>
 
 <!--
-먼저 표시 없는 사진을 보여 주고 어디를 확인할지 묻습니다. 한 번 넘겨 사람이 그린 원을 공개합니다. 생활 속 세 질문은 P14에서 답의 형식과 연결합니다. 제품마다 내부 구현은 다릅니다.
+“파일 이름에 강아지가 없는데 어떻게 찾았을까요?” 3초 기다립니다. 뾰족한 귀 규칙을 접힌 귀와 비교한 뒤, 사람은 무엇을 정하고 모델은 무엇을 배우는지 짚습니다. 머신러닝에는 사람이 고른 특징으로 배우는 예도 있고, 딥러닝은 머신러닝의 한 갈래입니다. 화면은 검색 앱의 실제 구현이 아니라 그림 예입니다.
 
 참고
 - MIT 6.S191, Lecture 3 Deep Computer Vision: https://introtodeeplearning.com/#schedule
@@ -25,12 +24,12 @@ concept: ai-ml-dl-cv
 title: "AI 기술로 사진의 문제를 풉니다"
 ---
 
-<LectureSlide number="P02" concept="ai-ml-dl-cv" title="AI 기술로 사진의 문제를 풉니다" lead="컴퓨터 비전은 사진·영상을 다루는 분야입니다. 문제에 따라 AI 없이도 풀 수 있습니다." foot="컴퓨터 비전과 AI의 겹침을 Vision AI로 표시했습니다. 개념도이며 넓이는 비율을 뜻하지 않습니다.">
+<LectureSlide number="P02" concept="ai-ml-dl-cv" title="AI 기술로 사진의 문제를 풉니다" lead="AI는 기술의 범주, 컴퓨터 비전은 사진과 영상을 다루는 분야입니다. 모든 영상 문제에 AI가 필요한 것은 아닙니다." foot="컴퓨터 비전과 AI의 겹침을 Vision AI로 표시했습니다. 개념도이며 넓이는 비율을 뜻하지 않습니다.">
 <VisionSets />
 </LectureSlide>
 
 <!--
-왼쪽의 포함 관계와 초록 경계의 겹침을 차례로 읽습니다. DL은 여러 층의 신경망을 쓰는 ML의 한 갈래입니다. 고정 카메라에서 밝은 바닥과 어두운 부품이 잘 구분된다면 밝기 기준으로 이진화하고, 서로 붙은 픽셀을 한 덩어리로 묶어 부품 수를 셀 수 있습니다. AI가 쓰였는지는 딥러닝 사용 여부와 같은 기준이 아닙니다. 반대로 음성 인식처럼 영상과 무관한 문제에 AI를 쓸 수도 있습니다. 그림은 영역 간 관계를 이해하기 위한 개념도입니다.
+방금 본 머신러닝과 딥러닝을 왼쪽의 포함 관계에서 짚고, 다음으로 초록 경계의 겹침을 읽습니다. DL은 여러 층의 신경망을 쓰는 ML의 한 갈래입니다. 고정 카메라에서 밝은 바닥과 어두운 부품이 잘 구분된다면 밝기 기준으로 이진화하고, 서로 붙은 픽셀을 한 덩어리로 묶어 부품 수를 셀 수 있습니다. AI가 쓰였는지는 딥러닝 사용 여부와 같은 기준이 아닙니다. 반대로 음성 인식처럼 영상과 무관한 문제에 AI를 쓸 수도 있습니다. 그림은 영역 간 관계를 이해하기 위한 개념도입니다.
 
 참고
 - MIT 6.S191, Lecture 1 Intro to Deep Learning: https://introtodeeplearning.com/#schedule
@@ -42,14 +41,15 @@ layout: lecture
 lectureNumber: P03
 concept: vision-value
 title: "많은 사진에서 확인할 대상을 좁힙니다"
+clicks: 2
 ---
 
-<LectureSlide number="P03" concept="vision-value" title="많은 사진에서 확인할 대상을 좁힙니다" lead="검사할 사진이 계속 쌓일 때, 먼저 의심스러운 위치를 찾으면 사람이 확인할 범위를 줄일 수 있습니다." foot="후보 표시는 설명용입니다. 실제 검사는 놓친 결함과 잘못 표시한 곳을 따로 확인합니다.">
-<InspectionSteps />
+<LectureSlide number="P03" concept="vision-value" title="많은 사진에서 확인할 대상을 좁힙니다" lead="앞에서는 이름을 찾았습니다. 사진 속 이 사과를 출하해도 될까요?" foot="후보 표시는 설명용입니다. 실제 검사는 놓친 결함과 잘못 표시한 곳을 따로 확인합니다.">
+<InspectionIntroduction />
 </LectureSlide>
 
 <!--
-자동 분석을 사람의 확인을 돕는 흐름으로 설명합니다. 이 화면은 현장 성능이나 처리 시간을 측정한 결과가 아닙니다.
+표시 없는 사과에서 먼저 볼 곳을 묻고 3초 기다립니다. ‘사람이 확인한 곳 보기’를 눌러 수동 원임을 확인합니다. ‘검사 흐름 보기’를 눌러 촬영→후보→사람 순으로 짚습니다. 후보는 출하 판정이 아닙니다. “컴퓨터는 이 사진에서 처음에 무엇을 받을까요?” 하고 P04로 연결합니다.
 
 참고
 - University of Michigan EECS 498/598, Lecture 1 비전 문제의 범위: https://web.eecs.umich.edu/~justincj/slides/eecs498/WI2022/598_WI2022_lecture01.pdf

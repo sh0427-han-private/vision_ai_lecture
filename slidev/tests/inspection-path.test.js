@@ -6,15 +6,15 @@ import { readFileSync } from 'node:fs'
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8')
 const unit = (id, page) => read('units/' + id + '.md').split('lectureNumber: ' + page)[1].split('lectureNumber:')[0]
 
-test('P01 delays the manual annotation; P14 maps all three everyday questions', () => {
-  assert.match(unit('A', 'P01'), /clicks: 1/)
-  assert.match(unit('A', 'P01'), /이 사과를 출하해도 될까요/)
-  const opening = read('components/OpeningExample.vue')
-  assert.match(opening, /\$clicks/)
-  assert.match(opening, /사람이/)
-  for (const name of ['OpeningExample', 'TaskExamples']) {
-    assert.match(read('components/' + name + '.vue'), /everyday/)
-  }
+test('P01 begins in the photo album and P03 reveals a human annotation before the workflow', () => {
+  assert.match(unit('A', 'P01'), /<OpeningExample\s+\/>/)
+  assert.doesNotMatch(read('components/OpeningExample.vue'), /<AppleView/)
+  assert.match(unit('A', 'P03'), /clicks: 2/)
+  assert.match(unit('A', 'P03'), /<InspectionIntroduction\s+\/>/)
+  const intro = read('components/InspectionIntroduction.vue')
+  assert.match(intro, /<InspectionSteps v-if="workflow"/)
+  assert.match(intro, /marked \? 'mark' : 'photo'/)
+  assert.match(intro, /사람이 그린 원입니다/)
 })
 
 test('P04 reads exactly the supplied PNG, not a reduced apple or an external asset', () => {
