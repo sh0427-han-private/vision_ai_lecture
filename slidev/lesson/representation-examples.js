@@ -21,3 +21,9 @@ export function rankNeighbors(queryId, feature) {
 
 export const maskedShoe = 'A'
 export const shoePatch = { x: 66, y: 48, width: 34, height: 28 }
+
+// Same region in both pictures. The proposal uses deliberately different shoelaces.
+export const shoePatchLaces = {
+  original: 'M64 51l15 6m-21-1 14 6m2-15 13 5',
+  proposal: 'M66 51l20 2m-22 6 18 2',
+}

@@ -5,7 +5,7 @@ concept: task
 title: "검사 질문이 달라지면 정답 형식도 달라집니다"
 ---
 
-<LectureSlide number="P14" concept="task" title="검사 질문이 달라지면 정답 형식도 달라집니다" lead="사과의 상태를 고를 때와 운송장 번호를 읽을 때, 필요한 답은 어떤 모양일까요?" foot="그림은 사람이 붙이는 정답과 시스템이 내보낼 답의 형식을 보여 주는 예시입니다.">
+<LectureSlide number="P14" concept="task" title="검사 질문이 달라지면 정답 형식도 달라집니다" lead="같은 사과 사진이 입력입니다. 상태, 반점의 위치, 반점의 모양 중 무엇이 필요하냐에 따라 답이 달라집니다." foot="그림은 사람이 붙이는 정답과 시스템이 내보낼 답의 형식을 보여 주는 예시입니다.">
 <InspectionOutputTabs>
 <TaskExamples />
 </InspectionOutputTabs>

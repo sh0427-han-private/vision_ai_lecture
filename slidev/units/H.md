@@ -45,7 +45,7 @@ concept: project-check
 title: "처음 보는 사과를 검사하는 과정을 설명합니다"
 ---
 
-<LectureSlide number="P55" concept="project-check" title="처음 보는 사과를 검사하는 과정을 설명합니다" lead="네 질문에 먼저 답해 보고, 각 질문을 눌러 설명을 비교하세요." foot="본편 120분의 마지막 장입니다. 다음 장부터 같은 강의에서 보충 18분을 이어갑니다.">
+<LectureSlide number="P55" concept="project-check" title="처음 보는 사과를 검사하는 과정을 설명합니다" lead="네 질문에 먼저 답해 보고, 각 질문을 눌러 설명을 비교하세요." foot="본편 120분을 마칩니다. 보충 18분에서는 사진의 특징으로 닮은 사진을 찾고, 이미지 자체에서 배우는 예를 봅니다.">
 <RecapQuestions />
 </LectureSlide>
 

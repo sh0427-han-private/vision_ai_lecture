@@ -9,43 +9,52 @@ const revealed = ref(false)
   <div class="lecture-interaction patch-demo" @keydown.escape.stop.prevent="$event.target.blur()" @keydown.space.stop @touchstart.stop @touchend.stop>
     <div class="patch-workflow">
       <figure class="patch-input">
-        <h2>{{ revealed ? '가리기 전 원본' : '입력 · 일부를 가린 그림' }}</h2>
-        <LearningShoe :shoe="maskedShoe" :masked="!revealed" :outline-patch="revealed"/>
-        <figcaption>{{ revealed ? '점선은 원래 가렸던 위치입니다.' : '이 칸을 보이지 않게 만듭니다.' }}</figcaption>
-      </figure>
-      <div class="patch-process">
-        <svg viewBox="0 0 130 35" aria-hidden="true"><path d="M3 17.5h123m-13-10 13 10-13 10"/></svg>
-        <b>숨긴 칸의 값을<br>맞히도록 학습</b>
-      </div>
-      <figure class="patch-target" aria-live="polite">
-        <h2>정답 · 같은 위치의 원래 픽셀</h2>
-        <div class="patch-crop" :data-target-revealed="String(revealed)">
-          <LearningShoe :shoe="maskedShoe" patch v-if="revealed"/>
-          <span v-else aria-label="정답 영역은 아직 공개하지 않았습니다">?</span>
+        <h2>① 입력 · 일부를 가린 그림</h2>
+        <div class="patch-media">
+          <LearningShoe :shoe="maskedShoe" masked/>
         </div>
-        <figcaption>외부에서 붙인 이름표가 필요 없습니다.</figcaption>
+        <figcaption>모델이 본다고 가정한 그림입니다.</figcaption>
+      </figure>
+      <figure class="patch-proposal">
+        <h2>② 모델이 낼 수 있는 예측</h2>
+        <div class="patch-media">
+          <div class="patch-crop proposal-crop">
+            <LearningShoe :shoe="maskedShoe" patch proposal/>
+          </div>
+        </div>
+        <figcaption>가린 칸을 추측한 그림을 직접 만들었습니다.</figcaption>
+      </figure>
+      <figure class="patch-target">
+        <h2>③ 정답 · 같은 자리의 원래 픽셀</h2>
+        <div class="patch-media">
+          <div class="patch-crop target-crop" :data-target-revealed="String(revealed)">
+            <LearningShoe :shoe="maskedShoe" patch v-if="revealed"/>
+            <span v-else aria-label="아직 공개하지 않은 원본 정답">?</span>
+          </div>
+        </div>
+        <figcaption>원본에서 가져옵니다. 이름표는 필요 없습니다.</figcaption>
       </figure>
     </div>
     <div class="control-row patch-control">
-      <button type="button" data-patch-toggle :aria-pressed="revealed" @click="revealed=!revealed">{{ revealed ? '다시 가리기' : '원래 픽셀 보기' }}</button>
-      <p aria-live="polite">{{ revealed ? '왼쪽 점선 자리만 잘라 오른쪽에 표시했습니다.' : '정답을 열기 전에 가린 칸의 모양과 색을 예상해 보세요.' }}</p>
+      <button type="button" data-patch-toggle :aria-pressed="revealed" @click="revealed=!revealed">{{ revealed ? '원래 픽셀 숨기기' : '원래 픽셀 보기' }}</button>
+      <p aria-live="polite">{{ revealed ? '끈의 개수와 방향이 다릅니다. 학습은 예측과 원래 픽셀의 차이를 줄이는 일입니다.' : '예측 그림과 원래 픽셀은 같을까요? 정답을 열어 보세요.' }}</p>
     </div>
   </div>
 </template>
 
 <style scoped>
 .patch-demo { display:grid; gap:13px; }
-.patch-workflow { display:grid; grid-template-columns:1.15fr 130px 1fr; gap:16px; align-items:stretch; }
-.patch-workflow figure { display:grid; gap:5px; justify-items:center; align-content:start; text-align:center; padding:11px; border-top:2px solid #85acbb; background:#f4f8fb; }
+.patch-workflow { display:grid; grid-template-columns:1.1fr 1fr 1fr; gap:14px; align-items:stretch; }
+.patch-workflow figure { min-width:0; display:grid; gap:7px; justify-items:center; align-content:start; text-align:center; padding:11px; border-top:3px solid #85acbb; background:#f4f8fb; }
+.patch-workflow .patch-proposal { border-color:#b88748; background:#fbf5ed; }
 .patch-workflow .patch-target { border-color:#69a092; background:#eef7f2; }
-.patch-input .learn-shoe { max-width:269px; height:165px; border-radius:5px; }
-.patch-crop { width:140px; height:129px; display:grid; place-items:center; border:2px dashed #ae873d; background:#fbf5e5; border-radius:5px; margin-block:18px; overflow:hidden; }
-.patch-crop[data-target-revealed='true'] { border-style:solid; }
+.patch-media { width:100%; height:153px; display:grid; place-items:center; }
+.patch-input .learn-shoe { width:min(100%,275px); height:auto; border-radius:5px; }
+.patch-crop { width:145px; aspect-ratio:34 / 28; display:grid; place-items:center; border:2px solid #b88748; background:#f8f5e8; border-radius:5px; overflow:hidden; }
+.target-crop { border-color:#79a998; background:#e7f2eb; }
+.target-crop[data-target-revealed='false'] { border-style:dashed; }
 .patch-crop .learn-shoe { width:100%; height:100%; }
-.patch-crop span { color:#795e30; font-size:40px; font-weight:730; }
-.patch-process { display:grid; align-content:center; justify-items:center; gap:6px; text-align:center; color:#21645f; }
-.patch-process svg { width:92px; fill:none; stroke:currentColor; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
-.patch-process b { font-size:17px; }
-.patch-control button { min-width:125px; }
+.patch-crop span { color:#346756; font-size:40px; font-weight:730; }
+.patch-control button { min-width:130px; }
 .patch-control p { color:var(--lecture-muted); font-size:15px; }
 </style>

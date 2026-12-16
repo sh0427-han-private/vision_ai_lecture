@@ -4,9 +4,9 @@ import { maskedShoe } from '../lesson/representation-examples.js'
 
 const selected = ref(null)
 const choices = [
-  { id: 'category', name: '사람이 붙인 분류 정답', use: '새 사진에 이름 붙이기', evidence: '사람이 붙인 ‘운동화’', note: '학습할 때 사진에 붙인 이름을 목표로 삼습니다.' },
-  { id: 'similarity', name: '이미지 사이의 거리', use: '닮은 예시 찾기', evidence: '가장 가까운 신발', note: '이미 만든 특징으로 비교합니다. 거리 계산 자체는 학습이 아닙니다.' },
-  { id: 'masked', name: '이미지 안의 원래 픽셀', use: '가린 칸을 맞히기', evidence: '가렸던 자리의 픽셀', note: '원래 그림에서 목표를 얻습니다. 이름을 붙이지 않아도 됩니다.' },
+  { id: 'category', name: '사람이 붙인 정답으로 학습', use: '새 사진의 종류를 맞히기', evidence: '학습 목표 · 사람이 붙인 ‘운동화’', note: '사람이 붙인 종류가 지도 학습의 정답입니다.' },
+  { id: 'similarity', name: '이미 만든 특징으로 검색', use: '기존 사진을 거리순으로 찾기', evidence: '검색만 함 · 가중치를 바꾸지 않음', note: '이미 만든 특징의 거리를 계산할 뿐 가중치를 바꾸지 않습니다.' },
+  { id: 'masked', name: '가린 자리의 원본으로 학습', use: '가린 칸의 값을 맞히기', evidence: '학습 목표 · 가렸던 자리의 픽셀', note: '같은 사진의 원래 픽셀을 정답으로 쓰는 자기지도 학습입니다.' },
 ]
 const result = computed(() => choices.find(choice => choice.id === selected.value))
 </script>
