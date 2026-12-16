@@ -5,13 +5,12 @@ concept: cnn-why
 title: "작은 무늬가 어디에 있어도 찾아야 합니다"
 ---
 
-<LectureSlide number="P19" concept="cnn-why" title="작은 무늬가 어디에 있어도 찾아야 합니다" lead="사과 표면의 반점은 한 곳에만 생기지 않습니다. 여러 위치를 같은 방식으로 살펴보면 공통 모양을 찾을 수 있습니다." foot="합성곱 신경망은 여러 위치에서 같은 커널을 사용합니다.">
-<AppleComparisons :cases="[[&quot;왼쪽으로 이동&quot;,&quot;같은 사진의 위치를 이동한 실습용 예시&quot;,{}],[&quot;기준 위치&quot;,&quot;같은 표면 패턴&quot;,{}],[&quot;오른쪽으로 이동&quot;,&quot;동일한 필터를 다시 사용&quot;,{}]]" frame />
-<p class="featured-stat">작은 영역을 계산 → 창을 이동 → 같은 계산을 반복</p>
+<LectureSlide number="P19" concept="cnn-why" title="작은 무늬가 어디에 있어도 찾아야 합니다" lead="컨베이어에서 사과 위치가 달라지면 반점도 사진 속 다른 곳에 잡힙니다. 위치마다 새 규칙이 필요할까요?" foot="두 그림은 같은 사진을 옮긴 예시입니다. 한 번에 작은 창만 보되, 창을 옮겨도 커널의 가중치는 그대로 씁니다.">
+<LocalWindowStory />
 </LectureSlide>
 
 <!--
-픽셀마다 새 규칙을 만드는 대신 국소 연결과 가중치 공유가 왜 유용한지 설명합니다. 필터가 반점을 항상 검출한다는 실험은 아닙니다.
+반점을 감싼 창은 사진과 같은 양만큼 이동하므로 두 창에서 원본의 같은 영역을 보고 있습니다. 창의 크기와 커널의 가중치는 유지됩니다. 실제 필터 결과가 아니라 국소 연결과 가중치 공유를 보여 주는 도식입니다.
 
 참고
 - Stanford CS231n, Conv Layer 및 Pooling Layer: https://cs231n.github.io/convolutional-networks/
@@ -24,7 +23,7 @@ concept: cnn-overview
 title: "합성곱 신경망은 특징을 모아 예측합니다"
 ---
 
-<LectureSlide number="P20" concept="cnn-overview" title="합성곱 신경망은 특징을 모아 예측합니다" lead="합성곱 신경망(CNN)은 사진 곳곳에서 특징을 찾고, 그 특징을 모아 질문에 맞는 점수를 계산합니다." foot="두 점수가 어떻게 나오는지 설명하는 가상 모델입니다. 가운데 격자는 실제 측정값이 아닙니다.">
+<LectureSlide number="P20" concept="cnn-overview" title="합성곱 신경망은 특징을 모아 예측합니다" lead="합성곱 신경망(CNN)은 여러 위치에서 얻은 반응을 모아 정상과 불량 점수를 냅니다. 사진과 무늬, 점수가 어떻게 이어지는지 보세요." foot="격자는 실제 측정값이 아닙니다. 점수를 만드는 기본 계산은 각 입력에 가중치를 곱해 더하는 것입니다.">
 <InspectionOverview />
 </LectureSlide>
 

@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref, shallowRef } from 'vue'
+import { computed, onMounted, ref, shallowRef, watchEffect } from 'vue'
 import { apple } from '../lesson/assets.js'
 import { adjustBrightness, luma } from '../lesson/calculations.js'
 
@@ -7,6 +7,7 @@ const props = defineProps({ mode: { type: String, default: 'gray' } })
 const gray = props.mode === 'gray'
 const size = gray ? 6 : 1
 const image = ref(null)
+const grayImage = ref(null)
 const pixels = shallowRef(null)
 const failed = ref('')
 const width = ref(gray ? 48 : 960)
@@ -48,7 +49,7 @@ function move(col, row) {
 
 function choose(event) {
   if (!pixels.value || !event.detail) return
-  const rect = image.value.getBoundingClientRect()
+  const rect = (gray ? grayImage.value : image.value).getBoundingClientRect()
   const offset = gray ? 3 : 0
   move(Math.floor((event.clientX - rect.left) * width.value / rect.width) - offset,
     Math.floor((event.clientY - rect.top) * height.value / rect.height) - offset)
@@ -68,8 +69,22 @@ function rgbAt(col, row) {
 }
 
 const colors = computed(() => pixels.value ? Array.from(rgbAt(x.value, y.value)) : [])
-const grayValues = computed(() => pixels.value && gray ? Array.from({ length: 6 }, (_, row) =>
-  Array.from({ length: 6 }, (_, col) => adjustBrightness(luma(...rgbAt(x.value + col, y.value + row)), brightness.value))) : [])
+const luminance = computed(() => pixels.value && gray ? Array.from({length:width.value * height.value}, (_, i) => {
+  const offset = i * 4
+  return adjustBrightness(luma(...pixels.value.subarray(offset,offset+3)), brightness.value)
+}) : [])
+const grayValues = computed(() => luminance.value.length ? Array.from({length:size}, (_, row) =>
+  luminance.value.slice((y.value+row)*width.value+x.value, (y.value+row)*width.value+x.value+size)) : [])
+watchEffect(() => {
+  if (!grayImage.value || !luminance.value.length) return
+  const ctx = grayImage.value.getContext('2d')
+  const frame = ctx.createImageData(width.value, height.value)
+  luminance.value.forEach((value, i) => {
+    frame.data[i*4] = frame.data[i*4+1] = frame.data[i*4+2] = value
+    frame.data[i*4+3] = 255
+  })
+  ctx.putImageData(frame, 0, 0)
+}, {flush: 'post'})
 const marker = computed(() => ({
   left: `${(x.value + (gray ? 0 : 0.5)) / width.value * 100}%`,
   top: `${(y.value + (gray ? 0 : 0.5)) / height.value * 100}%`,
@@ -82,7 +97,8 @@ const marker = computed(() => ({
   <div class="lecture-interaction pixel-lab" @keydown.esc.capture.prevent.stop="$event.target.blur()" @keydown.stop @touchstart.stop @touchend.stop>
     <figure>
       <button class="photo-picker" type="button" :aria-label="gray ? '사진에서 6×6 영역 선택' : '사진에서 RGB 픽셀 선택'" @click="choose" @keydown="navigateImage">
-        <img ref="image" :src="apple" alt="픽셀을 읽을 사과 사진" :style="gray ? { filter: `grayscale(1) brightness(${brightness})` } : undefined" @load="readImage" @error="failed = '사과 사진을 불러오지 못했습니다.'">
+        <img v-show="!gray || !pixels" ref="image" :src="apple" alt="픽셀을 읽을 사과 사진" @load="readImage" @error="failed = '사과 사진을 불러오지 못했습니다.'">
+        <canvas v-if="gray" v-show="pixels" ref="grayImage" width="48" height="32" data-gray-raster aria-hidden="true"/>
         <span v-if="pixels" aria-hidden="true" class="photo-marker" :class="{ point: !gray }" :style="marker"/>
       </button>
       <figcaption>사진을 누르거나 방향키로 선택 영역을 이동합니다.</figcaption>
@@ -106,3 +122,7 @@ const marker = computed(() => ({
     <p v-else role="status">{{ failed || '픽셀을 읽는 중입니다.' }}</p>
   </div>
 </template>
+
+<style scoped>
+.photo-picker canvas { display:block; width:100%; height:auto; border-radius:inherit; image-rendering:pixelated }
+</style>

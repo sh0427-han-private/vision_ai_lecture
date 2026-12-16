@@ -1,12 +1,13 @@
 <script setup>
 import { computed, ref } from 'vue'
+import { appleBoxes } from '../lesson/calculations.js'
 import { everyday } from '../lesson/everyday.js'
 
 const props = defineProps({ challenge: Boolean })
 
 const options = [
   { name: '분류', english: 'Classification', question: '이 사진은 정상인가요, 불량인가요?', output: '이미지 전체 · 불량', mode: 'photo' },
-  { name: '검출', english: 'Detection', question: '표면의 결함은 어디에 있나요?', output: '결함의 이름과 박스 좌표', mode: 'box' },
+  { name: '검출', english: 'Detection', question: '표면의 결함은 어디에 있나요?', output: `결함 · 박스 (${appleBoxes.target.x}, ${appleBoxes.target.y}, ${appleBoxes.target.width}, ${appleBoxes.target.height})`, mode: 'box' },
   { name: '분할', english: 'Segmentation', question: '어느 픽셀까지가 결함인가요?', output: '결함에 속하는 픽셀의 마스크', mode: 'mask' },
 ]
 const active = ref(props.challenge ? null : 0)
@@ -19,7 +20,7 @@ const feedback = [
 </script>
 
 <template>
-  <div v-if="challenge" class="lecture-interaction task-challenge">
+  <div v-if="challenge" class="lecture-interaction task-challenge" @keydown.esc.stop.prevent="$event.target.blur()" @keydown.space.stop @touchstart.stop @touchend.stop>
     <figure>
       <AppleView :mode="selected?.mode ?? 'photo'" crop="425 130 330 210" />
       <figcaption>같은 사과에서 고른 정답 형식을 표시합니다.</figcaption>
@@ -28,6 +29,7 @@ const feedback = [
       <div class="control-row" aria-label="정답 형식 선택">
         <button v-for="(option, i) in options" :key="option.name" type="button" :aria-pressed="active === i" @click="active = i">{{ option.name }}</button>
       </div>
+      <div class="area-panel" aria-live="polite"><LabelArea :mode="selected?.mode" /></div>
       <div class="result-panel" aria-live="polite">
         <p v-if="selected" :data-task-answer="active === 2 ? 'correct' : 'incorrect'">{{ feedback[active] }}</p>
         <p v-else>세 형태 중 하나를 고르고, 반점에 속하는 픽셀만 셀 수 있는지 확인하세요.</p>
@@ -41,6 +43,7 @@ const feedback = [
         <AppleView :mode="option.mode" crop="425 130 330 210"/>
         <span class="task-question">{{ option.question }}</span>
         <span class="task-answer">정답 · {{ option.output }}</span>
+        <span v-if="option.mode==='box'" class="task-question">원본 사진의 왼쪽·위·너비·높이 (px)</span>
       </button>
     </div>
     <div class="result-panel everyday-result" aria-live="polite">
@@ -55,6 +58,7 @@ const feedback = [
 </template>
 
 <style scoped>
+.area-panel { margin-top:10px }
 .everyday-result { display:grid; grid-template-columns:135px 1fr; align-items:center; gap:14px; padding-block:7px }
 .everyday-result span { font-size:13px; font-weight:650 }
 .everyday-result p { color:var(--lecture-ink); font-size:18px; font-weight:700 }

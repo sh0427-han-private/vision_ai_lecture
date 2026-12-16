@@ -5,7 +5,7 @@ concept: learn
 title: "학습을 한 단계씩 실행해 손실을 비교합니다"
 ---
 
-<LectureSlide number="P41" concept="learn" title="학습을 한 단계씩 실행해 손실을 비교합니다" lead="학습 버튼을 누르기 전에 다음 예측이 정답 4에 가까워질지 생각해 보세요." foot="가중치는 손실을 줄이는 방향으로 갱신됩니다. 이 숫자는 불량 확률이 아닙니다.">
+<LectureSlide number="P41" concept="learn" title="학습을 한 단계씩 실행해 손실을 비교합니다" lead="사진 대신 숫자 하나로 연습합니다. 입력은 2, 정답은 4입니다. 학습 한 단계 뒤 예측은 어느 쪽으로 갈까요?" foot="이 예에서 학습이 바꾸는 것은 가중치 W입니다. 입력과 정답은 고정합니다.">
 <TrainingLab />
 </LectureSlide>
 
@@ -24,7 +24,7 @@ concept: loss
 title: "틀린 정도를 숫자로 나타낸 것이 손실입니다"
 ---
 
-<LectureSlide number="P42" concept="loss" title="틀린 정도를 숫자로 나타낸 것이 손실입니다" lead="예측 1과 정답 4의 차이를 제곱한 뒤 다음 학습 단계에서 무엇이 달라지는지 비교합니다." foot="이 회귀 예제에서는 제곱 오차를 손실로 사용합니다.">
+<LectureSlide number="P42" concept="loss" title="틀린 정도를 숫자로 나타낸 것이 손실입니다" lead="예측 1과 정답 4의 차이를 제곱한 뒤 다음 학습 단계에서 무엇이 달라지는지 비교합니다." foot="숫자를 맞히는 이 예제는 제곱 손실을 씁니다. 사과를 분류할 때는 그 과제에 맞는 손실을 씁니다.">
 <LossSquares />
 </LectureSlide>
 
@@ -43,12 +43,12 @@ concept: cnn-training
 title: "CNN도 예측과 정답의 차이에서 배웁니다"
 ---
 
-<LectureSlide number="P43" concept="cnn-training" title="CNN도 예측과 정답의 차이에서 배웁니다" lead="학습할 때는 사진으로 정상·불량 점수를 낸 뒤, 사람이 붙인 정답과 비교합니다." foot="초록색 세 층의 가중치를 갱신합니다. 이 예에서 ReLU와 풀링은 학습할 가중치가 없습니다.">
+<LectureSlide number="P43" concept="cnn-training" title="CNN도 예측과 정답의 차이에서 배웁니다" lead="숫자 예제처럼, 사과 사진을 보고 낸 정상·불량 점수를 사람이 붙인 정답과 비교해 가중치를 바꿉니다." foot="이 예에서 가중치가 바뀌는 층은 초록색 세 곳입니다. 사진과 정답은 바뀌지 않습니다.">
 <NetworkDiagram mode="training" />
 </LectureSlide>
 
 <!--
-순전파의 점수와 정답을 손실에 넣습니다. 역전파는 가중치별 기울기를 계산하고, Optimizer는 가중치를 갱신합니다. Conv A, Conv B, Head를 지도처럼 다시 찾습니다.
+사진에서 점수를 내는 순전파와 정답을 비교해 손실을 계산합니다. 역전파로 가중치마다 어느 방향으로 바꿀지 계산하고 Conv A, Conv B, Dense 2의 가중치를 갱신합니다. 여기서 ReLU·풀링·GAP에는 갱신할 가중치가 없습니다. 이 그림은 실제 학습 결과가 아닙니다.
 
 참고
 - MIT 6.S191, Lecture 1 Intro to Deep Learning: https://introtodeeplearning.com/#schedule
@@ -62,7 +62,7 @@ concept: infer
 title: "학습이 끝나면 새 사진에는 예측만 합니다"
 ---
 
-<LectureSlide number="P44" concept="infer" title="학습이 끝나면 새 사진에는 예측만 합니다" lead="추론할 때는 정답 없이 새 사진만 넣습니다. 같은 세 층의 가중치는 어떻게 될까요?" foot="추론은 점수를 내는 과정입니다. 검증에서는 정답을 확인해도 가중치를 바꾸지 않습니다.">
+<LectureSlide number="P44" concept="infer" title="학습이 끝나면 새 사진에는 예측만 합니다" lead="새 사과를 검사할 때는 사진만 넣어 점수를 냅니다. 정답을 모르더라도 예측할 수 있습니다." foot="검증은 예측을 정답과 비교해 알림 기준을 고르고, 별도 테스트는 고정한 기준으로 성능을 확인합니다.">
 <NetworkDiagram mode="inference" />
 </LectureSlide>
 
@@ -80,12 +80,12 @@ concept: transfer
 title: "이미 배운 특징을 새 사과 문제에 씁니다"
 ---
 
-<LectureSlide number="P45" concept="transfer" title="이미 배운 특징을 새 사과 문제에 씁니다" lead="사전학습 모델이 뽑은 특징을 사용하고, 사과 정답으로 새 분류기를 맞추는 방법을 살펴봅니다." foot="전이학습에는 일부 층을 다시 학습하는 방식도 있습니다. 효과는 검증으로 확인합니다.">
+<LectureSlide number="P45" concept="transfer" title="이미 배운 특징을 새 사과 문제에 씁니다" lead="다른 사진에서 배운 경계나 무늬를 재사용하면, 사과 정답으로는 새 분류부부터 학습해 볼 수 있습니다." foot="이 예는 특징 추출부를 고정한 전이학습입니다. 그 특징이 우리 사과에도 쓸 만한지는 검증으로 확인합니다.">
 <TransferFeatures />
 </LectureSlide>
 
 <!--
-입문 화면에서는 고정 특징 추출기를 보여줍니다. 전체 또는 일부를 미세조정하는 방법도 있다는 점은 필요할 때 노트로 설명합니다.
+사과 라벨이 적을 때 처음부터 모두 학습시키기보다 시도해 볼 수 있는 방법입니다. 이전 이미지와 새 검사 사진의 특징이 다르면 불리할 수 있습니다. 전체 또는 일부를 미세조정하는 방법도 있습니다.
 
 참고
 - MIT 15.773, Lecture 4 합성곱과 전이학습: https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/resources/mit15_773_s24_lec04_pdf/
@@ -99,7 +99,7 @@ concept: cnn-learning-paths
 title: "정답 유무에 따라 특징을 쓰는 방식이 달라집니다"
 ---
 
-<LectureSlide number="P46" concept="cnn-learning-paths" title="정답 유무에 따라 특징을 쓰는 방식이 달라집니다" lead="정상·불량 표시가 있는 경우와 사진에서 비슷한 특징만 묶는 경우의 결과를 비교합니다." foot="군집은 비슷한 사진 묶음입니다. 묶음이 무엇을 의미하는지는 따로 확인합니다.">
+<LectureSlide number="P46" concept="cnn-learning-paths" title="정답 유무에 따라 특징을 쓰는 방식이 달라집니다" lead="같은 네 사진에서 뽑았다고 가정한 특징값입니다. 정답을 주는지에 따라 무엇을 얻는지 비교해 보세요." foot="비슷한 값을 모은 군집이 정상·불량과 같지는 않습니다. 오른쪽 묶음 B에는 왼쪽의 정상 8과 불량 9가 함께 들어갑니다.">
 <TransferFeatures branches />
 </LectureSlide>
 
@@ -117,12 +117,13 @@ concept: overfit
 title: "익숙한 배경 밖에서도 결함을 찾을까요?"
 ---
 
-<LectureSlide number="P47" concept="overfit" title="익숙한 배경 밖에서도 결함을 찾을까요?" lead="같은 사과에서 배경과 밝기를 따로 바꿔 봅니다. 어느 조건이 달라지면 검사가 어려워질까요?" foot="배경과 밝기를 바꾼 설명용 그림입니다. 학습 사진에만 지나치게 맞아 새 사과에서 성능이 떨어지면 과적합입니다.">
+<LectureSlide number="P47" concept="overfit" title="익숙한 배경 밖에서도 결함을 찾을까요?" lead="같은 사과의 반점은 그대로입니다. 학습 때 본 배경이나 밝기에만 기대던 모델이라면 어떻게 될까요?" foot="학습 사진에 지나치게 맞아 새 사과에서 성능이 떨어지는 것이 과적합입니다. 이 그림은 실제 평가 결과가 아닙니다.">
 <ConditionComparisons />
+<div class="featured-stat">운영 중 조명이나 배경의 분포가 학습 때와 달라지는 현상을 데이터 변화(드리프트)라고 합니다.</div>
 </LectureSlide>
 
 <!--
-왼쪽은 같은 사과의 픽셀을 유지하고 배경만 합성한 도식입니다. 오른쪽은 P10의 원본 사진과 밝기 0.48배 예입니다. 모델 측정값은 없습니다. 학습한 사진에만 지나치게 맞춰 새 사과에서 성능이 떨어지는 현상을 과적합이라고 설명합니다.
+왼쪽은 같은 사과의 픽셀을 유지하고 배경만 합성한 도식입니다. 오른쪽은 P10의 원본 사진과 밝기 0.48배 예입니다. 모델 측정값은 없습니다. 새 사과에서 익숙한 조건과 새 조건을 나눠 확인합니다. 조건 변화 자체는 과적합이나 성능 저하의 증거가 아닙니다.
 
 참고
 - Geirhos 외, Shortcut learning in deep neural networks: https://www.nature.com/articles/s42256-020-00257-z

@@ -8,7 +8,7 @@ title: "합성곱은 주변을 함께 봅니다"
 <ConvolutionSample number="P28" concept="kernel" stage="concept" title="합성곱은 주변을 함께 봅니다" />
 
 <!--
-사진의 한 점과 주변을 함께 볼 때의 차이를 묻습니다. 입력 창의 여러 픽셀이 커널 가중치와 만나 출력 한 칸을 만든다는 흐름을 설명합니다.
+P21의 가중합을 픽셀 창에 적용합니다. 한 점만 보는 것과 달리 입력 창의 여러 값이 모여 출력 한 칸을 만듭니다. 이 부분은 설명용 단일 채널 예시이며, P31에서 색 채널을 함께 계산합니다.
 
 참고
 - Stanford CS231n, Conv Layer 및 Pooling Layer: https://cs231n.github.io/convolutional-networks/
@@ -44,7 +44,7 @@ title: "픽셀 하나를 바꾸면 어느 출력이 달라질까요?"
 <ConvolutionSample number="P30" concept="sharing" stage="practice" title="픽셀 하나를 바꾸면 어느 출력이 달라질까요?" />
 
 <!--
-첫 행 둘째 입력을 2에서 7로 올리면 첫째 출력은 −6 그대로이고 둘째 출력은 12에서 17로 바뀝니다. 같은 커널이 움직일 때 픽셀이 만나는 가중치를 비교합니다.
+첫 행 둘째 입력을 2에서 7로 올려 봅니다. 첫 창 안에서는 해당 위치의 가중치가 0이라 출력이 −6 그대로, 둘째 창에서는 가중치 1이라 출력이 12에서 17로 바뀝니다. 셋째 창에는 해당 픽셀이 없어서 이 변화가 전달되지 않습니다.
 
 참고
 - Stanford CS231n, Conv Layer 및 Pooling Layer: https://cs231n.github.io/convolutional-networks/
@@ -58,12 +58,12 @@ concept: channels
 title: "채널을 함께 계산해 새로운 특징을 만듭니다"
 ---
 
-<LectureSlide number="P31" concept="channels" title="채널을 함께 계산해 새로운 특징을 만듭니다" lead="필터 하나가 R·G·B 세 채널을 함께 읽어 특징 맵 한 장을 만듭니다. 필터가 두 개라면 몇 장이 나올까요?" foot="이 예에서는 한 위치에서 3×3×3, 즉 27개 값에 가중치를 곱해 더하고 편향을 더합니다.">
+<LectureSlide number="P31" concept="channels" title="채널을 함께 계산해 새로운 특징을 만듭니다" lead="필터 하나가 R·G·B 세 채널의 같은 위치를 함께 읽어 특징 맵 한 장을 만듭니다. 필터가 두 개라면 몇 장이 나올까요?" foot="한 위치의 값 27개에 각각 가중치를 곱해 더합니다. 실제 CNN은 같은 필터 안에서도 채널마다 다른 가중치를 배울 수 있습니다.">
 <ChannelFilters />
 </LectureSlide>
 
 <!--
-5×5 합성 RGB 예시에서 세 채널에 동일 방향의 에지 가중치를 적용한 뒤 더합니다. 이동 간격 1, 패딩 0, 편향 0이므로 출력 한 장은 3×3입니다. R·G·B 색의 유지가 아니라 색 변화를 함께 살펴봅니다. 맵의 진한 칸이 반응이 큰 칸입니다. 실제 학습 가중치나 반점 검출 결과는 아닙니다.
+5×5 합성 RGB 예시에서 세 채널에 같은 가중치 배열을 적용한 뒤 더하지만, 이는 설명용 선택입니다. 이동 간격 1, 패딩 0, 편향 0이므로 출력 한 장은 3×3입니다. 맵의 진한 칸이 반응이 큰 칸입니다. 실제 학습 가중치나 반점 검출 결과는 아닙니다.
 
 참고
 - Stanford CS231n, Conv Layer 및 Pooling Layer: https://cs231n.github.io/convolutional-networks/
@@ -135,7 +135,7 @@ title: "학습된 모델에서 특징 맵을 실제로 꺼내 봅니다"
 clicks: 4
 ---
 
-<LectureSlide number="P35" concept="actual-map" title="학습된 모델에서 특징 맵을 실제로 꺼내 봅니다" lead="사과라는 답이 출하 판정이 될까요? 224×224 사진을 본 실제 모델이 어떤 후보에 높은 점수를 줬는지 살펴봅시다." foot="SqueezeNet1.1로 미리 계산한 결과입니다. 분류 점수는 확률이나 사과의 불량 판정이 아닙니다.">
+<LectureSlide number="P35" concept="actual-map" title="학습된 모델에서 특징 맵을 실제로 꺼내 봅니다" lead="물체 이름을 맞히는 모델이 출하 판정도 할 수 있을까요? 224×224 사과 사진에서 실제로 어떤 후보가 1위인지 따라가 봅시다." foot="SqueezeNet1.1로 미리 계산한 결과입니다. 분류 점수는 확률이나 사과의 불량 판정이 아닙니다.">
 <CnnTrace />
 </LectureSlide>
 
@@ -154,7 +154,7 @@ concept: backbone
 title: "특징을 뽑는 부분과 답을 내는 부분을 나눕니다"
 ---
 
-<LectureSlide number="P36" concept="backbone" title="특징을 뽑는 부분과 답을 내는 부분을 나눕니다" lead="앞의 224×224 모델은 물체의 종류를 예측했습니다. 이 64×64 예시 모델로 정상과 불량을 구분하려면 무엇이 필요할까요?" foot="출하 검사에는 검사 기준에 맞춘 정상·불량 정답으로 출력부를 학습하고, 새로운 사과로 성능을 확인해야 합니다.">
+<LectureSlide number="P36" concept="backbone" title="특징을 뽑는 부분과 답을 내는 부분을 나눕니다" lead="앞의 224×224 모델은 물체 이름을 골랐습니다. 이제 정상·불량 두 점수를 내는 가상의 64×64 검사 모델을 봅시다." foot="출력 이름만 바꿔서는 검사가 되지 않습니다. 정상·불량 정답으로 학습하고, 학습에 쓰지 않은 사과로 확인해야 합니다.">
 <NetworkDiagram mode="backbone" />
 </LectureSlide>
 

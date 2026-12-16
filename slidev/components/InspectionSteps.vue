@@ -1,13 +1,22 @@
 <template>
   <figure class="inspection-steps">
     <div class="step">
-      <div class="photos">
-        <AppleView class="back" normal/>
-        <AppleView class="mid" normal/>
-        <AppleView class="front"/>
+      <div class="photos capture" data-capture-setup>
+        <svg viewBox="0 0 163 142" role="img" aria-label="고정 카메라와 같은 조명 아래 사과를 촬영합니다.">
+          <path d="M49 48L23 117H139L94 48Z" fill="#f6dd9b" fill-opacity=".45"/>
+          <path d="M57 46L39 101h78L83 46Z" stroke="#4e7894" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+          <rect x="42" y="17" width="54" height="31" rx="5" fill="#dce8ef" stroke="#365e77" stroke-width="2"/>
+          <path d="M53 48h32v7H53Z" fill="#426580"/>
+          <circle cx="69" cy="32" r="8" fill="#3d6682"/><circle cx="69" cy="32" r="4" fill="#b7deee"/>
+          <path d="M118 24l17 24M127 20l17 24" stroke="#b77829" stroke-width="5" stroke-linecap="round"/>
+          <path d="M24 117h109" stroke="#738991" stroke-width="5" stroke-linecap="round"/>
+          <path d="M70 97q8-8 18 0 7 10-5 19h-9q-13-4-10-13Z" fill="#b94a3c"/>
+          <path d="M79 98l2-9" stroke="#63453b" stroke-width="2"/>
+        </svg>
+        <AppleView class="capture-result"/>
       </div>
-      <h2>1 · 사진이 쌓입니다</h2>
-      <figcaption>서로 다른 사과 사진을 모읍니다.</figcaption>
+      <h2>1 · 카메라로 찍습니다</h2>
+      <figcaption>렌즈 위치와 조명을 맞춥니다.</figcaption>
     </div>
     <span aria-hidden="true">→</span>
     <div class="step">
@@ -15,8 +24,8 @@
         <AppleView mode="mark"/>
         <span class="tag candidate">후보 위치</span>
       </div>
-      <h2>2 · 볼 곳을 좁힙니다</h2>
-      <figcaption>의심스러운 곳에 표시합니다.</figcaption>
+      <h2>2 · 후보를 좁힙니다</h2>
+      <figcaption>컴퓨터가 의심 위치를 표시합니다.</figcaption>
     </div>
     <span aria-hidden="true">→</span>
     <div class="step">
@@ -36,10 +45,9 @@
 .inspection-steps > span { color:var(--lecture-accent); font-size:28px }
 .photos { height:169px; width:100%; position:relative; isolation:isolate; background:#edf0f1; border-radius:6px; }
 .photos .apple-view { border-radius:6px; }
-.photos .front,.photos .mid,.photos .back { position:absolute; border:2px solid #fff; box-shadow:0 2px 6px #32435855; width:82%; height:auto; }
-.photos .back { top:1px; left:0 }
-.photos .mid { top:11px; left:8% }
-.photos .front { top:22px; left:16% }
+.capture { display:grid; grid-template-columns:1.1fr 1fr; align-items:center; gap:4px; padding:4px 8px }
+.capture > svg:first-child { width:100%; height:145px }
+.capture .capture-result { width:100%; height:auto; box-shadow:0 0 0 3px white }
 .inspection-steps .step h2 { margin-top:15px; font-size:19px }
 .inspection-steps figcaption { margin-top:6px; font-size:15px }
 .tag { position:absolute; z-index:2; bottom:8px; right:8px; padding:4px 9px; border-radius:4px; color:#153047; font-size:14px; font-weight:700 }

@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { convolutionInput, correlate, correlationBreakdown, crop, edgeKernel } from '../lesson/calculations.js'
+import { pixelInfluence } from '../lesson/local-window.js'
 
 defineProps({ stage: String, title: String, number: String, concept: String })
 
@@ -19,6 +20,8 @@ const breakdown = computed(() => correlationBreakdown(crop(input.value, ...posit
 const products = computed(() => breakdown.value.products)
 const rowSums = computed(() => breakdown.value.rowSums)
 const windowValues = crop(convolutionInput, 0, 0, 3)
+const pixelChange = computed(() => pixelValue.value - originalPixel)
+const effect = computed(() => pixelInfluence(edgeKernel, position.value, [0, 1], pixelChange.value))
 
 function inWindow(row, column) {
   const [top, left] = position.value
@@ -55,18 +58,18 @@ function mathNumber(value) {
     <header>
       <p class="topic">특징 추출 · {{ stages[stage] }}</p>
       <h1>{{ title }}</h1>
-      <p v-if="stage === 'concept'" class="lead">사진에서 작은 영역을 고르고, 위치별로 가중치를 곱해 특징의 반응을 구합니다.</p>
+      <p v-if="stage === 'concept'" class="lead">사과 두 입력에 가중치를 곱해 더했던 계산을, 이번에는 작은 픽셀 창에 적용합니다.</p>
       <p v-else-if="stage === 'worked'" class="lead">입력 창과 커널에서 같은 위치에 있는 값을 곱한 뒤 아홉 결과를 더합니다.</p>
       <p v-else class="lead">밝기를 2에서 7로 올리기 전에 예측해 보세요. 특징 맵 첫 행에서 어느 값이 달라질까요?</p>
     </header>
 
     <div v-if="stage === 'concept'" class="figure">
       <section class="panel">
-        <h2>입력 · 사진의 한 영역</h2>
+        <h2>입력 · 작은 픽셀 창</h2>
         <div class="pixel-diagram" aria-hidden="true">
           <i v-for="index in 25" :key="index" :class="{ emphasized: inWindow(Math.floor((index - 1) / 5), (index - 1) % 5) }" />
         </div>
-        <p>밝기값이 모인 창을 고릅니다.</p>
+        <p>밝기만 담은 5×5 예시에서 한 창을 고릅니다.</p>
       </section>
       <span class="arrow" aria-hidden="true">→</span>
       <section class="panel">
@@ -125,12 +128,16 @@ function mathNumber(value) {
           <button type="button" @click="reset">초기화</button>
         </div>
       </div>
+      <p v-if="stage === 'practice'" class="pixel-effect" :data-pixel-weight="effect.weight ?? 'outside'" :data-response-change="effect.delta" aria-live="polite">
+        <template v-if="effect.weight === null">바꾼 픽셀이 이 창 밖에 있어 반응이 그대로입니다.</template>
+        <template v-else>이 창에서 바꾼 픽셀의 가중치는 {{ mathNumber(effect.weight) }}입니다. 반응 변화: {{ mathNumber(pixelChange) }} × {{ mathNumber(effect.weight) }} = {{ mathNumber(effect.delta) }}</template>
+      </p>
     </div>
 
     <footer>
       <p v-if="stage === 'concept'">같은 커널을 옮겨 적용하면 위치마다 얻은 반응이 특징 맵을 이룹니다.</p>
-      <p v-else-if="stage === 'worked'">왼쪽 위 입력 창의 예제입니다. 첫 곱은 1×1=1, 첫 행의 합은 1+0−3=−2입니다.</p>
-      <p v-else>다음 출력 칸을 눌러 입력 창의 이동을 보세요. 커널은 같지만 같은 픽셀이 만나는 가중치가 달라집니다.</p>
+      <p v-else-if="stage === 'worked'">첫 곱은 1×1=1, 첫 행의 합은 1+0−3=−2입니다. 이 예의 편향은 0입니다.</p>
+      <p v-else>출력 칸을 바꾸면 같은 커널이 이동합니다. 바꾼 픽셀을 읽지 않는 창은 영향을 받지 않습니다.</p>
       <span v-if="number">{{ number }}</span>
     </footer>
   </article>
@@ -170,6 +177,7 @@ function mathNumber(value) {
 
 [data-stage='concept'] .figure { flex: 1; max-height: 433px; }
 .example { display: flex; flex-direction: column; gap: 14px; }
+[data-stage='practice'] .example { gap: 7px; }
 .arrow { align-self: center; text-align: center; color: var(--blue); font-size: 42px; }
 
 .pixel-control {
@@ -201,6 +209,7 @@ function mathNumber(value) {
 }
 
 .example .panel { justify-content: flex-start; }
+[data-stage='practice'] .panel { padding: 12px 14px; gap: 11px; }
 .convolution-sample .panel h2 { margin: 0; color: var(--navy); font-size: 22px; font-weight: 700; }
 .convolution-sample .panel p { margin: 0; color: #334963; font-size: 21px; }
 
@@ -250,6 +259,7 @@ function mathNumber(value) {
 }
 
 .calculation div { display: flex; align-items: center; gap: 22px; }
+.example .pixel-effect { color: var(--teal); font-size: 20px; font-weight: 650; }
 .calculation .scan-controls { gap: 8px; white-space: nowrap; }
 .calculation strong { font-size: 22px; }
 .input-range { color: #334963; font-size: 20px; }

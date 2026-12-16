@@ -44,11 +44,11 @@ const layers = { 'conv-a': 206, 'conv-b': 628, head: 1039 }
           </g>
           <rect x="3" y="114" width="1274" height="106" rx="6"/>
           <text x="640" y="157">검증은 예측이 끝난 뒤에 합니다</text>
-          <text x="640" y="192" class="detail">검증용 사과의 예측과 정답을 비교해 어떤 불량을 놓쳤는지 셉니다</text>
+          <text x="640" y="192" class="detail">검증용 예측과 정답을 비교해 어느 점수부터 불량 알림을 낼지 고릅니다</text>
         </g>
       </svg>
     </template>
-    <p v-else class="network-note">특징 추출부는 무늬를 모으고, 출력부(Dense 2)는 정상과 불량에 점수를 하나씩 매깁니다.</p>
+    <p v-else class="network-note"><strong>특징 추출부(Backbone)</strong>는 사진의 단서를 모으고, <strong>출력부(Head)</strong>는 그 단서로 검사 점수 두 개를 계산합니다.</p>
   </div>
 </template>
 

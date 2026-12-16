@@ -5,7 +5,7 @@ concept: threshold
 title: "불량 알림 기준을 바꾸면 어떤 오류가 늘까요?"
 ---
 
-<LectureSlide number="P48" concept="threshold" title="불량 알림 기준을 바꾸면 어떤 오류가 늘까요?" lead="하루 100건을 검사하고 알림은 25건까지 확인할 수 있습니다. 이 한도 안에서 불량을 가장 적게 놓치는 기준은 무엇일까요?" foot="교육용 검증 자료입니다. 세 기준을 비교한 뒤 하나를 고르고, 별도 테스트에서는 그 기준을 바꾸지 않습니다.">
+<LectureSlide number="P48" concept="threshold" title="불량 알림 기준을 바꾸면 어떤 오류가 늘까요?" lead="하루 100건을 검사하고 알림은 25건까지 확인할 수 있습니다. 이 한도 안에서 불량을 가장 적게 놓치는 기준은 무엇일까요?" foot="검증 예시 100건(불량 20, 정상 80)입니다. 점수는 확률이 아니며, 기준은 별도 테스트에서 고정합니다.">
 <ScoreExercise />
 </LectureSlide>
 
@@ -59,7 +59,7 @@ concept: metrics
 title: "알림을 얼마나 믿고, 불량을 얼마나 찾았나요?"
 ---
 
-<LectureSlide number="P51" concept="metrics" title="알림을 얼마나 믿고, 불량을 얼마나 찾았나요?" lead="정밀도는 알림 중 실제 불량의 비율이고, 재현율은 실제 불량 중 찾아낸 비율입니다." foot="이 검증 예시에서는 세 후보 중 0.50을 고릅니다. 기준을 고정한 뒤 별도 테스트에서 최종 성능을 확인합니다.">
+<LectureSlide number="P51" concept="metrics" title="알림을 얼마나 믿고, 불량을 얼마나 찾았나요?" lead="정밀도는 알림 중 실제 불량의 비율이고, 재현율은 실제 불량 중 찾아낸 비율입니다." foot="검증에서 세 후보 중 0.50을 택합니다. 고정해 테스트하며, 운영에서도 하루 22건으로 유지된다는 보장은 없습니다.">
 <ScoreExercise mode="metrics" />
 </LectureSlide>
 
@@ -77,7 +77,7 @@ concept: iou
 title: "박스 위치가 얼마나 겹치는지 계산합니다"
 ---
 
-<LectureSlide number="P52" concept="iou" title="박스 위치가 얼마나 겹치는지 계산합니다" lead="정답과 예측 박스의 교집합을 두 박스가 덮는 전체 영역으로 나눕니다." foot="겹침 비율(Intersection over Union, IoU)은 위치를 평가하는 지표입니다.">
+<LectureSlide number="P52" concept="iou" title="박스 위치가 얼마나 겹치는지 계산합니다" lead="앞의 100건은 불량 유무를 평가했습니다. 위치를 찾는 모델은 두 박스가 겹친 정도도 확인합니다." foot="IoU = 겹친 픽셀 ÷ 두 박스가 한 번 이상 덮은 픽셀. 두 박스를 감싼 큰 사각형의 면적은 아닙니다.">
 <IouExample />
 </LectureSlide>
 

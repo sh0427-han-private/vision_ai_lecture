@@ -52,7 +52,7 @@ const axis = value => 57 + value * 75
       <defs>
         <marker :id="arrow" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#507895"/></marker>
       </defs>
-      <text x="19" y="18" class="branch-heading">고정된 특징 추출부가 만든 값 4개</text>
+      <text x="19" y="18" class="branch-heading">사과 사진 4장의 특징값 예시</text>
       <line x1="73" y1="55" x2="794" y2="55" class="axis"/>
       <g v-for="{ value } in featureSamples" :key="value">
         <circle :cx="axis(value)" cy="55" r="6" fill="#52718a"/>
@@ -83,7 +83,7 @@ const axis = value => 57 + value * 75
       <text x="530" y="274" class="label-text">묶음 A</text>
       <text x="791" y="274" class="label-text">묶음 B</text>
     </svg>
-    <figcaption>{{ branches ? '설명용 특징값입니다. 지도 예에서 정상인 8과 불량인 9가 묶음 B에 함께 들어갑니다.' : '특징 맵은 개념도입니다. 이 방법은 이미 배운 층은 고정하고 분류부만 학습합니다.' }}</figcaption>
+    <figcaption>{{ branches ? '설명용 특징값입니다. 불량 점수나 모델의 실측값은 아닙니다.' : '특징 맵은 개념도입니다. 이 방법은 이미 배운 층은 고정하고 분류부만 학습합니다.' }}</figcaption>
   </figure>
 </template>
 
