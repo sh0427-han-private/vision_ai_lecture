@@ -1,0 +1,6 @@
+[
+  {"number":"P56","concept":"visual-similarity","title":"무엇을 특징으로 삼느냐에 따라 닮은 신발이 달라집니다","minutes":4},
+  {"number":"P57","concept":"embedding-neighbors","title":"특징 공간에서 가까운 신발을 찾아봅니다","minutes":4},
+  {"number":"P58","concept":"masked-learning","title":"가린 부분의 원래 픽셀로 배울 수 있습니다","minutes":6},
+  {"number":"P59","concept":"learning-signals","title":"무엇에서 학습 신호를 얻는지 비교합니다","minutes":4}
+]

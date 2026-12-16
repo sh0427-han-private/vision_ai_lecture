@@ -5,12 +5,15 @@ concept: task
 title: "검사 질문이 달라지면 정답 형식도 달라집니다"
 ---
 
-<LectureSlide number="P14" concept="task" title="검사 질문이 달라지면 정답 형식도 달라집니다" lead="사진은 그대로입니다. ‘불량인가, 어디인가, 얼마나 넓은가’에 따라 붙이는 정답이 달라집니다." foot="표시한 값은 사람이 붙이는 정답 예시입니다. 모델이 나중에 예측할 답과 같은 형식입니다.">
+<LectureSlide number="P14" concept="task" title="검사 질문이 달라지면 정답 형식도 달라집니다" lead="사과의 상태를 고를 때와 운송장 번호를 읽을 때, 필요한 답은 어떤 모양일까요?" foot="그림은 사람이 붙이는 정답과 시스템이 내보낼 답의 형식을 보여 주는 예시입니다.">
+<InspectionOutputTabs>
 <TaskExamples />
+</InspectionOutputTabs>
 </LectureSlide>
 
 <!--
-먼저 사진이 정상인지 묻고, 그다음 어디가 불량인지 묻습니다. 세 항목을 눌러 정답의 형식이 어떻게 달라지는지 확인합니다.
+진행 3분. 사과 검사 90초: “불량인가요? 어디인가요? 몇 픽셀을 차지하나요?”에 맞춰 분류 라벨, 검출 박스, 분할 마스크를 눌러 봅니다. 아래 일상 사례도 같은 순서로 바뀝니다.
+운송장 90초: 같은 그림으로 위치 찾기와 글자 읽기 결과를 번갈아 봅니다. “박스 좌표만 보고 번호를 전산에 입력할 수 있나요? 두 번째 글자는 0인가 O인가요?” 정답 문자열은 A0-17이며 OCR에 특정 방식의 모델이 필수라는 뜻은 아닙니다. 그림과 출력은 설명용 예시입니다.
 
 참고
 - University of Michigan EECS 498/598, Lecture 1 비전 문제의 범위: https://web.eecs.umich.edu/~justincj/slides/eecs498/WI2022/598_WI2022_lecture01.pdf

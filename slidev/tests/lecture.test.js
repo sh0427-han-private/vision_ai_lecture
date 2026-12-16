@@ -16,7 +16,7 @@ const read = path => readFileSync(new URL(path, import.meta.url), 'utf8')
 test('the cover contains only the course title and the first unit follows it', () => {
   const [, config, body, next] = read('../slides.md').split(/^---$/m)
   assert.match(config, /^title: Vision AI 기초$/m)
-  assert.match(config, /^duration: 120min$/m)
+  assert.match(config, /^duration: 138min$/m)
   const cover = body.replace(/<!--[\s\S]*?-->/g, '').trim()
   assert.match(cover, /^<main\b[^>]*>\s*<h1>Vision AI 기초<\/h1>\s*<\/main>$/)
   assert.equal(next.trim(), 'src: ./units/A.md')
@@ -26,11 +26,11 @@ test('the interactive deck preserves its current titles and the historical slide
   const approvedTitles = JSON.parse(read('./slidev-titles.json'))
   const manifest = JSON.parse(read('../../docs/two_hour_manifest.json'))
   const entry = read('../slides.md')
-  const imports = [...entry.matchAll(/^src: \.\/units\/([A-H]\.md)$/gm)].map(match => match[1])
-  assert.deepEqual(imports, [...'ABCDEFGH'].map(letter => `${letter}.md`))
+  const imports = [...entry.matchAll(/^src: \.\/units\/([A-I]\.md)$/gm)].map(match => match[1])
+  assert.deepEqual(imports, [...'ABCDEFGHI'].map(letter => `${letter}.md`))
   let nextSlide = 0
   const entries = Object.values(manifest.decks).flat()
-  for (const [index, file] of imports.entries()) {
+  for (const [index, file] of imports.slice(0, 8).entries()) {
     const unit = read(`../units/${file}`)
     const slides = [...unit.matchAll(/^lectureNumber: (P\d+)\nconcept: ([\w-]+)\ntitle: (".*")\n/gm)]
     const headings = [...unit.matchAll(/<(?:LectureSlide|ConvolutionSample)\b[^>]*>/g)]
@@ -106,17 +106,33 @@ test('generated Pages entrypoints preserve representative legacy URLs', t => {
   }
 })
 
-test('the seven published course units cover every slide and total 120 minutes', async () => {
-  const { courseUnits } = await import('../lesson/course.js')
-  assert.equal(courseUnits.length, 7)
-  assert.equal(courseUnits.reduce((sum, unit) => sum + unit.minutes, 0), 120)
+test('original core stays 55/120; integrated supplement follows P55 and adds 4/18', async () => {
+  const { courseUnits, coreCourseUnits, coreMinutes, supplementUnit, supplementMinutes, totalMinutes } = await import('../lesson/course.js')
+  assert.equal(coreCourseUnits.length, 7)
+  assert.deepEqual([coreMinutes,supplementMinutes,totalMinutes], [120,18,138])
   let first = 1
   for (const unit of courseUnits) {
     assert.equal(unit.first, first)
     assert.ok(unit.last >= first)
     first = unit.last + 1
   }
-  assert.equal(first, 56)
+  assert.equal(coreCourseUnits.at(-1).last, 55)
+  assert.equal(first, 60)
+  assert.deepEqual([supplementUnit.first,supplementUnit.last], [56,59])
+  const core = JSON.parse(read('../../docs/two_hour_manifest.json'))
+  const supplemental = JSON.parse(read('../lesson/supplement-manifest.json'))
+  assert.equal(supplemental.length,4)
+  assert.equal(supplemental.reduce((sum,s)=>sum+s.minutes,0),18)
+  const unit = read('../units/I.md')
+  const headings = [...unit.matchAll(/<LectureSlide\b[^>]*>/g)].map(([tag]) =>
+    ['number','concept','title'].map(name => tag.match(new RegExp(' '+name+'="([^"]+)"'))?.[1]))
+  const fronts = [...unit.matchAll(/^lectureNumber: (P\d+)\nconcept: ([\w-]+)\ntitle: (".*")\n/gm)]
+    .map(([,number,concept,title])=>[number,concept,JSON.parse(title)])
+  const declared = supplemental.map(s=>[s.number,s.concept,s.title])
+  assert.deepEqual(headings,declared)
+  assert.deepEqual(fronts,declared)
+  assert.deepEqual(supplemental.map(row=>row.number),['P56','P57','P58','P59'])
+  assert.equal(new Set([...Object.values(core.decks).flat().map(s=>s.concept), ...declared.map(s=>s[1])]).size,59)
 })
 
 test('splitting by apple keeps every frame while removing overlap between datasets', async () => {
