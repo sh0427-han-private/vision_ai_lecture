@@ -1,7 +1,5 @@
 <script setup>
-import { ref } from 'vue'
-
-const expanded = ref(false)
+defineProps({ expanded: Boolean })
 const frames = [
   { x: 44, position: '왼쪽 보도' },
   { x: 83, position: '횡단보도 왼쪽 끝' },
@@ -44,9 +42,6 @@ const frames = [
       </li>
     </ol>
     <div class="control-row" @keydown.space.stop @keydown.esc.stop.prevent="$event.target.blur()" @touchstart.stop @touchend.stop>
-      <button type="button" :aria-expanded="expanded" @click="expanded = !expanded">
-        {{ expanded ? '한 장만 보기' : '연속 사진 보기' }}
-      </button>
       <p aria-live="polite">{{ expanded ? '발의 위치를 보면 왼쪽 보도에서 차도로 이동했어요.' : '다음 두 장에서 보행자는 어느 쪽으로 움직일까요?' }}</p>
     </div>
     <aside>
@@ -63,7 +58,6 @@ const frames = [
 .road-example svg, .covered { display: block; width: 100%; aspect-ratio: 270/148; border-radius: 6px; margin-bottom: 4px; }
 .covered { display: grid; place-items: center; color: #577787; font-size: 36px; background: #f1f5fa; box-shadow: inset 0 0 0 1px #c7d8e4; }
 .road-example .control-row { justify-content: center; gap: 15px; font-size: 16px; font-weight: 670; }
-.road-example button { background: var(--lecture-accent); color: white; }
 .road-example aside { background: #edf6f3; border-left: 3px solid #548f84; padding: 8px 13px; font-size: 15px; }
 .road-example aside p + p { color: var(--lecture-muted); margin-top: 4px; font-size: 13px; }
 </style>

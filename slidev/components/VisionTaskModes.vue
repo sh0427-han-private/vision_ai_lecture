@@ -1,12 +1,13 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { useLectureChoice } from '../lesson/useLectureStep.js'
+import { computed } from 'vue'
 const options = [
   { id: 'architecture', label: 'CNN 구조' },
   { id: 'classify', label: '분류' },
   { id: 'question', label: '사진에 질문' },
   { id: 'edit', label: '사진 편집' },
 ]
-const active = ref('architecture')
+const active = useLectureChoice(options.map(option => option.id))
 const request = computed(() => active.value === 'question' ? '컵 옆에 뭐가 있어?' : '컵을 파랗게 바꿔줘')
 </script>
 

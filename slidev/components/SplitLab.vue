@@ -1,8 +1,9 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { useLectureChoice } from '../lesson/useLectureStep.js'
+import { computed } from 'vue'
 import { splitAppleFrames } from '../lesson/calculations.js'
 
-const mode = ref('frame')
+const mode = useLectureChoice(['frame', 'apple'])
 const split = computed(() => splitAppleFrames(mode.value))
 const labels = { train: '학습', validation: '검증', test: '테스트' }
 </script>

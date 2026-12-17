@@ -1,4 +1,6 @@
 <script setup>
+import { useLectureStep } from '../lesson/useLectureStep.js'
+const step = useLectureStep(1)
 const questions = [
   ['input', '사진은 컴퓨터에 어떻게 들어가나요?', '픽셀마다 밝기나 RGB 값이 숫자 배열에 들어갑니다.'],
   ['features', 'CNN은 작은 특징을 어떻게 찾나요?', '같은 커널을 옮기며 계산해 특징 맵의 한 칸씩 채웁니다.'],
@@ -8,12 +10,13 @@ const questions = [
 </script>
 
 <template>
-  <div class="recap-questions lecture-interaction illustrated-recap" @keydown.stop @keydown.esc.prevent="$event.target.blur()" @touchstart.stop @touchend.stop>
+  <div class="recap-questions illustrated-recap">
     <section v-for="[topic, question, answer] in questions" :key="topic" :data-recap-figure="topic">
       <LessonMiniGraphic :topic="topic"/>
-      <details>
-        <summary>{{ question }}</summary><p>{{ answer }}</p>
-      </details>
+      <div>
+        <h2>{{ question }}</h2>
+        <p v-if="step">{{ answer }}</p>
+      </div>
     </section>
   </div>
 </template>
@@ -21,7 +24,6 @@ const questions = [
 <style scoped>
 .illustrated-recap { grid-template-columns: 1fr 1fr; gap: 11px; }
 .illustrated-recap section { display: grid; grid-template-columns: 151px 1fr; gap: 10px; align-items: start; min-height: 139px; padding: 12px; background: var(--lecture-surface); border-top: 2px solid #91b0c3; }
-.illustrated-recap details { border: 0; padding: 0 4px; }
-.illustrated-recap details > summary { font-size: 16px; padding: 2px 0; }
-.illustrated-recap details > p { margin-top: 6px; padding: 0 !important; font-size: 14px; }
+.illustrated-recap h2 { font-size: 16px; padding: 2px 0; }
+.illustrated-recap p { margin-top: 6px; padding: 0 !important; font-size: 14px; }
 </style>

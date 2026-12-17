@@ -60,7 +60,7 @@
 | P43 | `cnn-training` | CNN도 예측과 정답의 차이에서 배웁니다 | [MIT 6.S191, Lecture 1 Intro to Deep Learning](https://introtodeeplearning.com/#schedule) · [위키독스 07-05 역전파 이해하기](https://wikidocs.net/37406) |
 | P44 | `infer` | 학습이 끝나면 새 사진에는 예측만 합니다 | [MIT 6.S191, Lecture 1 Intro to Deep Learning](https://introtodeeplearning.com/#schedule) |
 | P45 | `transfer` | 이미 배운 특징을 새 사과 문제에 씁니다 | [MIT 15.773, Lecture 4 합성곱과 전이학습](https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/resources/mit15_773_s24_lec04_pdf/) · [PyTorch, ConvNet as fixed feature extractor](https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html) |
-| P46 | `cnn-learning-paths` | 정답 유무에 따라 특징을 쓰는 방식이 달라집니다 | [PyTorch, ConvNet as fixed feature extractor](https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html) |
+| P46 | `cnn-learning-paths` | 정답 유무에 따라 특징을 쓰는 방식이 달라집니다 | [PyTorch, ConvNet as fixed feature extractor](https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html) · [CS231n Lecture 2 PDF p.47](https://cs231n.stanford.edu/slides/2026/lecture_2.pdf#page=47) · [강의 노트](https://cs231n.github.io/classification/). 원본 그림을 복사하지 않고 16×16 고리의 조명 변화·한 칸 이동·파손을 직접 구성했다. 각 L2 거리는 720이며 앞선 한 위치의 밝기 차이와 다른 예다. |
 | P47 | `overfit` | 익숙한 배경 밖에서도 결함을 찾을까요? | [Geirhos 외, Shortcut learning in deep neural networks](https://www.nature.com/articles/s42256-020-00257-z) |
 | P48 | `threshold` | 불량 알림 기준을 바꾸면 어떤 오류가 늘까요? | [scikit-learn, Tuning the decision threshold](https://scikit-learn.org/stable/modules/classification_threshold.html) |
 | P49 | `confusion` | 정답과 예측을 네 칸으로 셉니다 | [scikit-learn, Tuning the decision threshold](https://scikit-learn.org/stable/modules/classification_threshold.html) |
