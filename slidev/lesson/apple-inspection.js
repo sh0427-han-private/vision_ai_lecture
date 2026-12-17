@@ -22,7 +22,7 @@ export const backdrops = {
 // This deliberately bad hypothetical rule reads only the background, not the apple.
 export const shortcutScenes = [
   { key: 'training', title: '학습 사진', detail: '배경과 정답이 항상 짝을 이룹니다.', samples: training },
-  { key: 'evaluation', title: '새 사진', detail: '사과는 그대로 두고 배경만 바꿨습니다.', samples: evaluation },
+  { key: 'evaluation', title: '배경만 바꾼 예', detail: '사과와 손상은 그대로입니다.', samples: evaluation },
 ].map(scene => ({
   ...scene,
   samples: scene.samples.map(sample => ({
