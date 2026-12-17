@@ -79,6 +79,49 @@ def verify(page, url, action):
     print(f"{action}: {states} states")
 
 
+
+def verify_park(page, url, action):
+    def move(back=False):
+        if action == "tap":
+            name = "Go to previous slide" if back else "Go to next slide"
+            page.get_by_role("button", name=name, exact=True).tap()
+        else:
+            page.keyboard.press("ArrowLeft" if back else action)
+
+    p04 = page.locator('article[data-lecture-number=P04]')
+    p05 = page.locator('article[data-lecture-number=P05]')
+    conclusion = p04.locator(".park-conclusion")
+    page.goto(url + "#/5")
+    for phase in range(6):
+        expect(p04.locator(f'[data-phase="{phase}"]')).to_be_visible()
+        if phase == 5:
+            # Rapid advances may leave the renderer catching up to the last pose.
+            expect(conclusion).to_be_visible(timeout=20000)
+            expect(conclusion).to_contain_text("픽셀 숫자")
+            expect(conclusion).to_contain_text("단서를 찾아")
+        else:
+            expect(conclusion).to_have_count(0)
+        move()
+    expect(p05).to_be_visible()
+    move(back=True)
+    expect(p04.locator('[data-phase="5"]')).to_be_visible()
+
+    for old_click in (6, 7):
+        page.goto(url + f"#/5?clicks={old_click}")
+        expect(p04.locator('[data-phase="5"]')).to_be_visible()
+        expect(conclusion).to_be_visible()
+        move(back=True)
+        expect(p04.locator('[data-phase="4"]')).to_be_visible()
+        move()
+        move()
+        expect(p05).to_be_visible()
+        page.goto(url + f"#/5?clicks={old_click}")
+        expect(conclusion).to_be_visible()
+        move()
+        expect(p05).to_be_visible()
+    print(f"{action}: six P04 scenes, final takeaway and legacy links")
+
+
 def verify_focus(page, url):
     # A pointer comparison must not consume the next arrow; a focused button
     # must still accept native Space activation without revealing the answer.
@@ -116,6 +159,7 @@ if __name__ == "__main__":
                 has_touch=touch, reduced_motion="reduce" if touch else "no-preference",
             )
             verify(page, base, action)
+            verify_park(page, base, action)
             if action == "ArrowRight":
                 verify_focus(page, base)
             page.close()
