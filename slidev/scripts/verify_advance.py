@@ -94,6 +94,9 @@ def verify_park(page, url, action):
     page.goto(url + "#/5")
     for phase in range(6):
         expect(p04.locator(f'[data-phase="{phase}"]')).to_be_visible()
+        expect(p04.locator(".park-lesson :is(button, input, [role=button])")).to_have_count(0)
+        expect(p04.locator(".park-credit")).to_be_visible()
+        expect(p04.locator(".park-visual")).to_have_css("height", "324px")
         if phase == 5:
             # Rapid advances may leave the renderer catching up to the last pose.
             expect(conclusion).to_be_visible(timeout=20000)
