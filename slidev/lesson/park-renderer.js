@@ -11,7 +11,8 @@ const config={"focus":[0.733,0.703],"human":[{"button":"대상","marks":[[0.714,
 const {w:iw,h:ih}=config,crop=PARK_CROP,inspectN=PARK_INSPECTION,
  bands=['#a53033','#166948','#15599c'],center=[crop.x+crop.n/2,crop.y+crop.n/2],
  starts=[0,9,18,31,37,43,51,58],settles=[0,15,20.35,34.35,40.1,46.5,55.2,61.1],
- inspectFrom=22.85,inspectTo=27.45,inspectStop=starts[3]-.08,
+ // After the photo-to-array fade, show all 160² values before the lens moves.
+ inspectFrom=settles[2]+.32,inspectTo=inspectFrom+1.86,
  cues=[[.65,3.22],[3.22,6.13],[6.13,8.75]];
 
 export function createParkRenderer({ host, bg, stage, annot, photo, initial, onFrame, onError }) {
@@ -108,13 +109,14 @@ export function createParkRenderer({ host, bg, stage, annot, photo, initial, onF
    return n-1+ease(starts[n],settles[n],sec)
   }
   function currentPhase(){return flight?.p??phaseAt(t)}
-  const travelTime=[5650,1550,1720,1700,2650,1550,1150];
+  const travelTime=[5650,1550,1720,1700,2650,1550,1150],photoToArrayMs=1100;
   function route(from,to){
    let a=from,ms=0;const legs=[],up=to>=from;
    while(Math.abs(to-a)>.00001){
     const n=clamp(up?Math.floor(a+.00001):Math.ceil(a-.00001)-1,0,6);
     const b=up?Math.min(to,n+1):Math.max(to,n);
-    const duration=Math.max(80,Math.abs(b-a)*travelTime[n]);
+    const legMs=up&&n===1?photoToArrayMs:travelTime[n];
+    const duration=Math.max(80,Math.abs(b-a)*legMs);
     legs.push({a,b,ms,duration});ms+=duration;a=b
    }
    return {legs,ms:Math.max(400,ms)}
@@ -632,9 +634,9 @@ export function createParkRenderer({ host, bg, stage, annot, photo, initial, onF
     introLast=now;if(introTime>=starts[1])introIdle=false
    }
    if(inspecting&&s===2&&!flight){
-    if(inspectLast)t=Math.min(inspectStop,t+Math.min(.2,(now-inspectLast)/1000));
+    if(inspectLast)t=Math.min(inspectTo,t+Math.min(.2,(now-inspectLast)/1000));
     inspectLast=now;
-    if(t>=inspectStop)inspecting=false
+    if(t>=inspectTo)inspecting=false
    }
    try{draw()}catch(err){
     if(!gl){staticView(err);return}
