@@ -1,24 +1,29 @@
 // Synthetic teaching clip, not recordings from an actual line. Sample a
 // common 60 FPS source at exact integer ticks to avoid rounded-time drift.
 export const sourceFps = 60
-export const eventWindow = { start: 85, end: 115 }
+export const clipDuration = 2400
+export const eventWindow = { start: 1212, end: 1245 }
+const inspectionTick = 74
 function frameAt(tick) {
   const ms = tick * 1000 / sourceFps
   const drop = ms >= eventWindow.start && ms < eventWindow.end
   return {
     tick,
     ms,
-    waferX: 49 + ms * 0.083,
-    drop: drop ? { y: 39 + 19 * (ms - eventWindow.start) / (eventWindow.end - eventWindow.start) } : null,
+    waferX: 26 + 110 * ms / clipDuration,
+    drop: drop ? { y: 43 + 19 * (ms - eventWindow.start) / (eventWindow.end - eventWindow.start) } : null,
   }
 }
 
-const source = Array.from({ length: sourceFps }, (_, tick) => frameAt(tick))
-export const oneSecond = source.filter(frame => frame.tick % 15 === 0)
-export const comparisonTicks = source.filter(frame => frame.ms < 200 && frame.tick % 2 === 0)
-export const layers = [15, 30].map(fps => ({
-  fps, samples: comparisonTicks.map(frame => frame.tick % (sourceFps / fps) === 0 ? frame : null),
-}))
+export const source = Array.from({ length: clipDuration * sourceFps / 1000 }, (_, tick) => frameAt(tick))
+export const oneSecond = source.slice(0, sourceFps).filter(frame => frame.tick % 15 === 0)
+export const inspectionMoment = source[inspectionTick].ms
+const crops = [68, 77] // zoom into the record times around the brief drop; not the full clip
+export const comparisonTicks = source.slice(...crops)
+export const layers = [15, 60].map(fps => {
+  const samples = source.map(frame => frame.tick % (sourceFps / fps) === 0 ? frame : null)
+  return { fps, samples, timeline: samples.slice(...crops), count: samples.filter(Boolean).length }
+})
 
 // The same drawn crop enters both spatial pipelines. A coarse pixel is the
 // average of its 4×4 neighborhood, not a separately drawn or blurred crack.
@@ -33,7 +38,6 @@ export const coarseCrop = Array.from({ length: 6 }, (_, y) => Array.from({ lengt
 
 // Hold the most recently captured image until the next capture. Presentation
 // speed does not change these source timestamps or invent in-between frames.
-export const clipDuration = 200
 export function heldFrameAt(row, elapsedMs) {
   return row.samples.findLast(frame => frame && frame.ms <= elapsedMs) ?? row.samples[0]
 }

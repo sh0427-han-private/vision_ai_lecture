@@ -33,7 +33,7 @@ def verify(page, url, action):
                 if i == 0:
                     expect(article.locator("[data-teaching-frame]")).to_have_count(4)
                 if i == 1:
-                    for rate, shots, drops in [(15, 3, 0), (30, 6, 1)]:
+                    for rate, shots, drops in [(15, 3, 0), (60, 9, 2)]:
                         row = article.locator(f'[data-capture-rate="{rate}"]')
                         expect(row.locator("[data-captured=true]")).to_have_count(shots)
                         expect(row.locator("[data-sampled-drop=true]")).to_have_count(drops)

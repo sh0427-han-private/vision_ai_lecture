@@ -22,7 +22,7 @@ test('P46 separates predictions from labels, including alternative text, and has
 test('P08 and P46 have consistent screen and presenter handoffs', () => {
   const guide = read('SPEAKER_RUN_SHEET.md')
   for (const [id, file, pattern] of [
-    ['P08', 'A', /설비.*4 FPS.*15 FPS.*30 FPS.*100 ms.*해상도/],
+    ['P08', 'A', /설비.*4 FPS.*15 FPS.*60 FPS.*1,200 ms.*해상도/],
     ['P46', 'F', /30.*53.*55.*정답 보기.*L2 거리.*720.*데이터별 방법/],
   ]) {
     const note = read('units/' + file + '.md').split('lectureNumber: ' + id)[1].split('lectureNumber:')[0].replaceAll('\n', ' ')
