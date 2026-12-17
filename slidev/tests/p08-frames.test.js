@@ -12,14 +12,6 @@ test('P08 keeps the existing title and uses frames without reintroducing cart tr
   assert.doesNotMatch(p08, /카트|추적|트래킹|tracking/i)
   const lesson = read('components/P08Frames.vue')
   assert.doesNotMatch(lesson, /카트|추적|트래킹|tracking/i)
-  assert.match(lesson, /v-for="frame in ballFrames"/)
-  assert.match(lesson, /:frame="ballFrames\[frameIndex\]"/)
-})
-
-test('the four frames advance by equal elapsed times and equal horizontal distances', async () => {
-  const { ballFrames } = await import('../lesson/ball-frames.js')
-  assert.deepEqual(ballFrames.map(frame => [frame.number, frame.ms]), [[1, 0], [2, 250], [3, 500], [4, 750]])
-  assert.deepEqual(ballFrames.slice(1).map((frame, index) => frame.x - ballFrames[index].x), [42, 42, 42])
-  assert.ok(ballFrames[0].x >= 20 && ballFrames.at(-1).x <= 172)
-  assert.equal(new Set(ballFrames.map(frame => frame.position)).size, 4)
+  assert.match(lesson, /v-for="frame in oneSecond"/)
+  assert.match(lesson, /<EquipmentFrame :frame="oneSecond\[0\]"/)
 })

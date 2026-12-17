@@ -5,25 +5,6 @@ import { anomalyCutoffs, anomalyResults } from '../lesson/anomaly-demo.js'
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
 
-test('P08 starts on the ball and advances through frame processing and glare without a timer', () => {
-  const host = read('components/P08Frames.vue')
-  assert.match(host, /const step = useLectureStep\(2\)/)
-  assert.match(host, /step\.value > 0/)
-  assert.match(host, /:glare="step === 2"/)
-  assert.match(host, /<RoadFrames v-if="road"/)
-  assert.ok(host.includes('prefers-reduced-motion: reduce'))
-  const scene = read('components/RoadFrames.vue')
-  assert.match(scene, /defineProps\(\{ glare: Boolean \}\)/)
-  assert.match(scene, /const current = computed\(\(\) => props.glare \? washed : frames\[selectedFrame.value\]\)/)
-  assert.doesNotMatch(scene, /setInterval|setTimeout|requestAnimationFrame/)
-  assert.match(scene, /FSD \(Supervised\)/)
-  assert.match(scene, /운전자.*감독/)
-  assert.match(scene, /실제.*아닙니다/)
-  const sources = read('SOURCES.md')
-  assert.match(sources, /tesla\.com\/support\/fsd/)
-  assert.match(sources, /tesla\.com\/ownersmanual\//)
-})
-
 test('P46 separates predictions from labels, including alternative text, and has a clean reset', () => {
   const lesson = read('components/AnomalyLesson.vue')
   assert.match(lesson, /:aria-pressed="cutoff === item.value"/)
@@ -41,7 +22,7 @@ test('P46 separates predictions from labels, including alternative text, and has
 test('P08 and P46 have consistent screen and presenter handoffs', () => {
   const guide = read('SPEAKER_RUN_SHEET.md')
   for (const [id, file, pattern] of [
-    ['P08', 'A', /느리게 재생.*도로 영상.*후미등.*역광/],
+    ['P08', 'A', /설비.*4 FPS.*15 FPS.*30 FPS.*100 ms.*해상도/],
     ['P46', 'F', /30.*53.*55.*정답 보기.*L2 거리.*720.*데이터별 방법/],
   ]) {
     const note = read('units/' + file + '.md').split('lectureNumber: ' + id)[1].split('lectureNumber:')[0].replaceAll('\n', ' ')
