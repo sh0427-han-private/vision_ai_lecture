@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFileSync } from 'node:fs'
-import { appleBoxes, overlap } from '../lesson/calculations.js'
+import { overlap } from '../lesson/calculations.js'
+import { waferBoxes } from '../lesson/inspection-monitor.js'
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
 
 test('RGB picture and three planes use the same source raster and declared shape', () => {
@@ -23,18 +24,18 @@ test('one canonical truth box and one explicit schematic of pixel area', async (
   assert.match(read('components/TaskExamples.vue'), /<LabelArea /)
 })
 
-test('evaluation uses the canonical truth box and distinguishes union from intersection', () => {
+test('evaluation preserves the illustrative location arithmetic and distinguishes union from intersection', () => {
   const t = read('components/IouExample.vue')
   assert.match(t, /data-iou-area="union"/)
   assert.match(t, /data-iou-area="intersection"/)
   assert.match(t, /v-bind="target"/)
-  const value = overlap(appleBoxes.target,appleBoxes.prediction)
+  const value = overlap(waferBoxes.target,waferBoxes.prediction)
   assert.equal(value.intersection, 2340)
   assert.equal(value.union, 5290)
-  assert.equal(value.union, appleBoxes.target.width*appleBoxes.target.height + appleBoxes.prediction.width*appleBoxes.prediction.height - value.intersection)
+  assert.equal(value.union, waferBoxes.target.width*waferBoxes.target.height + waferBoxes.prediction.width*waferBoxes.prediction.height - value.intersection)
 })
 
-test('intro returns to the same apple inspection and the finale distinguishes learning from use', () => {
+test('intro illustrates capture and the applied finale distinguishes learning from use', () => {
   const intro = read('components/InspectionSteps.vue')
   assert.match(intro, /data-capture-setup/)
   const outro = read('components/InspectionFlow.vue')

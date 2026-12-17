@@ -1,4 +1,6 @@
 <script setup>
+import { grayCellInk } from '../lesson/calculations.js'
+
 defineProps({
   values: { type: Array, required: true },
   label: { type: String, required: true },
@@ -18,7 +20,7 @@ defineEmits(['select'])
         :type="interactive ? 'button' : undefined"
         :aria-label="interactive ? `${rid + 1}행 ${cid + 1}열, ${value}` : undefined"
         :aria-pressed="interactive ? highlight(rid, cid) : undefined"
-        :style="tones ? { backgroundColor: `rgb(${value},${value},${value})`, color: value >= 145 ? '#17243b' : '#fff' } : undefined"
+        :style="tones ? { backgroundColor: `rgb(${value},${value},${value})`, color: grayCellInk(value) } : undefined"
         @click="interactive && $emit('select', rid, cid)"
       >{{ value }}</component>
     </div>

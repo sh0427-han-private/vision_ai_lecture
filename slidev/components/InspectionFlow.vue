@@ -8,27 +8,27 @@ const threshold = exampleThreshold.value.toFixed(2)
     <div class="flow-lane learning" data-stage="training">
       <h2>학습·검증<br><small>배포 전</small></h2>
       <div class="flow-tile labeled">
-        <div><AppleView mode="mark"/><b>정답 · 불량</b></div>
-        <div><AppleView normal/><b>정답 · 정상</b></div>
+        <div><WaferInspectionGraphic crop defect/><b>정답 · 불량</b></div>
+        <div><WaferInspectionGraphic crop/><b>정답 · 정상</b></div>
       </div>
       <b aria-hidden="true" class="arrow">→</b>
       <div class="flow-tile bands">
-        <strong>같은 사과를 한 곳에</strong>
+        <strong>같은 웨이퍼를 한 묶음에</strong>
         <span>학습용으로 가중치 학습</span>
         <span>검증용으로 기준 선택</span>
       </div>
       <b aria-hidden="true" class="arrow">→</b>
       <div class="flow-tile coefficients">
         <strong>가중치와 기준을 고정</strong>
-        <span>남겨 둔 사진으로 테스트</span>
+        <span>남겨 둔 웨이퍼로 테스트</span>
         <span class="fixed-threshold">검증에서 고른 기준 {{ threshold }}</span>
       </div>
     </div>
     <div class="flow-lane use" data-stage="inference">
       <h2>추론·확인<br><small>배포 후</small></h2>
       <div class="flow-tile new-picture">
-        <AppleView/>
-        <div><b>새 사진</b><small>정답 없이 입력</small></div>
+        <WaferInspectionGraphic crop defect/>
+        <div><b>새 검사 영역</b><small>정답 없이 입력</small></div>
       </div>
       <b aria-hidden="true" class="arrow">→</b>
       <div class="flow-tile score">
@@ -38,12 +38,12 @@ const threshold = exampleThreshold.value.toFixed(2)
       </div>
       <b aria-hidden="true" class="arrow">→</b>
       <div class="flow-tile monitoring" data-stage="monitoring">
-        <strong>사람이 결함 확인</strong>
+        <strong>사람이 정답 확인</strong>
         <span>알림을 기록하고,</span>
-        <span>알림 없는 사진도 일부 점검</span>
+        <span>알림 없는 영역도 일부 점검</span>
       </div>
     </div>
-    <figcaption>추론 중에는 가중치를 바꾸지 않습니다. 새 정답으로 다시 학습하려면 검증과 테스트도 다시 설계합니다.</figcaption>
+    <figcaption>위는 배포 전, 아래는 배포 후입니다. 같은 기준을 쓰더라도 라인에서 다시 놓침과 오경보를 확인합니다.</figcaption>
   </figure>
 </template>
 
@@ -56,12 +56,12 @@ const threshold = exampleThreshold.value.toFixed(2)
 .flow-tile strong { color:#163a58; font-size:17px }
 .flow-tile.labeled { grid-template-columns:1fr 1fr; gap:5px; align-items:start }
 .labeled > div { display:grid; gap:5px; text-align:center }
-.labeled .apple-view { height:62px; border-radius:3px; background:#e4ecea }
+.labeled .wafer-inspection { height:62px; border-radius:3px; background:#e4ecea }
 .labeled b { font-size:13px }
 .use h2 { background:#ddf1e9 }
 .use .flow-tile { background:#f1f8f4; border-color:#d0e6df }
 .new-picture { grid-template-columns:1fr 1fr; align-items:center; }
-.new-picture .apple-view { height:71px; border-radius:4px; }
+.new-picture .wafer-inspection { height:71px; border-radius:4px; }
 .new-picture small { display:block; white-space:nowrap }
 .flow-lane .arrow { align-self:center; color:#527389; font-size:22px }
 .fixed-threshold { width:max-content; padding:3px 6px; border-radius:3px; background:#dcebe8; color:#14554f; font-weight:720 }

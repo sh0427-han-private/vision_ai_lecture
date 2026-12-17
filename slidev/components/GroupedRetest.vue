@@ -10,8 +10,8 @@ const names = { train: '학습', validation: '검증', test: '테스트' }
       <h2>{{ names[key] }}</h2>
       <div class="frame-row">
         <div v-for="(first, i) in frames.filter((_, j) => j % 2 === 0)" :key="first" class="frame-pair">
-          <span><GroupPhoto :frame="first"/>{{ first }}</span>
-          <span><GroupPhoto :frame="frames[i * 2 + 1]"/>{{ frames[i * 2 + 1] }}</span>
+          <span><WaferInspectionGraphic :frame="first[0]"/>{{ first }}</span>
+          <span><WaferInspectionGraphic :frame="first[0]"/>{{ frames[i * 2 + 1] }}</span>
         </div>
       </div>
     </section>
@@ -25,5 +25,5 @@ const names = { train: '학습', validation: '검증', test: '테스트' }
 .frame-row { display: flex; gap: 9px; margin-top: 5px; }
 .frame-pair { display: flex; gap: 4px; border: 1px solid #a2b7c6; border-radius: 3px; padding: 3px; }
 .frame-pair span { display: flex; align-items: center; gap: 4px; padding-right: 3px; background: #fff; font-size: 14px; font-weight: 650; }
-.frame-pair .group-photo { width: 25px; height: 25px; }
+.frame-pair .wafer-inspection { width: 25px; height: 25px; }
 </style>

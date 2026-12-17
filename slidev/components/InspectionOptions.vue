@@ -15,7 +15,7 @@
           </div>
         </div>
       </figure>
-      <p>조명이 일정하고 색 범위를 정할 수 있을 때</p>
+      <p>빛이 일정하면, 정해 둔 색 범위로 먼저 찾아봅니다.</p>
     </section>
     <section>
       <h2>② 기존 모델</h2>
@@ -23,7 +23,7 @@
         <AppleView mode="box" crop="455 158 258 151"/>
         <div class="model-tag"><strong>저장된 모델</strong><b>→</b><span>새 사진에서 확인</span></div>
       </figure>
-      <p>바꾸지 않아도 원하는 답을 낼 수 있는지 점검</p>
+      <p>이미 있는 모델이 원하는 답을 내는지 확인합니다.</p>
     </section>
     <section>
       <h2>③ 추가 학습</h2>
@@ -34,7 +34,7 @@
         </div>
         <div class="model-tag"><strong>사진 + 정답</strong><b>→</b><span>학습</span></div>
       </figure>
-      <p>기존 성능이 부족하고 새 정답을 모을 수 있을 때</p>
+      <p>그대로 쓰기 어렵고 정답 자료가 있다면 추가로 학습합니다.</p>
     </section>
   </div>
 </template>

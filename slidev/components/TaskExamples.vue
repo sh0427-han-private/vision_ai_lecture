@@ -7,9 +7,9 @@ import { everyday } from '../lesson/everyday.js'
 const props = defineProps({ challenge: Boolean })
 
 const options = [
-  { name: '분류', english: 'Classification', question: '이 사진은 정상인가요, 불량인가요?', output: '이미지 전체 · 불량', mode: 'photo' },
-  { name: '검출', english: 'Detection', question: '표면의 결함은 어디에 있나요?', output: `결함 · 박스 (${appleBoxes.target.x}, ${appleBoxes.target.y}, ${appleBoxes.target.width}, ${appleBoxes.target.height})`, mode: 'box' },
-  { name: '분할', english: 'Segmentation', question: '어느 픽셀까지가 결함인가요?', output: '결함에 속하는 픽셀의 마스크', mode: 'mask' },
+  { name: '분류', ask: '상태를?', question: '이 사진은 정상인가요, 불량인가요?', output: '이미지 전체 · 불량', mode: 'photo' },
+  { name: '검출', ask: '위치를?', question: '표면의 결함은 어디에 있나요?', output: `결함 · 박스 (${appleBoxes.target.x}, ${appleBoxes.target.y}, ${appleBoxes.target.width}, ${appleBoxes.target.height})`, mode: 'box' },
+  { name: '분할', ask: '어느 칸까지?', question: '어느 픽셀까지가 결함인가요?', output: '결함에 속하는 픽셀의 마스크', mode: 'mask' },
 ]
 const active = useLectureChoice(props.challenge ? [null, 1, 2] : [0, 1, 2])
 const selected = computed(() => options[active.value])
@@ -24,7 +24,7 @@ const feedback = [
   <div v-if="challenge" class="lecture-interaction task-challenge" @keydown.esc.stop.prevent="$event.target.blur()" @keydown.space.stop @touchstart.stop @touchend.stop>
     <figure>
       <AppleView :mode="selected?.mode ?? 'photo'" crop="425 130 330 210" />
-      <figcaption>같은 사과에서 고른 정답 형식을 표시합니다.</figcaption>
+      <figcaption>같은 사과의 반점을, 고른 답의 형태로 표시합니다.</figcaption>
     </figure>
     <div>
       <div class="control-row" aria-label="정답 형식 선택">
@@ -40,9 +40,9 @@ const feedback = [
   <div v-else class="lecture-interaction task-layout" @keydown.esc.stop.prevent="$event.target.blur()" @keydown.space.stop @touchstart.stop @touchend.stop>
     <div class="task-panels" aria-label="Vision AI 과제 선택">
       <button v-for="(option, i) in options" :key="option.name" class="task-panel" type="button" :aria-label="option.name" :aria-pressed="active === i" @click="active = i">
-        <strong>{{ option.english }} · {{ option.name }}</strong>
+        <strong data-task-question>{{ option.ask }}</strong>
         <AppleView :mode="option.mode" crop="425 130 330 210"/>
-        <span class="task-question">{{ option.question }}</span>
+        <span class="task-question">{{ option.name }} · {{ option.question }}</span>
         <span class="task-answer">정답 · {{ option.output }}</span>
         <span v-if="option.mode==='box'" class="task-question">원본 사진의 왼쪽·위·너비·높이 (px)</span>
       </button>
@@ -60,6 +60,7 @@ const feedback = [
 
 <style scoped>
 .area-panel { margin-top:10px }
+.task-panel [data-task-question] { font-size:17px; color:var(--lecture-ink) }
 .everyday-result { display:grid; grid-template-columns:135px 1fr; align-items:center; gap:14px; padding-block:7px }
 .everyday-result span { font-size:13px; font-weight:650 }
 .everyday-result p { color:var(--lecture-ink); font-size:18px; font-weight:700 }
