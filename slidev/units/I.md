@@ -5,7 +5,7 @@ concept: visual-similarity
 title: "무엇을 특징으로 삼느냐에 따라 닮은 신발이 달라집니다"
 ---
 
-<LectureSlide number="P56" concept="visual-similarity" title="무엇을 특징으로 삼느냐에 따라 닮은 신발이 달라집니다" lead="같은 네 신발입니다. 파란 운동화 A를 기준으로 모양을 보느냐, 색을 보느냐에 따라 무엇이 가장 가까울까요?" foot="가까울수록 고른 특징이 비슷합니다. 같은 종류나 같은 제품이라는 뜻은 아니며, 좌표는 모델이 계산한 값이 아닙니다.">
+<LectureSlide number="P56" concept="visual-similarity" title="무엇을 특징으로 삼느냐에 따라 닮은 신발이 달라집니다" lead="보충 1/4 · 파란 운동화 A의 색을 볼 때와 모양을 볼 때, 무엇이 가장 가까울까요?" foot="가까울수록 고른 특징이 비슷합니다. 같은 종류나 같은 제품이라는 뜻은 아니며, 좌표는 모델이 계산한 값이 아닙니다.">
   <ShoeSimilarityLesson />
 </LectureSlide>
 
@@ -20,7 +20,7 @@ concept: embedding-neighbors
 title: "특징 공간에서 가까운 신발을 찾아봅니다"
 ---
 
-<LectureSlide number="P57" concept="embedding-neighbors" title="특징 공간에서 가까운 신발을 찾아봅니다" lead="기준 신발과 특징을 바꿔 보세요. 나머지 세 그림 중 어떤 것이 기준과 가장 가까울까요?" foot="고른 특징의 숫자 좌표 사이를 잰 거리입니다. 픽셀 사이 거리나 정확도가 아닙니다.">
+<LectureSlide number="P57" concept="embedding-neighbors" title="특징 공간에서 가까운 신발을 찾아봅니다" lead="보충 2/4 · A와 가장 가까운 신발 및 거리가 먼저 보입니다. 궁금하면 기준 신발과 특징을 바꿔 보세요." foot="고른 특징의 숫자 좌표 사이를 잰 거리입니다. 픽셀 사이 거리나 정확도가 아닙니다.">
   <ShoeSimilarityLesson interactive />
 </LectureSlide>
 
@@ -36,7 +36,7 @@ title: "가린 부분의 원래 픽셀로 배울 수 있습니다"
 clicks: 1
 ---
 
-<LectureSlide number="P58" concept="masked-learning" title="가린 부분의 원래 픽셀로 배울 수 있습니다" lead="파란 운동화의 일부를 가렸습니다. 모델이 낼 수 있는 예측과 원래 있던 픽셀을 비교해 봅시다." foot="원본에서 정답을 얻는 자기지도 학습의 한 예입니다. 가운데 그림은 직접 그린 예측 예시이며, 모델을 실행한 결과가 아닙니다.">
+<LectureSlide number="P58" concept="masked-learning" title="가린 부분의 원래 픽셀로 배울 수 있습니다" lead="보충 3/4 · 운동화의 일부를 가렸습니다. 원래 픽셀은 한 번 넘기면 보입니다." foot="원본에서 정답을 얻는 자기지도 학습의 한 예입니다. 가운데 그림은 직접 그린 예측 예시이며, 모델을 실행한 결과가 아닙니다.">
   <MaskedPatchDemo />
 </LectureSlide>
 
@@ -52,7 +52,7 @@ title: "무엇에서 학습 신호를 얻는지 비교합니다"
 clicks: 1
 ---
 
-<LectureSlide number="P59" concept="learning-signals" title="무엇에서 학습 신호를 얻는지 비교합니다" lead="두 가지는 정답으로 배우는 일이고, 하나는 이미 만든 특징으로 찾는 일입니다. 가린 부분을 배울 때의 정답을 골라 보세요." foot="배운 특징을 새 과제에 재사용할 수는 있지만, 가까운 거리나 복원 성공이 분류나 품질 검사의 정확도를 보장하지는 않습니다.">
+<LectureSlide number="P59" concept="learning-signals" title="무엇에서 학습 신호를 얻는지 비교합니다" lead="보충 4/4 · 가린 칸이 틀렸는지 알려 줄 정보는 무엇일까요? 한 번 넘기거나 직접 골라 확인하세요." foot="배운 특징을 새 과제에 재사용할 수는 있지만, 가까운 거리나 복원 성공이 분류나 품질 검사의 정확도를 보장하지는 않습니다.">
   <ShoeLearningCheck />
 </LectureSlide>
 

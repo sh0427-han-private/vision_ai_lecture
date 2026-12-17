@@ -59,7 +59,7 @@ concept: channels
 title: "채널을 함께 계산해 새로운 특징을 만듭니다"
 ---
 
-<LectureSlide number="P31" concept="channels" title="채널을 함께 계산해 새로운 특징을 만듭니다" lead="필터 하나가 R·G·B 세 채널의 같은 위치를 함께 읽어 특징 맵 한 장을 만듭니다. 필터가 두 개라면 몇 장이 나올까요?" foot="한 위치의 값 27개에 각각 가중치를 곱해 더합니다. 실제 CNN은 같은 필터 안에서도 채널마다 다른 가중치를 배울 수 있습니다.">
+<LectureSlide number="P31" concept="channels" title="채널을 함께 계산해 새로운 특징을 만듭니다" lead="밝기 한 장에서 RGB 세 장으로 바꿔 봅시다. 위아래 두 필터에서 입력과 결과를 각각 따라가 보세요." foot="필터 하나가 만든 특징 맵은 한 장입니다. 한 위치에서는 세 채널에 걸쳐 가중치 27개(3×3×3)를 사용합니다.">
 <ChannelFilters />
 </LectureSlide>
 
@@ -79,7 +79,7 @@ title: "이동 간격을 넓히면 건너뛰는 위치가 생깁니다"
 clicks: 1
 ---
 
-<LectureSlide number="P32" concept="stride" title="이동 간격을 넓히면 건너뛰는 위치가 생깁니다" lead="이동 간격(Stride)을 1에서 2로 바꾼 뒤 출력 칸 수와 강조된 입력 창을 비교하세요." foot="이동 간격이 달라져도 한 창을 계산하는 커널 크기는 같습니다.">
+<LectureSlide number="P32" concept="stride" title="이동 간격을 넓히면 건너뛰는 위치가 생깁니다" lead="필터는 그대로 두고 창을 옮기는 간격(Stride)만 바꿉니다. 왼쪽 위 창은 그대로인데 전체 출력은 어떻게 될까요?" foot="같은 3×3 커널로 계산해도 출력은 3×3에서 2×2로 줄어듭니다. 중간 위치를 건너뛰었기 때문입니다.">
 <WindowLab mode="stride" />
 </LectureSlide>
 
@@ -101,7 +101,7 @@ title: "가장자리에 값을 채우면 계산 위치가 늘어납니다"
 clicks: 1
 ---
 
-<LectureSlide number="P33" concept="padding" title="가장자리에 값을 채우면 계산 위치가 늘어납니다" lead="패딩(Padding)을 0과 1로 바꾸고 가장자리에서 새로 계산되는 출력 칸을 골라보세요." foot="이 실습은 가장자리 바깥을 0으로 채우는 방식입니다.">
+<LectureSlide number="P33" concept="padding" title="가장자리에 값을 채우면 계산 위치가 늘어납니다" lead="이번에는 이동 간격 대신 사진의 가장자리를 바꿉니다. 테두리에 0을 한 줄 두르면 왼쪽 위에서도 창을 놓을 수 있습니다." foot="패딩(Padding) 0→1에서 출력은 1×1→3×3입니다. 바깥을 0으로 채운 것이지 실제 사진 정보가 새로 생긴 것은 아닙니다.">
 <WindowLab mode="padding" />
 </LectureSlide>
 
@@ -122,7 +122,7 @@ concept: pool
 title: "최대 풀링은 영역에서 가장 큰 값을 남깁니다"
 ---
 
-<LectureSlide number="P34" concept="pool" title="최대 풀링은 영역에서 가장 큰 값을 남깁니다" lead="출력 칸을 골라 입력의 어느 2×2 영역에서 최댓값을 고르는지 확인하세요." foot="최대 풀링(Max Pooling)은 합성곱처럼 가중치를 곱해 합하지 않습니다.">
+<LectureSlide number="P34" concept="pool" title="최대 풀링은 영역에서 가장 큰 값을 남깁니다" lead="왼쪽 위 2×2에서 가장 큰 값 6만 출력에 남깁니다. 다른 칸을 고르면 그 값을 만든 영역도 비교할 수 있습니다." foot="최대 풀링(Max Pooling)에서는 가중치를 곱하지 않습니다. 최댓값만으로는 2×2 안에서 원래 위치를 알 수 없습니다.">
 <WindowLab mode="pool" />
 </LectureSlide>
 
@@ -164,7 +164,7 @@ title: "특징을 뽑는 부분과 답을 내는 부분을 나눕니다"
 clicks: 3
 ---
 
-<LectureSlide number="P36" concept="backbone" title="특징을 뽑는 부분과 답을 내는 부분을 나눕니다" lead="앞의 224×224 모델은 물체 이름을 골랐습니다. 64×64 검사 모델의 구조를 보고, 다른 과제는 어떤 답을 내는지 비교합니다." foot="출력 이름만 바꿔서는 검사가 되지 않습니다. 어떤 입력으로, 어떤 답을 낼 것인지 과제에 따라 정합니다.">
+<LectureSlide number="P36" concept="backbone" title="특징을 뽑는 부분과 답을 내는 부분을 나눕니다" lead="앞 장의 224×224 모델은 물체 이름을 골랐습니다. 여기 64×64 가상 검사에서는 어떤 부분이 정상·불량 답을 낼까요?" foot="출력 이름만 바꿔서는 검사가 되지 않습니다. 필요한 답과 그에 맞는 정답 데이터부터 정합니다.">
 <VisionTaskModes />
 </LectureSlide>
 

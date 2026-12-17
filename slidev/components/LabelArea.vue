@@ -17,8 +17,9 @@ const heading = computed(() => ({
         :fill="mode==='mask' && p.defect ? '#126760' : mode==='box' && p.box ? '#f2c68d' : '#f2f6f8'"
         :data-defect-cell="mode==='mask' && p.defect ? '' : undefined"/>
       <rect v-if="mode==='box'" x="19" y="19" width="90" height="90" rx="2" fill="none" stroke="#9f4e26" stroke-width="2"/>
+      <rect v-if="mode==='mask'" data-label-reference-box x="19" y="19" width="90" height="90" rx="2" fill="none" stroke="#9f4e26" stroke-width="2" stroke-dasharray="5 3"/>
     </svg>
-    <figcaption><b>{{ heading }}</b><span>설명용 픽셀 그림</span></figcaption>
+    <figcaption><b>{{ heading }}</b><span>{{ mode === 'mask' ? '점선: 앞에서 본 같은 박스' : '설명용 픽셀 그림' }}</span></figcaption>
   </figure>
 </template>
 

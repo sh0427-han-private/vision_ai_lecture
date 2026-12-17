@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { apple } from '../lesson/assets.js'
-import { range, isBrown, dimPixel } from '../lesson/brown.js'
+import { range, isBrown, dimPixel, inRange, countChecks } from '../lesson/brown.js'
 
 const props = defineProps({ compare: Boolean })
 const rgb = ref()
@@ -21,7 +21,6 @@ onMounted(async () => {
 const examples = computed(() => props.compare ? [rgb.value, dimPixel(rgb.value)] : [rgb.value])
 const x = value => 28 + value * 2.02
 const ordinate = i => 24 + i*39
-const passes = (v,i) => v >= range[i][0] && v <= range[i][1]
 </script>
 
 <template>
@@ -47,15 +46,16 @@ const passes = (v,i) => v >= range[i][0] && v <= range[i][1]
           <path :d="'M'+x(lo)+' 0H'+ x(hi)" stroke="#7db79d" stroke-width="8" />
           <text :x="x(lo)" y="16">{{ lo }}</text><text :x="x(hi)" y="16">{{ hi }}</text>
           <circle :cx="x(rgb[i])" cy="0" r="4.5" fill="#1a5f9a" stroke="white"/>
-          <rect :x="x(examples[1][i])-4" y="-4" width="8" height="8" :fill="passes(examples[1][i],i) ? '#174c41' : '#ab531e'" stroke="#fff"/>
+          <rect :x="x(examples[1][i])-4" y="-4" width="8" height="8" :fill="inRange(examples[1][i],i) ? '#174c41' : '#ab531e'" stroke="#fff"/>
         </g>
         <text x="131" y="141">● 원본　■ 어두운 예</text>
       </svg>
       <div v-else class="limits">
-        <span v-for="([lo,hi],i) in range" :key="i">{{ 'RGB'[i] }} {{ lo }}~{{ hi }}</span>
+        <span v-for="([lo,hi],i) in range" :key="i"><b>{{ 'RGB'[i] }} {{ rgb[i] }}</b><small>허용 {{ lo }}~{{ hi }}</small></span>
       </div>
-      <p v-if="compare">낮아진 R·G가 통과 구간 밖입니다.</p>
-      <p v-else>R, G, B가 모두 범위 안에 있어야 이 점을 후보로 남깁니다.</p>
+      <p v-if="compare">같은 규칙인데, 어두워진 사진에서 R과 G의 숫자가 범위를 벗어났어요.</p>
+      <p v-else>이 예에서는 색 숫자 셋이 모두 허용 범위 안에 들어야 해요.</p>
+      <p data-rule-checks :data-rule-result="isBrown(examples.at(-1)) ? 'candidate' : 'excluded'"><strong>{{ range.length }}개 중 {{ countChecks(examples.at(-1)) }}개 통과 → {{ isBrown(examples.at(-1)) ? '후보' : '제외' }}</strong></p>
     </section>
   </div>
   <p v-else role="status">{{ error || '반점의 색을 읽고 있습니다.' }}</p>
@@ -76,10 +76,12 @@ const passes = (v,i) => v >= range[i][0] && v <= range[i][1]
 .compare h2 { font-size:19px }
 .rule p { max-width:352px; font-size:17px; color:var(--lecture-muted) }
 .limits { display:flex; gap:6px; margin:18px 0; font-size:18px; font-weight:650; color:var(--lecture-accent) }
-.limits span { padding:9px 12px; background:#edf5fa }
+.limits span { display:grid; gap:2px; padding:8px 12px; background:#edf5fa }
+.limits small { font-size:12px; font-weight:600; color:var(--lecture-muted); white-space:nowrap }
+[data-rule-checks] { margin-top:9px !important }
 .compare .limits { flex-direction:column; font-size:15px; margin:12px 0 }
 .compare .limits span { padding:4px 12px }
 .compare p { font-size:16px }
-.threshold-ranges { width:100%; height:146px; display:block; margin-top:5px }
+.threshold-ranges { width:100%; height:135px; display:block; margin-top:5px }
 .threshold-ranges text { text-anchor:middle; fill:#345477; font-size:12px; font-weight:650 }
 </style>

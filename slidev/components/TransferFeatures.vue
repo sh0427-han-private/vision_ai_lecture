@@ -10,7 +10,7 @@ const axis = value => 57 + value * 75
 
 <template>
   <figure>
-    <svg v-if="!branches" data-transfer-flow viewBox="0 0 872 271" role="img" aria-label="사과 사진으로 사전학습 특징을 만들고, 새 분류부만 정답에 맞춰 갱신합니다.">
+    <svg v-if="!branches" data-transfer-flow viewBox="0 0 872 271" role="img" aria-label="새 사과 사진을 이미 학습된 특징 추출부에 넣습니다. 앞부분은 고정하고 새 정답으로 분류부 가중치만 갱신합니다.">
       <defs>
         <marker :id="arrow" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#507895"/></marker>
       </defs>

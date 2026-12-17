@@ -82,14 +82,14 @@ concept: gray
 title: "픽셀 밝기를 바꿔 흑백 배열을 읽어봅니다"
 ---
 
-<LectureSlide number="P05" concept="gray" title="픽셀 밝기를 바꿔 흑백 배열을 읽어봅니다" lead="이번에는 사과 사진을 흑백으로 봅니다. 밝기를 바꾸면 같은 칸의 숫자와 명암은 어떻게 달라질까요?" foot="흑백 사진은 높이 H와 너비 W에 밝기값 하나씩을 저장합니다.">
+<LectureSlide number="P05" concept="gray" title="픽셀 밝기를 바꿔 흑백 배열을 읽어봅니다" lead="숫자 표와 명암 표의 같은 칸을 보세요. 더 밝은 칸은 숫자도 더 클까요?" foot="이 흑백 사진의 각 칸에는 0(검정)부터 255(흰색)까지 밝기값 하나가 들어 있습니다.">
 <PixelLab />
 </LectureSlide>
 
 <!--
 운영안: 밝기 예시를 한 번만 바꾸고 숫자와 같은 명암을 확인합니다.
 
-동일 좌표의 숫자와 명암을 비교합니다. 255를 넘는 값은 255로 제한합니다.
+두 표에서 위치가 같은 칸을 찾아 같은 값임을 확인합니다. 48×32로 줄인 사진의 RGB에서 계산한 8비트 흑백 영상입니다. 조절하는 것은 이미 촬영한 픽셀 밝기이며, 카메라 노출 설정이나 조명 자체를 바꾸는 실험이 아닙니다. 255를 넘는 값은 255에 붙습니다. “원래 색도 남기려면 한 칸에 숫자가 더 필요할까요?” 하고 P06으로 갑니다.
 
 참고
 - Szeliski, Computer Vision: Algorithms and Applications, 2판, 영상 형성과 처리: https://link.springer.com/book/10.1007/978-3-030-34372-9
@@ -102,14 +102,12 @@ concept: rgb
 title: "한 픽셀에서 빨강·초록·파랑을 읽습니다"
 ---
 
-<LectureSlide number="P06" concept="rgb" title="한 픽셀에서 빨강·초록·파랑을 읽습니다" lead="사과 표면과 배경에서 각각 한 점을 고르세요. 어떤 색 채널의 숫자가 가장 크게 달라질까요?" foot="8비트 RGB에서는 빨강·초록·파랑 값을 각각 0에서 255까지 기록합니다.">
+<LectureSlide number="P06" concept="rgb" title="한 픽셀에서 빨강·초록·파랑을 읽습니다" lead="사과 표면 A와 배경 B를 보세요. 빨강·초록·파랑 중 두 점의 숫자 차이가 가장 큰 것은 무엇일까요?" foot="이 사진의 한 칸에는 빨강(R), 초록(G), 파랑(B) 값이 각각 0부터 255 사이 숫자로 들어 있습니다.">
 <PixelLab mode="rgb" />
 </LectureSlide>
 
 <!--
-운영안: 사과 표면에 표시된 기본 점의 R·G·B 값을 먼저 읽습니다. 배경 한 점을 눌러 두 위치의 숫자를 비교합니다. “어느 채널의 숫자가 가장 크게 달라졌나요?” 답을 들은 뒤 “한 칸에 값이 세 개 있네요. 이 값을 사진 전체에서 색별로 하나씩 펼쳐 봅시다.”라고 이어갑니다. P07은 축소 사진에서 같은 위치를 세 채널끼리 맞추는 예입니다. P06에서 고른 원본 좌표나 값이 그대로 전달되는 것은 아닙니다.
-
-RGB 표시는 원본 픽셀 위치와 일치합니다.
+운영안: 화면을 조작하지 않아도 사과 표면 A와 배경 B를 나란히 읽을 수 있습니다. 초기 점에서는 파랑의 차이가 가장 큽니다. A 안에서는 R이 G·B보다 높지만, 더 밝은 회색 B의 R은 A의 R보다 높습니다. “R 하나만 높으면 붉은 표면”이라는 기준은 이 두 점도 나누지 못합니다. 원한다면 A만 한 번 옮겨 이 값을 비교합니다. “이번에는 한 점의 세 값을 사진 전체에서 색별로 펼쳐 봅시다.” P07은 축소 사진이라 P06 원본 좌표나 값이 그대로 전달되지 않습니다.
 
 참고
 - Szeliski, Computer Vision: Algorithms and Applications, 2판, 영상 형성과 처리: https://link.springer.com/book/10.1007/978-3-030-34372-9
@@ -122,7 +120,7 @@ concept: hwc
 title: "RGB 사진을 채널별로 펼쳐 봅니다"
 ---
 
-<LectureSlide number="P07" concept="hwc" title="RGB 사진을 채널별로 펼쳐 봅니다" lead="세 색 채널의 같은 위치를 맞추면 한 픽셀의 색을 복원할 수 있습니다." foot="배열 모양은 값이 들어가는 틀입니다. 모양이 같아도 화소값이나 사진의 내용은 다를 수 있습니다.">
+<LectureSlide number="P07" concept="hwc" title="RGB 사진을 채널별로 펼쳐 봅니다" lead="왼쪽 사진의 표시된 점에 들어 있는 세 숫자는 오른쪽 어느 칸에서 찾을 수 있을까요?" foot="빨강·초록·파랑 그림의 같은 칸에서 숫자 세 개를 가져오면 그 점의 색을 다시 만들 수 있습니다.">
 <ImageEncoding />
 </LectureSlide>
 
@@ -168,12 +166,12 @@ title: "해상도를 낮추면 반점을 알아볼 수 있을까요?"
 clicks: 1
 ---
 
-<LectureSlide number="P09" concept="resolution" title="해상도를 낮추면 반점을 알아볼 수 있을까요?" lead="같은 위치를 같은 크기로 확대했습니다. 해상도를 바꿔 반점의 경계가 어떻게 달라지는지 비교하세요." foot="촬영에서 사라진 세부 정보는 모델에 입력되지 않습니다. 작게 줄이기 전에 필요한 반점 크기를 확인합니다.">
+<LectureSlide number="P09" concept="resolution" title="해상도를 낮추면 반점을 알아볼 수 있을까요?" lead="왼쪽 상자 안 같은 자리를 오른쪽에 크게 띄웠습니다. 한 번 넘겨 작은 반점의 경계를 비교해 보세요." foot="같은 사진을 다른 크기로 줄인 비교입니다. 확대해도 축소할 때 사라진 세부는 그대로 돌아오지 않습니다.">
 <ResolutionLab />
 </LectureSlide>
 
 <!--
-해상도를 바꿔 반점이나 경계에 남은 세부가 무엇인지 관찰합니다. 확대 보기에는 최근접 보간을 써서 픽셀 그리드를 드러냅니다.
+다음 화살표로 160×90과 640×360에서 동일한 상자 안을 비교합니다. 사진에서 차지하는 상자 크기 비율과 화면의 확대 크기는 같지만, 가로 방향 원본 샘플은 24칸과 96칸입니다. 확대는 최근접 보간을 써서 찍힌 칸을 그대로 드러냅니다. 실제 센서를 바꾼 실험은 아닙니다. 설비에서는 요구 결함 크기와 시야를 먼저 정하고, 결함에 실제로 몇 픽셀이 놓이는지 초점·흐림도 함께 확인합니다.
 
 참고
 - Szeliski, Computer Vision: Algorithms and Applications, 2판, 영상 형성과 처리: https://link.springer.com/book/10.1007/978-3-030-34372-9
@@ -186,12 +184,12 @@ concept: lighting
 title: "같은 반점도 조명에 따라 다르게 기록됩니다"
 ---
 
-<LectureSlide number="P10" concept="lighting" title="같은 반점도 조명에 따라 다르게 기록됩니다" lead="같은 사과라도 조명을 바꾸면 표면과 배경의 밝기값이 함께 바뀝니다." foot="화면 밝기만 낮춘 예시입니다. 반점은 그대로지만 픽셀값은 달라질 수 있습니다.">
+<LectureSlide number="P10" concept="lighting" title="같은 반점도 조명에 따라 다르게 기록됩니다" lead="노란 원 안을 보세요. 어두워진 쪽에 반점이 새로 생겼나요?" foot="같은 사진을 어둡게 보이도록 처리한 예입니다. 반점은 그대로여도 밝기값은 달라집니다.">
 <AppleComparisons :cases="[[&quot;원본&quot;,&quot;밝기 1.0×&quot;,{&quot;mode&quot;:&quot;mark&quot;,&quot;zoom&quot;:true}],[&quot;어두운 예&quot;,&quot;밝기 0.48×&quot;,{&quot;mode&quot;:&quot;mark&quot;,&quot;zoom&quot;:true,&quot;filter&quot;:&quot;brightness(.48)&quot;}]]" />
 </LectureSlide>
 
 <!--
-같은 과일과 같은 결함 표시를 유지합니다. 발광과 카메라 응답 전체를 측정한 실험이 아니라 화면상의 변환입니다.
+같은 과일과 같은 반점을 같은 위치에서 봅니다. 이 예시는 저장된 영상에 적용한 화면상 밝기 변환이지, 센서 응답이나 조명 각도를 실측한 실험이 아닙니다. 실제 검사에서는 조명 방향·반사·노출로 같은 표면의 모습이 달라질 수 있어 먼저 촬영 조건을 점검합니다. “자리나 경계가 달라지는 변화도 있을까요?” 하고 P11로 이어갑니다.
 
 참고
 - Szeliski, Computer Vision: Algorithms and Applications, 2판, 영상 형성과 처리: https://link.springer.com/book/10.1007/978-3-030-34372-9
@@ -205,12 +203,12 @@ concept: transform
 title: "사진을 변형하면 남는 정보가 달라집니다"
 ---
 
-<LectureSlide number="P11" concept="transform" title="사진을 변형하면 남는 정보가 달라집니다" lead="회전, 자르기, 가리기, 흐림을 비교해 반점의 위치와 경계 중 무엇이 달라졌는지 찾아보세요." foot="가려지거나 잘려 나간 부분은 이미지에서 확인할 수 없습니다.">
-<AppleComparisons :cases="[[&quot;원본&quot;,&quot;기준 사진&quot;,{}],[&quot;회전&quot;,&quot;경계가 이동&quot;,{&quot;effect&quot;:&quot;rotate&quot;}],[&quot;크롭&quot;,&quot;보이는 영역 축소&quot;,{&quot;zoom&quot;:true}],[&quot;가림&quot;,&quot;일부 정보 소실&quot;,{&quot;effect&quot;:&quot;occlude&quot;}],[&quot;흐림&quot;,&quot;세부가 약해짐&quot;,{&quot;filter&quot;:&quot;blur(9px)&quot;}]]" />
+<LectureSlide number="P11" concept="transform" title="사진을 변형하면 남는 정보가 달라집니다" lead="반점은 어디에서 자리가 바뀌고, 어디에서 흐릿하거나 아예 보이지 않을까요?" foot="검사 영역(ROI)은 자세히 살펴볼 범위입니다. 그 밖으로 잘리거나 가려진 부분은 이 사진에서 직접 확인할 수 없습니다.">
+<AppleComparisons :cases="[[&quot;원본&quot;,&quot;기준 사진&quot;,{}],[&quot;회전&quot;,&quot;반점이 다른 자리로&quot;,{&quot;effect&quot;:&quot;rotate&quot;}],[&quot;자르기&quot;,&quot;확대해 본 범위만 남음&quot;,{&quot;zoom&quot;:true}],[&quot;가림&quot;,&quot;가린 곳은 안 보임&quot;,{&quot;effect&quot;:&quot;occlude&quot;}],[&quot;흐림&quot;,&quot;경계가 흐려짐&quot;,{&quot;filter&quot;:&quot;blur(9px)&quot;}]]" />
 </LectureSlide>
 
 <!--
-어떤 변화에서 정보가 약해지고 어떤 변화에서 화면 밖으로 잘리는지 물어봅니다. 가려진 정보까지 항상 복원할 수 있는 것은 아닙니다.
+한 장의 사진을 가공한 예입니다. 돌아간 반점은 위치가 달라져도 남습니다. 자르기는 범위 바깥을 버리고, 가림은 앞 물체에 가려 입력에 근거가 없으며, 흐림은 밝기 변화 경계가 약하게 남은 경우입니다. 설비에서는 검사 범위를 먼저 확인하고 필요한 때는 다른 촬영 각도나 초점·노출·조명을 점검합니다. “사진 모습이 바뀌어도 같은 답을 붙일 때가 있을까요?” 하고 P12로 갑니다.
 
 참고
 - Szeliski, Computer Vision: Algorithms and Applications, 2판, 영상 형성과 처리: https://link.springer.com/book/10.1007/978-3-030-34372-9
@@ -228,7 +226,7 @@ title: "겉모습이 달라도 같은 정답을 붙일 수 있습니다"
 </LectureSlide>
 
 <!--
-학생에게 제품 종류만 묻는다면 두 답이 같은지 먼저 물은 뒤 검사 라벨과 구분합니다.
+먼저 제품 이름만 묻고 둘 다 사과임을 확인합니다. 사진 B의 표시만 보고 출하 불가로 단정하지 않습니다. 사과라는 종류와 출하 기준은 별개입니다. “어떤 변화만 불량으로 보기로 했나요?” 하고 다음 장의 규칙에 연결합니다.
 
 참고
 - Szeliski, Computer Vision: Algorithms and Applications, 2판, 영상 형성과 처리: https://link.springer.com/book/10.1007/978-3-030-34372-9
@@ -247,7 +245,7 @@ title: "작은 차이가 검사 결과를 바꿀 수 있습니다"
 </LectureSlide>
 
 <!--
-전체 사진과 점선 안 확대를 함께 봅니다. 세 그림은 하나의 사과 사진과 동일한 확대 좌표로 만들었습니다. 가운데는 빛 반사만 합성했고, 오른쪽은 껍질이 벗겨진 찍힘만 합성했습니다. 밝은 변화가 눈에 더 잘 띄어도 정상이고, 작은 곳에 생긴 손상이 판정을 바꿉니다. 어느 흠집이든 불량이라고 말하지 않습니다. 출하 규격이 달라지면 같은 사진도 다르게 분류할 수 있습니다. 다음은 출하 여부뿐 아니라 손상의 위치와 범위를 답으로 얻는 방법입니다.
+전체 사진과 점선 안 확대를 함께 봅니다. 세 그림은 하나의 사과 사진과 동일한 확대 좌표로 만들었습니다. 가운데는 빛 반사만 합성했고, 오른쪽은 껍질이 벗겨진 찍힘만 합성했습니다. 이 규격에서는 밝은 반사는 정상이고, 덜 눈에 띄는 손상이 판정을 바꿉니다. 모든 흔적이 불량인 것은 아닙니다. 설비 검사에서도 허용 여부는 표면 변화의 종류·위치·범위에 대한 합의가 먼저이며, 이 사진은 실제 설비 판정은 아닙니다. 다음은 출하 여부뿐 아니라 손상의 위치와 범위를 답으로 얻는 방법입니다.
 
 참고
 - Stanford CS231n, Image Classification의 조명 변화와 클래스 내 변화: https://cs231n.github.io/classification/#image-classification

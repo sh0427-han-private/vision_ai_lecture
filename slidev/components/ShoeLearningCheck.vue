@@ -5,9 +5,9 @@ import { maskedShoe } from '../lesson/representation-examples.js'
 
 const selected = useLectureChoice([null, 'masked'])
 const choices = [
-  { id: 'category', name: '사람이 붙인 정답으로 학습', use: '새 사진의 종류를 맞히기', evidence: '학습 목표 · 사람이 붙인 ‘운동화’', note: '사람이 붙인 종류가 지도 학습의 정답입니다.' },
-  { id: 'similarity', name: '이미 만든 특징으로 검색', use: '기존 사진을 거리순으로 찾기', evidence: '검색만 함 · 가중치를 바꾸지 않음', note: '이미 만든 특징의 거리를 계산할 뿐 가중치를 바꾸지 않습니다.' },
-  { id: 'masked', name: '가린 자리의 원본으로 학습', use: '가린 칸의 값을 맞히기', evidence: '학습 목표 · 가렸던 자리의 픽셀', note: '같은 사진의 원래 픽셀을 정답으로 쓰는 자기지도 학습입니다.' },
+  { id: 'category', name: '사람이 붙인 종류', use: '새 사진의 종류를 맞히기', evidence: '학습 목표 · 사람이 붙인 ‘운동화’', note: '사람이 붙인 종류가 지도 학습의 정답입니다.' },
+  { id: 'similarity', name: '가까운 사진의 특징', use: '기존 사진을 거리순으로 찾기', evidence: '이미 만든 특징으로 검색 · 가중치 고정', note: '이미 만든 특징의 거리를 계산할 뿐 가중치를 바꾸지 않습니다.' },
+  { id: 'masked', name: '같은 사진의 원래 픽셀', use: '가린 칸의 값을 맞히기', evidence: '학습 목표 · 가렸던 자리의 픽셀', note: '같은 사진의 원래 픽셀을 정답으로 쓰는 자기지도 학습입니다.' },
 ]
 const result = computed(() => choices.find(choice => choice.id === selected.value))
 </script>
@@ -27,11 +27,13 @@ const result = computed(() => choices.find(choice => choice.id === selected.valu
             <LearningShoe shoe="A" decorative/><b aria-hidden="true">↔</b><LearningShoe shoe="B" decorative/>
           </template>
           <template v-else>
-            <LearningShoe :shoe="maskedShoe" masked decorative/><b aria-hidden="true">→</b><LearningShoe :shoe="maskedShoe" patch decorative/>
+            <LearningShoe :shoe="maskedShoe" masked decorative/><b aria-hidden="true">→</b>
+            <LearningShoe v-if="result?.id==='masked'" :shoe="maskedShoe" patch decorative/>
+            <span v-else class="unshown-shoe-answer" aria-label="가린 자리의 정답 그림은 아직 비공개">?</span>
           </template>
         </div>
         <span class="learning-use">{{ choice.use }}</span>
-        <small>{{ choice.evidence }}</small>
+        <small v-if="result">{{ choice.evidence }}</small>
       </button>
     </div>
     <div class="result-panel" aria-live="polite" :data-learning-answer="result ? (result.id==='masked' ? 'correct' : 'incorrect') : 'initial'">
@@ -51,6 +53,7 @@ const result = computed(() => choices.find(choice => choice.id === selected.valu
 .check-graphic .learn-shoe { width:min(41%,120px); height:66px; border-radius:4px; }
 .check-graphic .learn-shoe[data-patch] { width:49px; height:46px; border:1px dashed #a77b33; }
 .check-graphic b { color:#477691; }
+.unshown-shoe-answer { display:grid; place-items:center; width:49px; height:46px; border:1px dashed #a77b33; border-radius:4px; color:#815624; font-size:24px; }
 .shoe-name-tag, .learning-use { color:#19594f; font-size:15px; font-weight:700; }
 .shoe-name-tag { padding:3px 7px; background:#daeae3; border:1px solid #91b7a8; border-radius:4px; }
 .learning-card-grid small { color:var(--lecture-muted); font-size:13px; }

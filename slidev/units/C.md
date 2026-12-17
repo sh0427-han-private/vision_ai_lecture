@@ -23,7 +23,7 @@ concept: cnn-overview
 title: "합성곱 신경망은 특징을 모아 예측합니다"
 ---
 
-<LectureSlide number="P20" concept="cnn-overview" title="합성곱 신경망은 특징을 모아 예측합니다" lead="합성곱 신경망(CNN)은 여러 위치에서 얻은 반응을 모아 정상과 불량 점수를 냅니다. 사진과 무늬, 점수가 어떻게 이어지는지 보세요." foot="격자는 실제 측정값이 아닙니다. 점수를 만드는 기본 계산은 각 입력에 가중치를 곱해 더하는 것입니다.">
+<LectureSlide number="P20" concept="cnn-overview" title="합성곱 신경망은 특징을 모아 예측합니다" lead="이 가상 검사에서는 합성곱 신경망(CNN)이 여러 위치에서 얻은 무늬의 반응을 모아 정상과 불량에 각각 점수를 냅니다." foot="64×64 사진을 넣는 가상 모델입니다. 다음 장에서는 점수 계산만 떼어 내 숫자 두 개로 연습합니다.">
 <InspectionOverview />
 </LectureSlide>
 
@@ -42,7 +42,7 @@ concept: perceptron
 title: "입력에 가중치를 곱해 판단 점수를 만듭니다"
 ---
 
-<LectureSlide number="P21" concept="perceptron" title="입력에 가중치를 곱해 판단 점수를 만듭니다" lead="상자에 담긴 왼쪽 사과를 x₁, 오른쪽 사과를 x₂로 표시합니다. 초록 사과는 1, 빨간 사과는 0입니다." foot="퍼셉트론은 입력마다 가중치를 둡니다. 이 예에서는 점수 z가 0 이상이면 1, 음수면 0으로 판정합니다.">
+<LectureSlide number="P21" concept="perceptron" title="입력에 가중치를 곱해 판단 점수를 만듭니다" lead="이제 사진 검사가 아닌 포장 연습입니다. 왼쪽 사과가 x₁, 오른쪽 사과가 x₂입니다. 초록은 1, 빨강은 0으로 적습니다." foot="퍼셉트론은 입력마다 가중치를 둡니다. 이 예에서는 점수 z가 0 이상이면 1, 음수면 0으로 판정합니다.">
 <GateExample />
 </LectureSlide>
 
@@ -117,7 +117,7 @@ concept: nonlinear
 title: "직선 관계만 이어도 결과는 직선 관계입니다"
 ---
 
-<LectureSlide number="P25" concept="nonlinear" title="직선 관계만 이어도 결과는 직선 관계입니다" lead="점수에 가중치를 곱하고 편향을 더하는 계산만 두 번 하면, 직선 하나보다 복잡한 경계를 그릴 수 있을까요?" foot="두 층을 하나의 식으로 합칠 수 있습니다. 이런 층만 쌓아서는 XOR의 두 부류를 나눌 수 없습니다.">
+<LectureSlide number="P25" concept="nonlinear" title="직선 관계만 이어도 결과는 직선 관계입니다" lead="앞에서 직선 하나로는 XOR을 못 나눴죠. 가중치를 곱하고 편향을 더하는 층을 두 번 이어 보겠습니다." foot="두 층의 계산을 합쳐도 한 직선이라 XOR은 그대로 나뉘지 않습니다. 다음 장에서는 입력에 따라 다르게 작동하는 연산을 봅니다.">
 <TransferPlot />
 </LectureSlide>
 
@@ -136,7 +136,7 @@ concept: relu
 title: "ReLU는 음수를 0으로 바꿉니다"
 ---
 
-<LectureSlide number="P26" concept="relu" title="ReLU는 음수를 0으로 바꿉니다" lead="입력이 음수일 때만 출력을 0으로 바꿔 봅시다. 직선이 어디서 꺾일까요?" foot="ReLU는 0에서 기울기가 바뀝니다. 이렇게 한 직선으로 나타낼 수 없는 관계를 비선형이라고 합니다.">
+<LectureSlide number="P26" concept="relu" title="ReLU는 음수를 0으로 바꿉니다" lead="이번에는 음수만 0으로 바꾸고 양수는 그대로 둡니다. 표에서 −1과 1을 각각 읽고, 그래프가 어디서 꺾이는지 보세요." foot="ReLU는 0에서 기울기가 바뀝니다. 이렇게 한 직선으로 나타낼 수 없는 관계를 비선형이라고 합니다.">
 <TransferPlot relu />
 </LectureSlide>
 

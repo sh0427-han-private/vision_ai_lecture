@@ -13,14 +13,14 @@ const rows = [
   <figure class="accuracy-waffle">
     <section v-for="row in rows" :key="row.key">
       <h2>{{ row.name }}</h2>
-      <svg viewBox="-1 -1 873 48" role="img" :aria-label="`${row.first}, ${row.last}. 칸 하나는 사진 한 장입니다.`" :data-waffle-row="row.key">
+      <svg viewBox="-1 -1 873 48" role="img" :aria-label="`${row.first}, ${row.last}. 칸 하나는 검사 영역 한 곳입니다.`" :data-waffle-row="row.key">
         <rect v-for="index in total" :key="index" :x="Math.floor((index - 1) / 2) * 17.45" :y="(index - 1) % 2 * 25" width="14" height="20" rx="2"
           :class="{ defective: index > tn, missed: row.key === 'prediction' && index > tn }"
           :data-missed="row.key === 'prediction' && index > tn ? '' : undefined"/>
       </svg>
       <p><span>{{ row.first }}</span><strong>{{ row.last }}</strong></p>
     </section>
-    <figcaption>칸 하나는 사진 한 장입니다. 위아래 그림에서 같은 위치는 같은 사진입니다.</figcaption>
+    <figcaption>칸 하나는 검사 영역 한 곳입니다. 위아래 그림의 같은 칸은 같은 영역입니다.</figcaption>
   </figure>
 </template>
 

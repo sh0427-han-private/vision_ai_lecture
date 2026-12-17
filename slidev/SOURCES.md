@@ -5,12 +5,12 @@
 - P08의 설비와 액적, P14의 A0-17 운송장, P36의 컵·숟가락, P46의 금속 부품과 고리, P56–59의 보충 신발·가림은 직접 그린 교육용 장면입니다. 모델 실행, 실제 제품 결과 또는 성능을 기록한 자료가 아닙니다. 신발의 거리와 가림의 정답은 그림과 함께 만든 수치입니다.
 - P08은 [모의 60 FPS 원본과 공간 해상도 계산](lesson/fps-sampling.js)을 [설비 SVG](components/EquipmentFrame.vue)로 그린 예입니다. 15/60 FPS 시간축은 같은 원본을 골라 짜며, 가상의 액적과 흠집을 실제 공정 촬영이나 판정 데이터로 읽지 않습니다.
 - P01의 강아지 앨범과 P14의 앨범·청소기·화상 회의 장면은 직접 그린 SVG 예시입니다. 기기 화면의 캡처나 실제 모델 결과가 아닙니다. P02의 개념 영역도는 비율을 뜻하지 않습니다. P31의 RGB 배열과 출력은 [합성 입력과 계산 코드](lesson/channel-demo.js)로부터 그립니다.
-- P39/P54의 사과 썸네일은 기존 반점 사진, 정상 사과 합성 이미지, `docs/assets/intro_photos/apple.webp`, `docs/assets/generated/capture_conditions.jpg`의 첫 장면입니다. 사과 ID·정답·프레임은 분할 설명용이며 실제 관측치가 아닙니다.
+- P39의 사과 썸네일은 기존 반점 사진, 정상 사과 합성 이미지, `docs/assets/intro_photos/apple.webp`, `docs/assets/generated/capture_conditions.jpg`의 첫 장면입니다. 사과 ID·정답·프레임은 분할 설명용이며 실제 관측치가 아닙니다.
 - P04: [Central Park in Autumn](https://commons.wikimedia.org/wiki/File:Central_Park_in_Autumn.jpg), Paul Harrison / Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Commons의 1,280×853 미리보기를 같은 크기의 RGB PNG로 변환한 사진입니다. 보관용 원본 해상도가 아닙니다. 제공받은 시연 자료의 PNG를 바이트 그대로 사용합니다(SHA-256: 8473b68d435a26e2b640a107fcf9b9428c39b15ec4524f051c305f05dca54975). 채널 분리·부분 확대·숫자 표시는 교육용 변형이며 사진 및 변형에 같은 라이선스를 적용합니다.
 - 사과 사진 두 장은 본 저장소의 교육용 생성 자산입니다. P03의 타원과 P14/P40의 박스 및 마스크는 직접 그린 설명용 주석입니다. [기존 이미지 기록](../assets/SOURCES.md)
 - P35는 저장소의 사과 사진을 실제 ImageNet 사전학습 SqueezeNet1.1에서 추론했습니다. 가중치 URL, 원본 해시, 전처리 및 출력 층·채널은 [계산 기록](figures/apple-feature-maps.json)에 기록했습니다. [재현 스크립트](scripts/render_feature_maps.py)는 같은 입력에서 [특징 맵과 최종 분류 점수](figures/apple-forward.json)를 함께 검증합니다.
 - P35 따라 보기: [torchvision 0.24.1의 SqueezeNet1.1](https://github.com/pytorch/vision/blob/v0.24.1/torchvision/models/squeezenet.py#L53-L95)과 공식 `IMAGENET1K_V1` 클래스 이름을 사용합니다. 중간 특징 맵은 채널마다 2–99 백분위로 밝기를 조정합니다. 분류부의 후보 지도 세 장은 세 지도 전체의 최댓값을 기준으로 같은 밝기 척도를 쓰며, 위치별 반응은 물체의 경계나 판정 이유를 의미하지 않습니다. 지도 평균은 색으로 변환하기 전의 값으로 구합니다. 표시 점수는 반올림한 모델 출력이며 확률이나 검사 성능이 아닙니다.
-- P20은 가상의 소형 구조, P28~34는 직접 검산하는 작은 행렬, P41~42는 1변수 회귀, P48~51은 교육용 100건입니다. 각 숫자를 만든 전제는 [강의 운영안](../TWO_HOUR_LECTURE_PLAN.md)과 [계산 코드](lesson/calculations.js)에서 확인할 수 있습니다.
+- P20은 가상의 소형 구조, P28~34는 직접 검산하는 작은 행렬, P41~42는 1변수 회귀, P48~51은 웨이퍼의 가상 검사 영역 100곳입니다. P48·P52~54에서 사용하는 웨이퍼 및 픽셀 도식은 교육용으로 직접 그렸고, 실제 설비 이미지나 측정값이 아닙니다. 각 숫자를 만든 전제는 [강의 운영안](../TWO_HOUR_LECTURE_PLAN.md)과 [계산 코드](lesson/calculations.js)에서 확인할 수 있습니다.
 - P36·P43·P44는 기존 HTML 강의와 [같은 사과 CNN 도식](../docs/assets/lesson/cnn_apple_architecture.svg)을 사용합니다.
 - 로컬 글꼴은 [디자인 템플릿의 Pretendard Variable과 STIX Two Math 배포본](https://github.com/sh0427-han/design-template-library/tree/main/templates/html/assets/fonts)을 사용합니다. OFL 라이선스는 `public/redesign-fonts/`에 있습니다.
 
@@ -70,7 +70,7 @@
 | P52 | `iou` | 박스 위치가 얼마나 겹치는지 계산합니다 | [Lin 외, Microsoft COCO, 4절 객체 주석](https://arxiv.org/abs/1405.0312) · [COCO API, computeIoU](https://github.com/cocodataset/cocoapi/blob/master/PythonAPI/pycocotools/cocoeval.py) |
 | P53 | `workflow` | 사진 입력에서 놓친 불량까지 연결합니다 | [MIT 6.S191, Lecture 3 Deep Computer Vision](https://introtodeeplearning.com/#schedule) |
 | P54 | `project-iterate` | 실패 사진을 보고 다음 검사를 설계합니다 | [Geirhos 외, Shortcut learning in deep neural networks](https://www.nature.com/articles/s42256-020-00257-z) · [scikit-learn, Cross-validation iterators for grouped data](https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data) · [scikit-learn, Tuning the decision threshold](https://scikit-learn.org/stable/modules/classification_threshold.html) |
-| P55 | `project-check` | 처음 보는 사과를 검사하는 과정을 설명합니다 | 현행 강의의 설명과 교육용 예시 |
+| P55 | `project-check` | 처음 보는 웨이퍼를 검사하는 과정을 설명합니다 | 현행 강의의 설명과 교육용 예시 |
 
 ### P13 / P47 · 같은 사과의 변화와 배경 단서 실습
 - 기존 투명 PNG `docs/assets/generated/apple_studio_preview.png`를 공통 사과로 재사용. 새 `slidev/components/AppleSurface.vue`는 SVG에서 픽셀 공간 좌표 (184,108,84,84)를 점선 박스와 확대 화면에 공통 적용합니다. 껍질이 벗겨진 찍힘과 빛 반사는 SVG 국소 합성으로 그렸습니다. 두 예 모두 실제 촬영·학습·검사 결과가 아닙니다.
