@@ -29,7 +29,6 @@ const canvas = ref()
 const ink = ref()
 const view = shallowRef(null)
 const failed = ref(false)
-const intro = ref(true)
 let controller
 let loadedPhoto
 let stop
@@ -65,7 +64,7 @@ async function activate(open) {
       onFrame: state => { view.value = state },
       onError: () => { failed.value = true },
     })
-    controller.intro(intro.value)
+    controller.intro(true)
   } catch {
     if (ticket === revision) failed.value = true
   }
@@ -77,7 +76,6 @@ onBeforeUnmount(() => {
   dispose()
 })
 watch(step, value => controller?.moveTo(value), { flush: 'post' })
-watch(intro, value => controller?.intro(value))
 
 function visualKeys(event) {
   if (!event.altKey && !event.ctrlKey && !event.metaKey && step.value === 2) {
@@ -129,26 +127,6 @@ function localTouch(event) {
     </output>
 
     <div class="park-meta">
-      <div v-if="active && !failed && [0, 2, 5].includes(step)" class="park-tools control-row"
-        role="group" aria-label="현재 그림의 선택 조작">
-        <template v-if="step === 0">
-          <button type="button" :aria-pressed="intro" @click="intro = !intro">사진 속 표시</button>
-        </template>
-        <template v-else-if="step === 2">
-          <button type="button" :disabled="!view?.arrayReady" :aria-pressed="view?.photo ?? false" @click="controller?.compare()">사진 ↔ 숫자</button>
-          <button type="button" :disabled="!view?.arrayReady" @click="controller?.fit()">전체 배열</button>
-          <button type="button" :disabled="!view?.arrayReady" aria-label="배열 축소" @click="controller?.zoomStep(1/1.7)">−</button>
-          <button type="button" :disabled="!view?.arrayReady" aria-label="배열 확대" @click="controller?.zoomStep(1.7)">+</button>
-          <button v-for="(channel, index) in 'RGB'" :key="channel" type="button" :disabled="!view?.arrayReady"
-            :aria-label="channel + ' 채널'" :aria-pressed="view?.band === index" @click="controller?.channel(index)">{{ channel }}</button>
-        </template>
-        <template v-else>
-          <button type="button" :disabled="!view?.levelsReady" @click="controller?.blend()">{{ view?.split ? 'RGB 합성' : '채널 펼치기' }}</button>
-          <button v-if="view?.split" type="button" :aria-pressed="view?.tint" @click="controller?.setTint(!view.tint)">채널색</button>
-          <label v-else>밝기 <input type="range" min="0" max="100" :value="view?.brightness ?? 100" :disabled="!view?.levelsReady"
-            @input="controller?.setBrightness(+$event.target.value)"> {{ view?.brightness ?? 100 }}%</label>
-        </template>
-      </div>
       <p class="park-credit"><a href="https://commons.wikimedia.org/wiki/File:Central_Park_in_Autumn.jpg" target="_blank" rel="noopener noreferrer">Central Park in Autumn · Paul Harrison</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · 확대·채널 분리</p>
     </div>
   </section>
@@ -164,12 +142,6 @@ function localTouch(event) {
 .park-wait, .park-still { position: absolute; inset: 0; display: grid; place-content: center; text-align: center }
 .park-still img { width: auto; height: 185px; object-fit: contain; margin: auto }
 .park-meta { display: flex; align-items: center; justify-content: space-between; min-height: 34px; gap: 12px; color: var(--lecture-muted) }
-.park-tools { gap: 6px; flex: none }
-.park-lesson .park-tools button { min-height: 29px; padding: 4px 9px; border-color: var(--lecture-line) }
-.park-lesson .park-tools button[aria-pressed=true] { color: var(--lecture-accent); background: #edf6f3; border-color: #94beb7 }
-.park-tools :is(button,label) { font-size: 13px; letter-spacing: -.15px !important }
-.park-tools label { display: flex; gap: 7px; align-items: center }
-.park-tools input { width: 100px }
 .park-lesson .park-conclusion { position: absolute; top: 50%; left: 71%; right: 1%; transform: translateY(-50%); border-left: 3px solid #b9d6d2; padding-left: 13px; font-size: 18px; line-height: 1.38; font-weight: 690; color: var(--lecture-ink); text-wrap: pretty }
 .park-lesson .park-credit { flex: none; margin-left: auto; font-size: 10px; color: var(--lecture-muted); letter-spacing: normal !important }
 .park-credit a { letter-spacing: normal !important; text-decoration: underline; text-underline-offset: 2px }

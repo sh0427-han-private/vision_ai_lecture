@@ -19,7 +19,7 @@ test('P04 uses native lecture content and six Slidev stages ending at RGB recomb
   assert.match(view, /CC BY-SA 4\.0/)
   assert.doesNotMatch(view, /park-answer|park-flow/)
   assert.match(view, /\bpark-visual\s*\{[^}]*height:\s*324px/)
-  assert.match(view, /park-tools/)
+  assert.doesNotMatch(view, /park-tools|<button\b|<input\b/)
   assert.doesNotMatch(view, /<iframe|srcdoc|<header|<footer|postMessage|innerHTML/)
   assert.equal(existsSync(file('lesson/park-vision.txt')), false)
 })
