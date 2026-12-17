@@ -29,7 +29,23 @@ def verify(page, url, action):
             if i:
                 expect(page).to_have_url(re.compile(rf"#/{n + 1}\?clicks={i}$"))
             if n == 8:
-                expect(article.locator("[data-road-x]:visible")).to_have_count([0, 1, 3][i])
+                if i == 0:
+                    expect(article.locator("[data-ball-frame]")).to_have_count(4)
+                if i == 1:
+                    expect(article.locator("[data-dashcam=sequence]")).to_be_visible()
+                    expect(article.locator("[data-frame-pick]")).to_have_count(3)
+                    expect(article.locator('[data-lamp-span="29"]')).to_be_visible()
+                    assert article.locator(".road-pair canvas").evaluate_all("""els => {
+                      const rgb = (canvas, x, y) => String(canvas.getContext('2d').getImageData(x,y,1,1).data)
+                      return rgb(els[0], 160, 24) === rgb(els[1], 160, 24)
+                        && els[0].toDataURL() !== els[1].toDataURL()
+                    }"""), "the overlay must not recolor the unchanged sky"
+                if i == 2:
+                    expect(article.locator("[data-dashcam=glare]")).to_be_visible()
+                    expect(article.locator('[data-lamp-span="0"]')).to_be_visible()
+            if n == 13:
+                expect(article.locator("[data-controlled-apple] figure")).to_have_count(3)
+                expect(article.locator(".apple-surface[data-crop=roi]")).to_have_count(3)
             if n == 14 and i == 4:
                 expect(article.locator("[data-ocr-text]")).to_contain_text("A0-17")
             if n == 18 and i == 2:
@@ -53,6 +69,9 @@ def verify(page, url, action):
                 expect(article.locator(f'[data-anomaly-step="{i}"]')).to_be_visible()
                 if i == 3:
                     expect(article.locator('figure[data-l2="720"]')).to_have_count(3)
+            if n == 47:
+                expect(article.locator("[data-apple-shortcut] figure[data-apple]")).to_have_count(4)
+                expect(article.locator("[data-apple-shortcut] .wrong")).to_have_count(2)
             if n == 55:
                 expect(article.locator("[data-recap-figure] p:visible")).to_have_count(4 * i)
             if n == 58 and i:
