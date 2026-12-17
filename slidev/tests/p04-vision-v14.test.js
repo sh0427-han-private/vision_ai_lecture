@@ -1,22 +1,31 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 
-const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8')
+const file = path => new URL('../' + path, import.meta.url)
+const read = path => readFileSync(file(path), 'utf8')
 
-test('P04 offers all eight v14 chapters through the original deck route', () => {
+test('P04 uses native lecture content and the eight Slidev stages', () => {
   const block = read('units/A.md').split('lectureNumber: P04')[1].split('lectureNumber: P05')[0]
+  const view = read('components/ParkPixels.vue')
   assert.match(block, /clicks: 7/)
   assert.match(block, /<ParkPixels\s*\/>/)
-  const view = read('components/ParkPixels.vue')
-  assert.match(view, /useSlideContext/)
-  assert.match(view, /<iframe[\s\S]+sandbox="allow-scripts"/)
-  assert.doesNotMatch(view, /allow-same-origin|allow-popups|target="_blank"[^>]*>[^<]*3D/)
-  const frame = read('lesson/park-vision.txt')
-  assert.match(frame, /id="still"[^>]+src="__LECTURE_PARK_PNG__"/)
-  assert.doesNotMatch(frame, /src="data:image\/png;base64/)
-  assert.match(frame, /crop=\{x:852,y:537,n:160\}/)
-  assert.match(frame, /inspectN=40/)
-  assert.match(frame, /event\.source\s*!==\s*parent/)
-  assert.match(view, /event\.source\s*!==\s*frame\.value\?\.contentWindow/)
+  assert.match(view, /useLectureStep\(7\)/)
+  assert.match(view, /<ol[^>]*aria-label="[^"]+"/)
+  assert.match(view, /<canvas/)
+  assert.match(view, /id="park-scene-description"/)
+  assert.doesNotMatch(view, /<iframe|srcdoc|<header|<footer|postMessage|innerHTML/)
+  assert.equal(existsSync(file('lesson/park-vision.txt')), false)
+})
+
+test('P04 scene math preserves the real 160 crop, 40 inspection and five-pixel reading', async () => {
+  const { PARK_CROP, PARK_INSPECTION, PARK_TILE, interpolateParkScale } = await import('../lesson/park-renderer.js')
+  assert.deepEqual(PARK_CROP, { x: 852, y: 537, n: 160 })
+  assert.equal(PARK_INSPECTION, 40)
+  assert.equal(PARK_TILE, 5)
+  assert.equal(interpolateParkScale(2, 32, .5), 8)
+  assert.equal(interpolateParkScale(32, 2, .5), 8)
+  const engine = read('lesson/park-renderer.js')
+  assert.match(engine, /export function createParkRenderer/)
+  assert.doesNotMatch(engine, /querySelector|getElementById|postMessage|<script/)
 })
