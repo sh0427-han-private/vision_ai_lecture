@@ -1,9 +1,10 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { useLectureStep } from '../lesson/useLectureStep.js'
+import { computed, ref, watch } from 'vue'
 import { convolutionInput, correlate, correlationBreakdown, crop, edgeKernel } from '../lesson/calculations.js'
 import { pixelInfluence } from '../lesson/local-window.js'
 
-defineProps({ stage: String, title: String, number: String, concept: String })
+const props = defineProps({ stage: String, title: String, number: String, concept: String })
 
 const stages = { concept: '개념', worked: '풀이', practice: '실습' }
 const position = ref([0, 0])
@@ -51,6 +52,13 @@ function reset() {
 function mathNumber(value) {
   return String(value).replace('-', '−')
 }
+
+if (props.stage === 'practice') {
+  watch(useLectureStep(2), step => {
+    pixelValue.value = step ? 7 : originalPixel
+    select(0, step === 2 ? 1 : 0)
+  }, { immediate: true })
+}
 </script>
 
 <template>
@@ -60,6 +68,8 @@ function mathNumber(value) {
       <h1>{{ title }}</h1>
       <p v-if="stage === 'concept'" class="lead">사과 두 입력에 가중치를 곱해 더했던 계산을, 이번에는 작은 픽셀 창에 적용합니다.</p>
       <p v-else-if="stage === 'worked'" class="lead">입력 창과 커널에서 같은 위치에 있는 값을 곱한 뒤 아홉 결과를 더합니다.</p>
+      <p v-else-if="pixelValue === 7 && selected(0, 1)" class="lead">같은 픽셀의 밝기를 2에서 7로 바꾸자 첫 출력은 −6 그대로이고, 둘째 출력은 12에서 17로 바뀝니다.</p>
+      <p v-else-if="pixelValue === 7 && selected(0, 0)" class="lead">첫 창의 가중치는 이 자리에서 0입니다. 창을 한 칸 옮겨도 그대로일까요?</p>
       <p v-else class="lead">밝기를 2에서 7로 올리기 전에 예측해 보세요. 특징 맵 첫 행에서 어느 값이 달라질까요?</p>
     </header>
 

@@ -1,8 +1,9 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { useLectureChoice } from '../lesson/useLectureStep.js'
+import { computed } from 'vue'
 import { maskedShoe } from '../lesson/representation-examples.js'
 
-const selected = ref(null)
+const selected = useLectureChoice([null, 'masked'])
 const choices = [
   { id: 'category', name: '사람이 붙인 정답으로 학습', use: '새 사진의 종류를 맞히기', evidence: '학습 목표 · 사람이 붙인 ‘운동화’', note: '사람이 붙인 종류가 지도 학습의 정답입니다.' },
   { id: 'similarity', name: '이미 만든 특징으로 검색', use: '기존 사진을 거리순으로 찾기', evidence: '검색만 함 · 가중치를 바꾸지 않음', note: '이미 만든 특징의 거리를 계산할 뿐 가중치를 바꾸지 않습니다.' },
@@ -34,7 +35,7 @@ const result = computed(() => choices.find(choice => choice.id === selected.valu
       </button>
     </div>
     <div class="result-panel" aria-live="polite" :data-learning-answer="result ? (result.id==='masked' ? 'correct' : 'incorrect') : 'initial'">
-      <b v-if="result">{{ result.id==='masked' ? '맞습니다.' : '다른 용도의 정보입니다.' }} {{ result.note }}</b>
+      <b v-if="result">{{ result.id==='masked' ? '정답은 가린 자리의 원본입니다.' : '다른 용도의 정보입니다.' }} {{ result.note }}</b>
       <b v-else>사람이 이름을 붙이지 않았다면, 가린 칸을 맞힐 때 무엇을 정답으로 쓸까요?</b>
     </div>
   </div>

@@ -1,7 +1,11 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { useNav } from '@slidev/client'
+import { useLectureStep } from '../lesson/useLectureStep.js'
+import { computed, ref, watch } from 'vue'
 import { nextWeight, regression, training } from '../lesson/calculations.js'
 
+const step = useLectureStep(1)
+const { next, prev } = useNav()
 const weight = ref(training.initialWeight)
 const steps = ref(0)
 const result = computed(() => regression(weight.value))
@@ -17,6 +21,11 @@ function reset() {
   weight.value = training.initialWeight
   steps.value = 0
 }
+
+watch(step, beat => {
+  reset()
+  if (beat) train()
+}, { immediate: true })
 </script>
 
 <template>
@@ -28,8 +37,8 @@ function reset() {
         <div class="training-input"><span>고정 입력 {{ training.input }}</span><span aria-hidden="true">·</span><span>비교할 정답 {{ training.target }}</span></div>
         <div class="training-equation" aria-live="polite">예측 = {{ format(weight) }} × {{ training.input }} = <strong data-learning="prediction">{{ format(result.predicted) }}</strong></div>
         <div class="control-row">
-          <button class="training-step" type="button" :disabled="steps >= 8" @click="train">학습 1단계</button>
-          <button type="button" @click="reset">초기화</button>
+          <button class="training-step" type="button" :disabled="steps >= 8" @click="step ? train() : next()">학습 1단계</button>
+          <button type="button" @click="step ? prev() : reset()">초기화</button>
           <span>{{ steps }}회 갱신</span>
         </div>
         <p>가중치 W = <b data-learning="weight">{{ format(weight) }}</b></p>

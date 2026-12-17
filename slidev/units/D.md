@@ -39,12 +39,13 @@ layout: lecture
 lectureNumber: P30
 concept: sharing
 title: "픽셀 하나를 바꾸면 어느 출력이 달라질까요?"
+clicks: 2
 ---
 
 <ConvolutionSample number="P30" concept="sharing" stage="practice" title="픽셀 하나를 바꾸면 어느 출력이 달라질까요?" />
 
 <!--
-첫 두 출력 중 무엇이 바뀔지 먼저 묻고 답을 기다립니다. 첫 창을 그대로 둔 채 첫 행 둘째 픽셀의 밝기를 2에서 7로 올립니다. 가중치가 0인 첫 창에서 출력이 −6 그대로인지 확인한 뒤, ‘다음 출력 칸’을 한 번 눌러 둘째 창을 봅니다. 둘째 창에서는 같은 픽셀의 가중치가 1이라 출력이 12에서 17로 바뀝니다. 시간이 남으면 셋째 창에는 그 픽셀이 없다는 점만 짚습니다.
+첫 두 출력 중 무엇이 바뀔지 먼저 묻고 답을 기다립니다. 한 번 넘기면 첫 창의 위치는 그대로이고 첫 행 둘째 픽셀의 밝기가 2에서 7로 바뀝니다. 가중치가 0인 첫 창에서 출력이 −6 그대로인지 확인한 뒤, 다시 넘겨 다음 출력 칸과 둘째 창을 봅니다. 둘째 창에서는 같은 픽셀의 가중치가 1이라 출력이 12에서 17로 바뀝니다. 시간이 남으면 셋째 창에는 그 픽셀이 없다는 점만 짚습니다.
 
 참고
 - Stanford CS231n, Conv Layer 및 Pooling Layer: https://cs231n.github.io/convolutional-networks/
@@ -75,6 +76,7 @@ layout: lecture
 lectureNumber: P32
 concept: stride
 title: "이동 간격을 넓히면 건너뛰는 위치가 생깁니다"
+clicks: 1
 ---
 
 <LectureSlide number="P32" concept="stride" title="이동 간격을 넓히면 건너뛰는 위치가 생깁니다" lead="이동 간격(Stride)을 1에서 2로 바꾼 뒤 출력 칸 수와 강조된 입력 창을 비교하세요." foot="이동 간격이 달라져도 한 창을 계산하는 커널 크기는 같습니다.">
@@ -96,6 +98,7 @@ layout: lecture
 lectureNumber: P33
 concept: padding
 title: "가장자리에 값을 채우면 계산 위치가 늘어납니다"
+clicks: 1
 ---
 
 <LectureSlide number="P33" concept="padding" title="가장자리에 값을 채우면 계산 위치가 늘어납니다" lead="패딩(Padding)을 0과 1로 바꾸고 가장자리에서 새로 계산되는 출력 칸을 골라보세요." foot="이 실습은 가장자리 바깥을 0으로 채우는 방식입니다.">
@@ -158,6 +161,7 @@ layout: lecture
 lectureNumber: P36
 concept: backbone
 title: "특징을 뽑는 부분과 답을 내는 부분을 나눕니다"
+clicks: 3
 ---
 
 <LectureSlide number="P36" concept="backbone" title="특징을 뽑는 부분과 답을 내는 부분을 나눕니다" lead="앞의 224×224 모델은 물체 이름을 골랐습니다. 64×64 검사 모델의 구조를 보고, 다른 과제는 어떤 답을 내는지 비교합니다." foot="출력 이름만 바꿔서는 검사가 되지 않습니다. 어떤 입력으로, 어떤 답을 낼 것인지 과제에 따라 정합니다.">

@@ -22,7 +22,7 @@ const formula = computed(() => `√[(${signed(ranking.value[0].dx)})² + (${sign
     <p class="embedding-note">임베딩은 사진의 특징을 숫자 묶음으로 나타낸 것입니다. 여기서는 숫자 두 개를 직접 정했습니다.</p>
     <div class="shoe-plots">
       <figure v-for="(axes, feature) in featureExamples" :key="feature">
-        <h2>{{ axes.name }}를 기준으로 보면</h2>
+        <h2>{{ axes.name }}을 기준으로 보면</h2>
         <ShoeFeaturePlot query="A" :feature="feature"/>
         <figcaption>가장 가까움 · <strong>{{ rankNeighbors('A', feature)[0].name }}</strong></figcaption>
       </figure>

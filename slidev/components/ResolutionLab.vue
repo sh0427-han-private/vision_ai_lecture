@@ -1,9 +1,10 @@
 <script setup>
+import { useLectureChoice } from '../lesson/useLectureStep.js'
 import { onMounted, ref } from 'vue'
 import { apple } from '../lesson/assets.js'
 
 const sizes = [160, 320, 640]
-const selected = ref(0)
+const selected = useLectureChoice([0, 2])
 const rendered = ref([])
 const failed = ref(false)
 onMounted(async () => {

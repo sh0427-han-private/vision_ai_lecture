@@ -1,8 +1,9 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { useLectureChoice } from '../lesson/useLectureStep.js'
+import { computed } from 'vue'
 import { parcelOutput, parcelText } from '../lesson/video-ocr.js'
 
-const mode = ref('box')
+const mode = useLectureChoice(['box', 'read'], 3)
 const output = computed(() => parcelOutput(mode.value))
 </script>
 

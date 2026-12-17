@@ -7,7 +7,6 @@ const props = defineProps({ mode: { type: String, default: 'interactive' } })
 const selected = selectPoint()
 const threshold = ref(selected.value)
 const showMetrics = ref(false)
-const details = ref(null)
 const metrics = computed(() => props.mode === 'accuracy'
   ? evaluate(1)
   : operatingPoints.find(point => point.value === threshold.value))
@@ -15,7 +14,6 @@ const metrics = computed(() => props.mode === 'accuracy'
 function reset() {
   threshold.value = selected.value
   showMetrics.value = false
-  details.value.open = false
 }
 
 const percent = value => value === null ? '정의 불가' : `${(100 * value).toFixed(1)}%`
@@ -90,10 +88,7 @@ const metricY = value => 138 - value * 115
               <tr><th scope="row">실제 정상 · 80건</th><td class="score-false"><strong data-score="fp">{{ metrics.fp }}</strong>잘못 알린 정상</td><td><strong data-score="tn">{{ metrics.tn }}</strong>정상으로 통과</td></tr>
             </tbody>
           </table>
-          <details ref="details" class="score-details">
-            <summary>정밀도와 재현율 미리 보기</summary>
-            <p>정밀도 {{ percent(metrics.precision) }} · 재현율 {{ percent(metrics.recall) }}</p>
-          </details>
+          <p class="score-details">정밀도 {{ percent(metrics.precision) }} · 재현율 {{ percent(metrics.recall) }}</p>
         </section>
       </div>
     </template>
@@ -152,7 +147,7 @@ const metricY = value => 138 - value * 115
 .capacity-table tr > :last-child { width: 49%; text-align: left; }
 .capacity-table tr[data-selected='true'] { color: var(--lecture-accent); background: #e5f4ed; font-weight: 720; }
 .threshold-table :is(th, td) { text-align: center; }
-.score-lab .score-details[open] > p { margin-top: 7px; }
+.score-lab .score-details { margin-top: 7px; }
 .score-figure-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px; }
 .score-figure-header button { border: 1px solid #7c9dc1; border-radius: 5px; padding: 2px 7px; font-size: 12px; }
 .score-figure-header button[aria-pressed='true'] { background: #e6effa; color: #15599c; }

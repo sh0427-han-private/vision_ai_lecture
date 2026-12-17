@@ -1,12 +1,14 @@
 <script setup>
-import { ref } from 'vue'
+import { useLectureStep } from '../lesson/useLectureStep.js'
+import { computed } from 'vue'
 import { maskedShoe } from '../lesson/representation-examples.js'
 
-const revealed = ref(false)
+const step = useLectureStep(1)
+const revealed = computed(() => step.value === 1)
 </script>
 
 <template>
-  <div class="lecture-interaction patch-demo" @keydown.escape.stop.prevent="$event.target.blur()" @keydown.space.stop @touchstart.stop @touchend.stop>
+  <div class="patch-demo">
     <div class="patch-workflow">
       <figure class="patch-input">
         <h2>① 입력 · 일부를 가린 그림</h2>
@@ -36,8 +38,7 @@ const revealed = ref(false)
       </figure>
     </div>
     <div class="control-row patch-control">
-      <button type="button" data-patch-toggle :aria-pressed="revealed" @click="revealed=!revealed">{{ revealed ? '원래 픽셀 숨기기' : '원래 픽셀 보기' }}</button>
-      <p aria-live="polite">{{ revealed ? '끈의 개수와 방향이 다릅니다. 학습은 예측과 원래 픽셀의 차이를 줄이는 일입니다.' : '예측 그림과 원래 픽셀은 같을까요? 정답을 열어 보세요.' }}</p>
+      <p aria-live="polite">{{ revealed ? '끈의 개수와 방향이 다릅니다. 학습은 예측과 원래 픽셀의 차이를 줄이는 일입니다.' : '예측 그림과 원래 픽셀은 같을까요?' }}</p>
     </div>
   </div>
 </template>
@@ -55,6 +56,5 @@ const revealed = ref(false)
 .target-crop[data-target-revealed='false'] { border-style:dashed; }
 .patch-crop .learn-shoe { width:100%; height:100%; }
 .patch-crop span { color:#346756; font-size:40px; font-weight:730; }
-.patch-control button { min-width:130px; }
 .patch-control p { color:var(--lecture-muted); font-size:15px; }
 </style>

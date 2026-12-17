@@ -1,12 +1,18 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { useLectureChoice, useLectureStep } from '../lesson/useLectureStep.js'
+import { computed, ref, watch } from 'vue'
 import { gateExercise, xorPlot } from '../lesson/calculations.js'
 import ApplePack from './ApplePack.vue'
 
 const props = defineProps({ kind: { type: String, required: true }, interactive: Boolean })
 const xor = props.kind === 'xor'
 const controls = ref({})
-const nonlinear = ref(false)
+const nonlinear = useLectureChoice([false, true])
+if (props.interactive && !xor) {
+  watch(useLectureStep(1), step => {
+    controls.value = step ? { weight: 1.2 } : {}
+  }, { immediate: true })
+}
 const gate = computed(() => gateExercise(props.kind, { ...controls.value, nonlinear: nonlinear.value }))
 const correct = computed(() => gate.value.rows.filter(row => row.prediction === row.target).length)
 const signed = (value, decimals) => value.toFixed(decimals).replace('-', '−')
@@ -77,11 +83,10 @@ const plot = computed(() => {
       </div>
       <div v-if="interactive && xor" class="condition">
         <strong aria-live="polite">{{ nonlinear ? '서로 다른 색만 포장' : '빨간 사과 두 개도 포장됨' }}</strong>
-        <details @touchstart.stop @touchend.stop>
-          <summary>계산식 보기</summary>
+        <div class="gate-formula">
           <span>s = x₁ + x₂ − 1, d = x₁ − x₂</span>
           <span>z = d + 1.5 − 2{{ nonlinear ? '|s|' : 's' }}<template v-if="nonlinear"> · |s| = ReLU(s) + ReLU(−s)</template></span>
-        </details>
+        </div>
       </div>
     </div>
     <figure>
@@ -131,13 +136,12 @@ const plot = computed(() => {
 .gate-controls, .gate-controls label { gap: 6px; }
 .gate-controls strong { margin-left: auto; font-size: 16px; }
 .gate-controls input { width: 85px; }
-.gate-controls button, summary { cursor: pointer; }
+.gate-controls button { cursor: pointer; }
 .gate-plot { text-anchor: middle; font-size: 16px; }
 .gate-target { font-size: 18px; font-weight: 750; }
 .gate-lab figure { text-align: center; }
 .gate-lab figcaption { font-size: 15px; }
 .condition { display: flex; justify-content: space-between; margin-top: 9px; font-size: 15px; }
-details { text-align: right; }
-summary { color: var(--lecture-blue); display: list-item; }
-details span { display: block; }
+.gate-formula { text-align: right; }
+.gate-formula span { display: block; }
 </style>

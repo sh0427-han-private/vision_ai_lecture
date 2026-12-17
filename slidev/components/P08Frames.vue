@@ -1,8 +1,10 @@
 <script setup>
-import { onBeforeUnmount, ref } from 'vue'
+import { useLectureStep } from '../lesson/useLectureStep.js'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { ballFrames, frameTime } from '../lesson/ball-frames.js'
 
-const road = ref(false)
+const step = useLectureStep(2)
+const road = computed(() => step.value > 0)
 const frameIndex = ref(0)
 const playing = ref(false)
 let timer
@@ -12,11 +14,10 @@ function stopPlayback() {
   playing.value = false
 }
 
-function switchScene() {
+watch(road, () => {
   stopPlayback()
-  road.value = !road.value
   frameIndex.value = 0
-}
+})
 
 function play() {
   if (playing.value) return
@@ -41,9 +42,8 @@ onBeforeUnmount(stopPlayback)
     <div class="control-row sequence-label" @keydown.space.stop @keydown.esc.stop.prevent="$event.target.blur()" @touchstart.stop @touchend.stop>
       <strong>{{ road ? '한 장으로 이동 방향을 알 수 있을까요?' : '같은 카메라' }}</strong>
       <span v-if="!road">0.25초마다 한 장</span>
-      <button type="button" @click="switchScene">{{ road ? '공 장면 보기' : '도로 장면 보기' }}</button>
     </div>
-    <RoadFrames v-if="road" />
+    <RoadFrames v-if="road" :expanded="step === 2" />
     <template v-else>
       <ol class="ball-filmstrip" aria-label="시간순으로 늘어놓은 프레임 네 장">
         <li v-for="frame in ballFrames" :key="frame.number" :data-ball-frame="frame.number" :data-frame-ms="frame.ms">
@@ -77,7 +77,6 @@ onBeforeUnmount(stopPlayback)
 <style scoped>
 .video-frames-lesson { display: grid; gap: 12px; }
 .sequence-label { display: flex; align-items: center; gap: 11px; color: var(--lecture-muted); font-size: 15px; }
-.sequence-label button { margin-left: auto; }
 .sequence-label strong { color: var(--lecture-accent); font-size: 18px; }
 .ball-filmstrip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 23px; list-style: none; margin: 0; padding: 0; }
 .ball-filmstrip li { position: relative; min-width: 0; margin: 0; }

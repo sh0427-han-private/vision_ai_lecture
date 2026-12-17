@@ -1,10 +1,11 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { useLectureChoice } from '../lesson/useLectureStep.js'
+import { computed, ref, watch } from 'vue'
 import { addPadding, convolutionInput, correlate, crop, edgeKernel, maxPool, paddingInput, poolInput, sumKernel } from '../lesson/calculations.js'
 
 const props = defineProps({ mode: { type: String, default: 'kernel' } })
 const isPool = props.mode === 'pool'
-const choice = ref(props.mode === 'padding' ? 0 : 1)
+const choice = useLectureChoice(props.mode === 'padding' ? [0, 1] : [1, 2])
 const position = ref([0, 0])
 const stride = computed(() => isPool ? 2 : props.mode === 'stride' ? choice.value : 1)
 const weights = props.mode === 'padding' ? sumKernel : edgeKernel
@@ -33,6 +34,8 @@ function change(value) {
   choice.value = value
   select(0, 0)
 }
+
+watch(choice, () => select(0, 0), { flush: 'sync' })
 </script>
 
 <template>
