@@ -2,7 +2,8 @@
 
 슬라이드별 참고 원문과 그림 출처입니다. 각 원문은 해당 개념과 계산을 확인하는 데 사용했습니다.
 
-- P08의 공과 횡단보도 연속 사진, P14의 A0-17 운송장, P36의 컵·숟가락, P46의 금속 부품과 고리, P56–59의 보충 신발·가림은 직접 그린 교육용 장면입니다. 모델 실행, 실제 제품 결과 또는 성능을 기록한 자료가 아닙니다. 신발의 거리와 가림의 정답은 그림과 함께 만든 수치입니다.
+- P08의 공과 전방 카메라 교육용 영상, P14의 A0-17 운송장, P36의 컵·숟가락, P46의 금속 부품과 고리, P56–59의 보충 신발·가림은 직접 그린 교육용 장면입니다. 모델 실행, 실제 제품 결과 또는 성능을 기록한 자료가 아닙니다. 신발의 거리와 가림의 정답은 그림과 함께 만든 수치입니다.
+- P08 도로 영상은 [자체 합성 프레임과 픽셀 계산 코드](lesson/dashcam.js)에서 그립니다. 밝기·색 기준으로 차선·후미등 후보를 표시하는 설명용 규칙이며, 테슬라 영상·제품 UI·알고리즘이 아닙니다.
 - P01의 강아지 앨범과 P14의 앨범·청소기·화상 회의 장면은 직접 그린 SVG 예시입니다. 기기 화면의 캡처나 실제 모델 결과가 아닙니다. P02의 개념 영역도는 비율을 뜻하지 않습니다. P31의 RGB 배열과 출력은 [합성 입력과 계산 코드](lesson/channel-demo.js)로부터 그립니다.
 - P39/P54의 사과 썸네일은 기존 반점 사진, 정상 사과 합성 이미지, `docs/assets/intro_photos/apple.webp`, `docs/assets/generated/capture_conditions.jpg`의 첫 장면입니다. 사과 ID·정답·프레임은 분할 설명용이며 실제 관측치가 아닙니다.
 - P04: [Central Park in Autumn](https://commons.wikimedia.org/wiki/File:Central_Park_in_Autumn.jpg), Paul Harrison / Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Commons의 1,280×853 미리보기를 같은 크기의 RGB PNG로 변환한 사진입니다. 보관용 원본 해상도가 아닙니다. 제공받은 시연 자료의 PNG를 바이트 그대로 사용합니다(SHA-256: 8473b68d435a26e2b640a107fcf9b9428c39b15ec4524f051c305f05dca54975). 채널 분리·부분 확대·숫자 표시는 교육용 변형이며 사진 및 변형에 같은 라이선스를 적용합니다.
@@ -70,3 +71,8 @@
 | P53 | `workflow` | 사진 입력에서 놓친 불량까지 연결합니다 | [MIT 6.S191, Lecture 3 Deep Computer Vision](https://introtodeeplearning.com/#schedule) |
 | P54 | `project-iterate` | 실패 사진을 보고 다음 검사를 설계합니다 | [Geirhos 외, Shortcut learning in deep neural networks](https://www.nature.com/articles/s42256-020-00257-z) · [scikit-learn, Cross-validation iterators for grouped data](https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data) · [scikit-learn, Tuning the decision threshold](https://scikit-learn.org/stable/modules/classification_threshold.html) |
 | P55 | `project-check` | 처음 보는 사과를 검사하는 과정을 설명합니다 | 현행 강의의 설명과 교육용 예시 |
+
+### P13 / P47 · 같은 사과의 변화와 배경 단서 실습
+- 기존 투명 PNG `docs/assets/generated/apple_studio_preview.png`를 공통 사과로 재사용. 새 `slidev/components/AppleSurface.vue`는 SVG에서 픽셀 공간 좌표 (184,108,84,84)를 점선 박스와 확대 화면에 공통 적용합니다. 껍질이 벗겨진 찍힘과 빛 반사는 SVG 국소 합성으로 그렸습니다. 두 예 모두 실제 촬영·학습·검사 결과가 아닙니다.
+- P13 개념 참고: Stanford CS231n, Image Classification, 조명 변화와 클래스 내 변화: https://cs231n.github.io/classification/#image-classification
+- P47 개념 참고: Geirhos 외, Shortcut Learning in Deep Neural Networks: https://arxiv.org/abs/2004.07780 . 학습/새 사진의 사과와 손상 레이어는 그대로 두고 배경만 바꾸며, 가상의 '파랑=정상 / 초록=불량' 규칙으로 설명합니다.

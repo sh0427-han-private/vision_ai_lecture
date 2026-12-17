@@ -5,16 +5,16 @@ import { anomalyCutoffs, anomalyResults } from '../lesson/anomaly-demo.js'
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
 
-test('P08 starts on the ball and advances through the road sequence without a timer', () => {
+test('P08 starts on the ball and advances through frame processing and glare without a timer', () => {
   const host = read('components/P08Frames.vue')
   assert.match(host, /const step = useLectureStep\(2\)/)
   assert.match(host, /step\.value > 0/)
-  assert.match(host, /:expanded="step === 2"/)
+  assert.match(host, /:glare="step === 2"/)
   assert.match(host, /<RoadFrames v-if="road"/)
   assert.ok(host.includes('prefers-reduced-motion: reduce'))
   const scene = read('components/RoadFrames.vue')
-  assert.match(scene, /defineProps\(\{ expanded: Boolean \}\)/)
-  assert.match(scene, /v-if="index === 0 \|\| expanded"/)
+  assert.match(scene, /defineProps\(\{ glare: Boolean \}\)/)
+  assert.match(scene, /const current = computed\(\(\) => props.glare \? washed : frames\[selectedFrame.value\]\)/)
   assert.doesNotMatch(scene, /setInterval|setTimeout|requestAnimationFrame/)
   assert.match(scene, /FSD \(Supervised\)/)
   assert.match(scene, /운전자.*감독/)
@@ -41,7 +41,7 @@ test('P46 separates predictions from labels, including alternative text, and has
 test('P08 and P46 have consistent screen and presenter handoffs', () => {
   const guide = read('SPEAKER_RUN_SHEET.md')
   for (const [id, file, pattern] of [
-    ['P08', 'A', /느리게 재생.*도로 장면.*연속 사진/],
+    ['P08', 'A', /느리게 재생.*도로 영상.*후미등.*역광/],
     ['P46', 'F', /30.*53.*55.*정답 보기.*L2 거리.*720.*데이터별 방법/],
   ]) {
     const note = read('units/' + file + '.md').split('lectureNumber: ' + id)[1].split('lectureNumber:')[0].replaceAll('\n', ' ')
