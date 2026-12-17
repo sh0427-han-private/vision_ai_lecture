@@ -206,6 +206,7 @@ html,body { font-size: 14px }
 #subtitle { display: block !important; min-height: 0 !important; font-size: 14px }
 .readout { bottom: 8px !important; font-size: 13px }
 #whole,#crop-tools { bottom: 30px !important; font-size: 12px; flex-direction: row !important; align-items: center !important }
+body[data-scene="2"] #whole { bottom: 8px !important }
 #whole #whole-note { width: auto; order: initial; font-size: 12px }
 #whole button, #crop-tools button { font-size: 13px }
 #flow-content { top: 72px !important; padding: 8px 12px 4px }
