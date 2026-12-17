@@ -29,20 +29,17 @@ def verify(page, url, action):
             if i:
                 expect(page).to_have_url(re.compile(rf"#/{n + 1}\?clicks={i}$"))
             if n == 8:
+                expect(article.locator(f'[data-equipment-fps="{i}"]')).to_be_visible()
                 if i == 0:
-                    expect(article.locator("[data-ball-frame]")).to_have_count(4)
+                    expect(article.locator("[data-teaching-frame]")).to_have_count(4)
                 if i == 1:
-                    expect(article.locator("[data-dashcam=sequence]")).to_be_visible()
-                    expect(article.locator("[data-frame-pick]")).to_have_count(3)
-                    expect(article.locator('[data-lamp-span="29"]')).to_be_visible()
-                    assert article.locator(".road-pair canvas").evaluate_all("""els => {
-                      const rgb = (canvas, x, y) => String(canvas.getContext('2d').getImageData(x,y,1,1).data)
-                      return rgb(els[0], 160, 24) === rgb(els[1], 160, 24)
-                        && els[0].toDataURL() !== els[1].toDataURL()
-                    }"""), "the overlay must not recolor the unchanged sky"
+                    for rate, shots, drops in [(15, 3, 0), (30, 6, 1)]:
+                        row = article.locator(f'[data-capture-rate="{rate}"]')
+                        expect(row.locator("[data-captured=true]")).to_have_count(shots)
+                        expect(row.locator("[data-sampled-drop=true]")).to_have_count(drops)
                 if i == 2:
-                    expect(article.locator("[data-dashcam=glare]")).to_be_visible()
-                    expect(article.locator('[data-lamp-span="0"]')).to_be_visible()
+                    expect(article.locator("[data-spatial-sampling]")).to_be_visible()
+                    expect(article.locator("[data-temporal-sampling]")).to_be_visible()
             if n == 13:
                 expect(article.locator("[data-controlled-apple] figure")).to_have_count(3)
                 expect(article.locator(".apple-surface[data-crop=roi]")).to_have_count(3)
