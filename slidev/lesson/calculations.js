@@ -95,6 +95,13 @@ export function luma(red, green, blue) {
   return Math.round(0.299 * red + 0.587 * green + 0.114 * blue)
 }
 
+// Choose the higher contrast on an unchanged neutral sRGB cell.
+export function grayCellInk(gray) {
+  const channel = gray / 255
+  const luminance = channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4
+  return (luminance + .05) / .05 >= 1.05 / (luminance + .05) ? '#000' : '#fff'
+}
+
 export function adjustBrightness(value, multiplier) {
   return Math.min(255, Math.round(value * multiplier))
 }

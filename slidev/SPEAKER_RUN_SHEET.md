@@ -71,7 +71,7 @@
 | [P37](https://sh0427-han-private.github.io/vision_ai_lecture/slidev/#/38) | 오른쪽은 왼쪽 사진의 밝기만 바꾼 예이지 새로 찍은 사진이 아닙니다. 웨이퍼 흠집도 조명마다 달라 보이니, 실제 촬영 조건마다 정상과 불량을 함께 모읍니다. |
 | [P38](https://sh0427-han-private.github.io/vision_ai_lecture/slidev/#/39) | 학습으로 가중치를 맞추고, 검증에서 모델과 알림 기준을 고릅니다. 둘 다 고정한 뒤 보지 않은 시험 그룹을 엽니다. 시험 성적을 보고 기준을 고쳤다면 별도의 시험이 필요합니다. |
 | [P39](https://sh0427-han-private.github.io/vision_ai_lecture/slidev/#/40) | C1이 학습, 같은 사과의 C2가 테스트입니다. 한 번 넘기면 그렇게 겹친 사과가 4개에서 0개로 줄어듭니다. 같은 웨이퍼는 영상이 달라도 묶고, 새 로트에서 쓸 경우엔 로트를 통째로 따로 둡니다. |
-| [P40](https://sh0427-han-private.github.io/vision_ai_lecture/slidev/#/41) | 연속 프레임은 같은 대상을 다시 찍은 것이고, 오른쪽 확대본은 원본 사진을 바꿔 만든 것입니다. 먼저 묶음을 나누고 학습 사진만 증강하며, 흠집 박스도 같은 위치에 맞춰 옮깁니다. |
+| [P40](https://sh0427-han-private.github.io/vision_ai_lecture/slidev/#/41) | P39의 그림은 같은 개체를 반복 촬영하는 경우를 설명하기 위한 합성 예시입니다. 이 장의 오른쪽 확대본은 한 원본을 잘라 확대해 만든 것입니다. 먼저 묶음을 나누고 학습 사진만 증강하며, 흠집 박스도 같은 위치에 맞춰 옮깁니다. |
 | [P41](https://sh0427-han-private.github.io/vision_ai_lecture/slidev/#/42) | 입력 2와 정답 4를 그대로 두고 예측 1을 비교해 보죠. 한 번 넘기면 바뀌는 것은 W뿐입니다. W가 0.5에서 1.7로 바뀌어 예측이 3.4가 됩니다. |
 | [P42](https://sh0427-han-private.github.io/vision_ai_lecture/slidev/#/43) | 예측은 1에서 3.4로 정답 4에 가까워집니다. 오차의 크기 3과 0.6을 각각 정사각형의 한 변으로 보면, 넓이인 이 예의 제곱 손실은 9에서 0.36으로 줄었습니다. |
 | [P43](https://sh0427-han-private.github.io/vision_ai_lecture/slidev/#/44) | 숫자 예제와 같은 순서입니다. 사진으로 점수를 내고, 정답과 비교해 손실을 구하고, 그 손실을 줄이는 방향으로 초록색 세 층의 가중치를 바꿉니다. |
