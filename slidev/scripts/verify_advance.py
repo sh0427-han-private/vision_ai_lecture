@@ -53,6 +53,9 @@ def verify(page, url, action):
             if n == 30:
                 expect(article.locator("input")).to_have_value(["2", "7", "7"][i])
                 expect(article.locator(f'[data-response-change="{[0, 0, 5][i]}"]')).to_be_visible()
+            if n == 34 and i == 1:
+                expect(article.locator("[data-cnn-mode=representative]")).to_be_visible()
+                expect(article.get_by_role("button", name="CNN 전체 보기")).to_be_enabled()
             if n == 35:
                 expect(article.locator(f'[data-step="{i}"]')).to_be_visible()
             if n == 36:
