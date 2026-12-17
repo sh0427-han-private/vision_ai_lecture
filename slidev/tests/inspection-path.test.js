@@ -18,7 +18,7 @@ test('P01 begins in the photo album and P03 reveals a human annotation before th
 })
 
 test('P04 reads exactly the supplied PNG, not a reduced apple or an external asset', () => {
-  assert.match(unit('A', 'P04'), /clicks: 2/)
+  assert.match(unit('A', 'P04'), /clicks: 7/)
   assert.match(unit('A', 'P04'), /<ParkPixels/)
   const buffer = readFileSync(new URL('../figures/park-1280.png', import.meta.url))
   assert.deepEqual([buffer.readUInt32BE(16), buffer.readUInt32BE(20)], [1280, 853])
