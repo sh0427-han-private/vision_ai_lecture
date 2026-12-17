@@ -5,11 +5,16 @@ import { useLectureStep } from '../lesson/useLectureStep.js'
 import { createParkRenderer } from '../lesson/park-renderer.js'
 import photoUrl from '../figures/park-1280.png?url'
 
-const step = useLectureStep(7)
+const step = useLectureStep(5)
 const { $page, $renderContext } = useSlideContext()
-const { currentSlideNo, isPrintMode } = useNav()
+const { currentSlideNo, isPrintMode, queryClicks } = useNav()
 const showStatic = computed(() => !['slide', 'presenter'].includes($renderContext.value) || isPrintMode.value)
 const active = computed(() => !showStatic.value && currentSlideNo.value === $page.value)
+// Clamp the route as well as the picture. Otherwise Back from an old
+// clicks=6 or 7 URL first counts down through a now-invisible scene.
+watch([active, queryClicks], ([shown, click]) => {
+  if (shown && click > 5) queryClicks.value = 5
+}, { immediate: true })
 const sceneDescriptions = [
   '공원 사진의 장면, 사람과 자전거, 행동과 앞뒤',
   '달리는 사람을 중심으로 원본 160×160 영역 확대',
@@ -17,21 +22,7 @@ const sceneDescriptions = [
   '같은 픽셀에 담긴 R·G·B의 세 값',
   '동일한 픽셀 위치를 보여주는 빨강·초록·파랑 채널',
   '같은 픽셀의 RGB를 합친 원본 160×160 색',
-  '공원 사진에서 분류와 물체 탐지',
-  '공원 사진의 RGB와 모델의 입력과 출력',
 ]
-const flow = {
-  infer: [
-    ['입력', '새 공원 사진을 RGB 숫자로 읽습니다.'],
-    ['모델', '학습한 가중치로 색과 모양의 패턴을 찾습니다. 추론 중에는 가중치를 바꾸지 않습니다.'],
-    ['출력', '사람과 자전거의 이름과 위치를 예측합니다.'],
-  ],
-  train: [
-    ['사진과 정답', '여러 사진의 물체에 이름과 위치를 붙입니다.'],
-    ['학습', '예측과 정답의 차이가 줄도록 가중치를 조정합니다.'],
-    ['학습된 가중치', '배운 가중치를 저장해 새 사진에 그대로 적용합니다.'],
-  ],
-}
 const host = ref()
 const paper = ref()
 const canvas = ref()
@@ -39,8 +30,6 @@ const ink = ref()
 const view = shallowRef(null)
 const failed = ref(false)
 const intro = ref(true)
-const task = ref('detect')
-const flowType = ref('infer')
 let controller
 let loadedPhoto
 let stop
@@ -77,7 +66,6 @@ async function activate(open) {
       onError: () => { failed.value = true },
     })
     controller.intro(intro.value)
-    controller.task(task.value)
   } catch {
     if (ticket === revision) failed.value = true
   }
@@ -90,7 +78,6 @@ onBeforeUnmount(() => {
 })
 watch(step, value => controller?.moveTo(value), { flush: 'post' })
 watch(intro, value => controller?.intro(value))
-watch(task, value => controller?.task(value))
 
 function visualKeys(event) {
   if (!event.altKey && !event.ctrlKey && !event.metaKey && step.value === 2) {
@@ -130,30 +117,10 @@ function localTouch(event) {
         <img :src="photoUrl" width="1280" height="853" alt="가을 공원에서 달리는 사람과 자전거를 타는 사람">
         <figcaption>{{ failed ? '사진의 RGB 숫자를 읽지 못했습니다.' : '장면 → 원본 160×160 → 픽셀의 RGB 값 → 채널 분리·합성' }}</figcaption>
       </figure>
-
-      <aside v-if="active && step === 6 && view && !failed" class="park-answer result-panel"
-        :style="{ opacity: view.resultOpacity }" :inert="view.resultOpacity < .8" aria-label="분류와 탐지 비교">
-        <div class="control-row">
-          <button type="button" :aria-pressed="task === 'class'" @click="task = 'class'">분류</button>
-          <button type="button" :aria-pressed="task === 'detect'" @click="task = 'detect'">탐지</button>
-        </div>
-        <strong>{{ task === 'class' ? '사진 전체는 어떤 장면? → 공원' : '무엇이 어디에 있나요? → 사람·자전거와 위치' }}</strong>
-        <small>설명용 예시</small>
-      </aside>
-
-      <div v-if="active && step === 7 && view && !failed" class="park-flow" :style="{ opacity: view.flowOpacity }"
-        :inert="view.flowOpacity < .8" aria-label="학습과 추론 비교">
-        <div class="control-row">
-          <button type="button" :aria-pressed="flowType === 'infer'" @click="flowType = 'infer'">추론 · 새 사진</button>
-          <button type="button" :aria-pressed="flowType === 'train'" @click="flowType = 'train'">학습 · 정답 있는 예시</button>
-        </div>
-        <ol class="concept-cards">
-          <li v-for="([name, description], index) in flow[flowType]" :key="index" class="concept-card">
-            <b>{{ name }}</b><p>{{ description }}</p>
-          </li>
-        </ol>
-        <small>{{ flowType === 'infer' ? '설명용 예시 · 실제 추론 아님' : '설명용 예시 · 실제 학습 아님' }}</small>
-      </div>
+      <p v-if="step === 5 && (showStatic || failed || (view?.levelsReady && !view.split))" class="park-conclusion">
+        사람은 장면을 바로 알아보지만, 모델이 처음 받는 건 픽셀 숫자예요.
+        숫자에서 의미 있는 단서를 찾아야 합니다.
+      </p>
     </div>
 
     <output v-if="step >= 3 && step <= 5 && view" id="park-selected-rgb" class="sr-only">
@@ -196,22 +163,15 @@ function localTouch(event) {
 .park-array .park-input.drag { cursor: grabbing }
 .park-wait, .park-still { position: absolute; inset: 0; display: grid; place-content: center; text-align: center }
 .park-still img { width: auto; height: 185px; object-fit: contain; margin: auto }
-.park-answer, .park-flow { position: absolute; left: 51%; right: 0; top: 50%; transform: translateY(-50%); display: grid; gap: 7px }
-.park-answer { padding: 13px }
-.park-answer strong { font-size: 17px }
-.park-answer small, .park-flow small { color: var(--lecture-muted); font-size: 13px; line-height: 1.3 }
-.park-flow .concept-cards { --columns: 1; list-style: none; padding: 0; margin: 0; gap: 4px }
-.park-flow .concept-card { margin: 0; display: grid; grid-template-columns: 92px 1fr; align-items: center; padding: 5px 8px; font-size: 13px }
-.park-flow .concept-card b { color: var(--lecture-accent) }
-.park-flow .concept-card p { margin: 0 !important; font-size: 13px; letter-spacing: -.3px !important }
 .park-meta { display: flex; align-items: center; justify-content: space-between; min-height: 34px; gap: 12px; color: var(--lecture-muted) }
-.park-tools, .park-answer .control-row, .park-flow .control-row { gap: 6px }
+.park-tools { gap: 6px; flex: none }
 .park-lesson .park-tools button { min-height: 29px; padding: 4px 9px; border-color: var(--lecture-line) }
 .park-lesson .park-tools button[aria-pressed=true] { color: var(--lecture-accent); background: #edf6f3; border-color: #94beb7 }
-.park-tools :is(button,label), .park-answer button, .park-flow button { font-size: 13px; letter-spacing: -.15px !important }
+.park-tools :is(button,label) { font-size: 13px; letter-spacing: -.15px !important }
 .park-tools label { display: flex; gap: 7px; align-items: center }
 .park-tools input { width: 100px }
-.park-lesson .park-credit { margin-left: auto; font-size: 10px; color: var(--lecture-muted); letter-spacing: normal !important }
+.park-lesson .park-conclusion { position: absolute; top: 50%; left: 71%; right: 1%; transform: translateY(-50%); border-left: 3px solid #b9d6d2; padding-left: 13px; font-size: 18px; line-height: 1.38; font-weight: 690; color: var(--lecture-ink); text-wrap: pretty }
+.park-lesson .park-credit { flex: none; margin-left: auto; font-size: 10px; color: var(--lecture-muted); letter-spacing: normal !important }
 .park-credit a { letter-spacing: normal !important; text-decoration: underline; text-underline-offset: 2px }
 @media print {
   .park-lesson { display: block }

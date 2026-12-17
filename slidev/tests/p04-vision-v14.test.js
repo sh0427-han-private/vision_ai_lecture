@@ -5,19 +5,19 @@ import { existsSync, readFileSync } from 'node:fs'
 const file = path => new URL('../' + path, import.meta.url)
 const read = path => readFileSync(file(path), 'utf8')
 
-test('P04 uses native lecture content and the eight Slidev stages', () => {
+test('P04 uses native lecture content and six Slidev stages ending at RGB recombination', () => {
   const block = read('units/A.md').split('lectureNumber: P04')[1].split('lectureNumber: P05')[0]
   const view = read('components/ParkPixels.vue')
-  assert.match(block, /clicks: 7/)
+  assert.match(block, /clicks: 5/)
   assert.match(block, /<ParkPixels\s*\/>/)
-  assert.match(view, /useLectureStep\(7\)/)
+  assert.match(view, /useLectureStep\(5\)/)
   assert.doesNotMatch(view, /park-steps|park-explanation|park-scene-description|arrayNote/)
   assert.match(view, /<canvas/)
   const shell = block.match(/<LectureSlide\b[^>]*>/)?.[0] ?? ''
   assert.doesNotMatch(shell, /\b(?:lead|foot)=/)
   assert.match(view, /Central Park in Autumn · Paul Harrison/)
   assert.match(view, /CC BY-SA 4\.0/)
-  assert.match(view, /설명용 예시 · 실제 추론 아님/)
+  assert.doesNotMatch(view, /park-answer|park-flow/)
   assert.match(view, /\bpark-visual\s*\{[^}]*height:\s*324px/)
   assert.match(view, /park-tools/)
   assert.doesNotMatch(view, /<iframe|srcdoc|<header|<footer|postMessage|innerHTML/)
