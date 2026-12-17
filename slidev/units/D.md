@@ -120,17 +120,16 @@ layout: lecture
 lectureNumber: P34
 concept: pool
 title: "최대 풀링은 영역에서 가장 큰 값을 남깁니다"
-clicks: 1
 ---
 
-<LectureSlide number="P34" concept="pool" title="최대 풀링은 영역에서 가장 큰 값을 남깁니다" lead="한 채널의 작은 창에서 최댓값을 골라 공간을 요약합니다. 풀링 전에 어떤 특징 맵이 들어올까요?" foot="풀링에는 학습되는 가중치가 없습니다. 다음 장은 설명용 예가 아니라 별도의 실제 SqueezeNet1.1입니다.">
-<P34Pooling />
+<LectureSlide number="P34" concept="pool" title="최대 풀링은 영역에서 가장 큰 값을 남깁니다" lead="출력 칸을 골라 입력의 어느 2×2 영역에서 최댓값을 고르는지 확인하세요." foot="최대 풀링(Max Pooling)은 합성곱처럼 가중치를 곱해 합하지 않습니다.">
+<WindowLab mode="pool" />
 </LectureSlide>
 
 <!--
 운영안: 대표 2×2 창 하나에서 최댓값과 원래 위치를 비교합니다.
 
-출력 6을 눌러 해당 창을 확인합니다. 정보 요약의 대가로 영역 안의 정확한 위치나 작은 반응이 사라질 수 있습니다. 한 번 더 넘겨 작은 CNN에서 첫 층의 4장 다음에 두 번째 층의 16장이 쌓이는 그림을 확인합니다. 특징 맵들은 다음 풀링에서 채널별로 요약합니다. 시간 여유가 있고 전체 구조가 궁금하면 이 장의 ‘CNN 전체 보기’를 씁니다. 다음 장의 SqueezeNet1.1은 ImageNet 사전학습 모델이며 입력도 다릅니다.
+출력 6을 눌러 해당 창을 확인합니다. 정보 요약의 대가로 영역 안의 정확한 위치나 작은 반응이 사라질 수 있습니다.
 
 참고
 - Stanford CS231n, Conv Layer 및 Pooling Layer: https://cs231n.github.io/convolutional-networks/
