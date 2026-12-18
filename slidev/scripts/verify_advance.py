@@ -93,6 +93,15 @@ def verify(page, url, action):
             if n == 43 and i == 1:
                 section = article.locator('[data-training-topic="update"]')
                 expect(section.locator(".run strong")).to_have_text(["1.1", "1.7"])
+            if n == 43 and i >= 2:
+                trace = article.locator(f'[data-weight-phase="{i - 2}"]')
+                expect(trace).to_be_visible()
+                expected = [["2", "0.5", "1", "9"], ["2", "0.5", "1", "9"], ["2", "1.7", "1", "9"], ["2", "1.7", "3.4", "0.36"]][i-2]
+                expect(trace.locator("[data-trace-value]")).to_have_text(expected)
+                if i == 3:
+                    expect(trace.locator(".grad")).to_contain_text("출력의 기울기 −6")
+                    expect(trace.locator(".grad")).to_contain_text("가중치의 기울기 −12")
+                expect(trace.locator("button, input, [role=button]")).to_have_count(0)
             if n == 47 and i == 1:
                 expect(article.locator('[data-training-topic="fit"] [data-fit-state]')).to_have_count(3)
                 expect(article.locator('[data-fit-state] polyline')).to_have_count(6)
