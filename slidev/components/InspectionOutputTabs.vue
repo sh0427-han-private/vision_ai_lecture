@@ -1,14 +1,7 @@
-<script setup>
-import { useLectureStep } from '../lesson/useLectureStep.js'
-
-const step = useLectureStep(4)
-</script>
-
 <template>
   <section class="inspection-output-tabs lecture-interaction">
-    <p class="example-label">{{ step < 3 ? '사과 검사 · 같은 사진으로 세 가지 질문에 답하기' : '운송장 읽기 · 글자의 위치와 내용 비교하기' }}</p>
-    <slot v-if="step < 3"/>
-    <ParcelOCR v-else/>
+    <p class="example-label">사과 검사 · 같은 사진으로 세 가지 질문에 답하기</p>
+    <slot />
   </section>
 </template>
 
