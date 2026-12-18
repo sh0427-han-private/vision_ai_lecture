@@ -48,7 +48,7 @@ clicks: 5
 ---
 
 <WeightTraceBeat v-slot="{ step }">
-<LectureSlide number="P43" concept="cnn-training" title="CNN도 예측과 정답의 차이에서 배웁니다" :lead="step &lt; 2 ? '사진에서 낸 정상·불량 점수를 검사 정답과 비교해 손실을 구합니다. 손실을 줄이는 방향으로 가중치를 바꿉니다.' : 'P42에서 보았던 숫자 예제로 돌아갑니다. 연결 하나만 남긴 그림에서 입력과 정답은 그대로 두고, W 한 개를 학습합니다.'" :foot="step &lt; 2 ? 'CNN 그림에서 초록색 세 층의 가중치는 바뀌지만 입력과 정답은 그대로입니다.' : '학습은 가중치를 바꿉니다. 다음 장의 추론은 가중치를 고정하고 앞으로만 계산합니다.'">
+<LectureSlide number="P43" concept="cnn-training" title="CNN도 예측과 정답의 차이에서 배웁니다" :lead="step &lt; 2 ? '학습과 추론 모두 사진을 넣어 점수를 냅니다. 이렇게 입력에서 예측까지 앞으로 계산하는 것이 순전파입니다.' : 'P42에서 보았던 숫자 예제로 돌아갑니다. 연결 하나만 남긴 그림에서 입력과 정답은 그대로 두고, W 한 개를 학습합니다.'" :foot="step &lt; 2 ? '학습할 때는 정답과 비교해 손실을 구하고 가중치를 바꿉니다. 추론할 때는 가중치를 고정합니다.' : '학습은 가중치를 바꿉니다. 다음 장의 추론은 가중치를 고정하고 앞으로만 계산합니다.'">
 <NetworkDiagram v-if="step === 0" mode="training" />
 <TrainingTermsPanel v-else-if="step === 1" topic="update" />
 <WeightTrace v-else :phase="step - 2" />
