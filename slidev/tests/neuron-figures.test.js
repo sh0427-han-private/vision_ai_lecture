@@ -7,11 +7,11 @@ test('the neuron diagram separates data inputs from the constant bias and the th
  for(const k of ['data-perceptron-graph','data-gate-input','data-bias-edge','data-hard-threshold']) assert.ok(s.includes(k), k)
  assert.match(read('../units/C.md'),/퍼셉트론은.*예.*아니오/)
 })
-test('the dense head is explicitly fully connected and not an image-shaped classifier',()=>{
- const s=read('../components/DenseHeadFigure.vue')
- assert.match(s,/features\.map/)
- assert.match(s,/data-dense-edge/)
- assert.match(s,/row\.weights/)
+test('P36 keeps the worked example showing both original output equations',()=>{
+ const s=read('../components/NetworkDiagram.vue')
+ assert.match(s,/class="dense-example"/)
+ assert.match(s,/v-for="row in rows"/)
+ assert.match(s,/{{ row\.score }}/)
 })
 test('a single labelled sample produces a trough, the bias-zero slice follows true SGD iterates',async()=>{
  const {loss, path, project}=await import('../lesson/loss-landscape.js')
