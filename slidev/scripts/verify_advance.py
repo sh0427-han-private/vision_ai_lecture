@@ -17,6 +17,7 @@ def deck_steps():
 def verify(page, url, action):
     page.goto(url, wait_until="networkidle")
     expect(page.locator(".lecture-cover")).to_have_text("Vision AI 기초")
+    expect(page.locator(".lecture-cover .lecture-credit")).to_have_count(0)
     states = 1
     for n, last in deck_steps():
         article = page.locator(f'article[data-lecture-number="P{n:02}"]')
@@ -26,6 +27,16 @@ def verify(page, url, action):
             else:
                 page.keyboard.press(action)
             expect(article).to_be_visible()
+            margins = article.evaluate("""a => {
+              const r = sel => a.querySelector(sel).getBoundingClientRect(), frame = a.getBoundingClientRect();
+              const t = r('.lecture-takeaway'), c = r('.lecture-credit'), p = r('.lecture-page');
+              const separate = (left, right) => Math.max(right.left - left.right, right.top - left.bottom);
+              return [separate(t,c), separate(c,p), frame.right - p.right, frame.bottom - Math.max(c.bottom,p.bottom)];
+            }""")
+            assert min(margins) >= -1, (action, n, i, margins)
+            if i == 0:
+                expect(article.locator(".lecture-credit")).to_have_text("메모리 설비/부품기술팀 한상훈(sh0427.han)")
+                expect(article.locator(".lecture-page")).to_have_text(f"P{n:02}")
             if i:
                 expect(page).to_have_url(re.compile(rf"#/{n + 1}\?clicks={i}$"))
             if n == 8:

@@ -145,10 +145,10 @@ if (props.stage === 'practice') {
     </div>
 
     <footer>
-      <p v-if="stage === 'concept'">같은 커널을 옮겨 적용하면 위치마다 얻은 반응이 특징 맵을 이룹니다.</p>
-      <p v-else-if="stage === 'worked'">첫 곱은 1×1=1, 첫 행의 합은 1+0−3=−2입니다. 이 예의 편향은 0입니다.</p>
-      <p v-else>출력 칸을 바꾸면 같은 커널이 이동합니다. 바꾼 픽셀을 읽지 않는 창은 영향을 받지 않습니다.</p>
-      <span v-if="number">{{ number }}</span>
+      <p class="lecture-takeaway" v-if="stage === 'concept'">같은 커널을 옮겨 적용하면 위치마다 얻은 반응이 특징 맵을 이룹니다.</p>
+      <p class="lecture-takeaway" v-else-if="stage === 'worked'">첫 곱은 1×1=1, 첫 행의 합은 1+0−3=−2입니다. 이 예의 편향은 0입니다.</p>
+      <p class="lecture-takeaway" v-else>출력 칸을 바꾸면 같은 커널이 이동합니다. 바꾼 픽셀을 읽지 않는 창은 영향을 받지 않습니다.</p>
+      <LectureFolio v-if="number" :number="number" />
     </footer>
   </article>
 </template>
