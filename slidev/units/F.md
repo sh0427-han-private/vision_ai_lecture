@@ -3,15 +3,17 @@ layout: lecture
 lectureNumber: P41
 concept: learn
 title: "학습을 한 단계씩 실행해 손실을 비교합니다"
-clicks: 1
+clicks: 2
 ---
 
-<LectureSlide number="P41" concept="learn" title="학습을 한 단계씩 실행해 손실을 비교합니다" lead="사진 대신 숫자 하나로 연습합니다. 입력은 2, 정답은 4입니다. 학습 한 단계 뒤 예측은 어느 쪽으로 갈까요?" foot="예측을 정답과 비교하고, 오차를 줄이는 쪽으로 가중치 W를 바꿉니다. 입력과 정답은 그대로입니다.">
+<LectureSlide number="P41" concept="learn" title="학습을 한 단계씩 실행해 손실을 비교합니다" lead="먼저 숫자 하나로 가중치를 한 번 바꿔 봅니다. 학습 사진이 700장이라면 한 바퀴에 몇 번 바꿀까요?" foot="한 번의 갱신과 학습 사진 전체를 한 번 보는 일은 다릅니다.">
+<TrainingBeat :at="2" topic="counts">
 <TrainingLab />
+</TrainingBeat>
 </LectureSlide>
 
 <!--
-먼저 W 0.5와 입력 2로 예측 1을 냅니다. 정답 4와 비교하면 너무 작으니, 한 번 넘겨 W가 1.7로 커지고 예측이 3.4가 되는 것을 확인합니다. W만 움직이고 입력과 정답은 그대로입니다. 더 반복해 보고 싶을 때만 학습 버튼을 씁니다. 배치는 여러 학습 예를 묶는 단위이고, 에폭은 학습 데이터 한 바퀴입니다.
+먼저 W 0.5와 입력 2로 예측 1을 냅니다. 정답 4와 비교하면 너무 작으니, 한 번 넘겨 W가 1.7로 커지고 예측이 3.4가 되는 것을 확인합니다. W만 움직이고 입력과 정답은 그대로입니다. 더 반복해 보고 싶을 때만 학습 버튼을 씁니다. 다시 넘기면 P38의 학습 사진 700장으로 돌아옵니다. 손에 쥔 사진 100장이 배치, 가중치를 한 번 갱신하면 스텝, 학습 사진 전부를 한 번 보면 에폭입니다. 매 에폭에 중복·누락 없이 각 사진을 한 번 쓰고 한 배치마다 한 번 갱신하는 예이므로 1에폭은 7스텝, 3에폭은 21스텝입니다. 서로 다른 사진이 2,100장이라는 뜻이 아닙니다. 다음 P42는 다시 입력 2·정답 4인 숫자 예제입니다.
 
 참고
 - MIT 6.S191, Lecture 1 Intro to Deep Learning: https://introtodeeplearning.com/#schedule
@@ -42,19 +44,23 @@ layout: lecture
 lectureNumber: P43
 concept: cnn-training
 title: "CNN도 예측과 정답의 차이에서 배웁니다"
+clicks: 1
 ---
 
-<LectureSlide number="P43" concept="cnn-training" title="CNN도 예측과 정답의 차이에서 배웁니다" lead="사진에서 낸 정상·불량 점수를 검사 정답과 비교해 손실을 구합니다. 손실을 줄이는 방향으로 가중치를 바꿉니다." foot="이 예에서 가중치가 바뀌는 층은 초록색 세 곳입니다. 사진과 정답은 바뀌지 않습니다.">
+<LectureSlide number="P43" concept="cnn-training" title="CNN도 예측과 정답의 차이에서 배웁니다" lead="사진에서 낸 정상·불량 점수를 검사 정답과 비교해 손실을 구합니다. 손실을 줄이는 방향으로 가중치를 바꿉니다." foot="CNN 그림에서 초록색 세 층의 가중치는 바뀌지만 입력과 정답은 그대로입니다.">
+<TrainingBeat :at="1" topic="update">
 <NetworkDiagram mode="training" />
+</TrainingBeat>
 </LectureSlide>
 
 <!--
 운영안: P44까지 한 묶음으로 비교합니다. 같은 구조임을 짚고 갱신과 고정의 차이만 설명합니다.
 
-순전파로 사진에서 점수를 낸 다음, 그 점수를 사람이 붙인 정답과 비교해 손실을 계산합니다. 역전파로 가중치마다 어느 방향으로 바꿀지 계산하고 Conv A, Conv B, Dense 2의 가중치를 갱신합니다. 여기서 ReLU·풀링·GAP에는 갱신할 가중치가 없습니다. 이 그림은 실제 학습 결과가 아닙니다.
+순전파로 사진에서 점수를 낸 다음, 그 점수를 사람이 붙인 정답과 비교해 손실을 계산합니다. 역전파로 가중치마다 어느 방향으로 바꿀지 계산하고 Conv A, Conv B, Dense 2의 가중치를 갱신합니다. 여기서 ReLU·풀링·GAP에는 갱신할 가중치가 없습니다. 이 그림은 실제 학습 결과가 아닙니다. 넘기면 P42의 W 하나로 돌아갑니다. 역전파는 기울기를 계산하고 옵티마이저는 그 기울기를 써 갱신을 결정합니다. 기본 SGD·같은 출발점에서 학습률만 0.05와 0.10으로 달리한 대안 두 개이지 연달아 실행하는 것이 아닙니다. 두 번째가 0.5 − 0.10 × (−12) = 1.7입니다. 다음 장에서 가중치를 고정하면 무엇이 달라지는지 묻습니다.
 
 참고
 - MIT 6.S191, Lecture 1 Intro to Deep Learning: https://introtodeeplearning.com/#schedule
+- PyTorch, Optimizing Model Parameters (배치·에폭·역전파와 갱신): https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html
 - 위키독스 07-05 역전파 이해하기: https://wikidocs.net/37406
 -->
 
@@ -129,16 +135,20 @@ layout: lecture
 lectureNumber: P47
 concept: overfit
 title: "익숙한 배경 밖에서도 결함을 찾을까요?"
+clicks: 1
 ---
 
-<LectureSlide number="P47" concept="overfit" title="익숙한 배경 밖에서도 결함을 찾을까요?" lead="학습 사진에서 파란 배경은 늘 정상, 초록 배경은 늘 불량이었다면 모델이 무엇을 배울까요?" foot="학습 사진에만 잘 맞고 새 사진에서 성능이 떨어지는 것이 과적합입니다. 위는 가상의 예시입니다.">
+<LectureSlide number="P47" concept="overfit" title="익숙한 배경 밖에서도 결함을 찾을까요?" lead="익숙한 사진에서 잘 맞혔습니다. 배경을 바꾼 새 사진에서도 그럴까요?" foot="학습 데이터에서 잘 맞혔다는 사실만으로 새 검사 사진의 성능을 알 수는 없습니다.">
+<TrainingBeat :at="1" topic="fit">
 <ShortcutComparison />
+</TrainingBeat>
 </LectureSlide>
 
 <!--
-P46은 밝기나 거리만으로 필요한 흠집을 가려내기 어렵다는 예였습니다. 여기서는 학습 사진 자체가 배경이라는 엉뚱한 단서를 줄 수 있다는 별개의 문제입니다. P13의 온전한 사과와 껍질이 벗겨진 사과를 그대로 가져왔습니다. 왼쪽 학습 예시에서는 두 배경만 보고도 정답을 맞힙니다. 오른쪽에서는 동일한 사과를 두고 배경만 뒤바꾸니, 이 가상의 규칙은 정상도 불량으로, 불량도 정상으로 답합니다. 이것이 배경이라는 지름길입니다. 실제 모델이 반드시 그렇게 배운다는 뜻도, 두 그림으로 성능을 측정했다는 뜻도 아닙니다. 학습 예시에 맞지만 새 자료에서 성능이 떨어지는 과적합은 이런 지름길 없이도 일어날 수 있습니다. 두 배경 모두에서 정상과 불량을 모으고, 학습에 쓰지 않은 사과의 결과를 조건별로 확인합니다. 다음은 검증 사진에서 오경보와 놓침을 어떤 숫자로 확인할지 살펴봅니다.
+P46은 밝기나 거리만으로 필요한 흠집을 가려내기 어렵다는 예였습니다. 여기서는 학습 사진 자체가 배경이라는 엉뚱한 단서를 줄 수 있다는 별개의 문제입니다. P13의 온전한 사과와 껍질이 벗겨진 사과를 그대로 가져왔습니다. 왼쪽 학습 예시에서는 두 배경만 보고도 정답을 맞힙니다. 오른쪽에서는 동일한 사과를 두고 배경만 뒤바꾸니, 이 가상의 규칙은 정상도 불량으로, 불량도 정상으로 답합니다. 이것이 배경이라는 지름길입니다. 실제 모델이 반드시 그렇게 배운다는 뜻도, 두 그림으로 성능을 측정했다는 뜻도 아닙니다. 학습 예시에 맞지만 새 자료에서 성능이 떨어지는 과적합은 이런 지름길 없이도 일어날 수 있습니다. 두 배경 모두에서 정상과 불량을 모으고, 학습에 쓰지 않은 사과의 결과를 조건별로 확인합니다. 다음 화살표에서는 세 교육용 학습 곡선을 같은 축으로 비교합니다. 두 손실이 높게 머물면 과소적합을 의심하고 모델 표현력·학습량이나 라벨을 확인합니다. 학습 손실이 더 낮아져도 검증 손실이 다시 오르면 과적합의 한 신호입니다. 검증 손실이 가장 낮은 에폭을 후보로 삼을 수 있지만 테스트는 최종 모델을 고른 뒤에만 엽니다. 곡선만으로 원인이나 현장 성능을 단정하지 않습니다. 다음은 검증 사진에서 오경보와 놓침을 어떤 숫자로 확인할지 살펴봅니다.
 
 참고
+- scikit-learn, Underfitting vs. Overfitting: https://scikit-learn.org/stable/auto_examples/model_selection/plot_underfitting_overfitting.html
 - Geirhos 외, Shortcut Learning in Deep Neural Networks: https://arxiv.org/abs/2004.07780
 - Stanford CS231n, Image Classification (배경 변화와 평가용 자료 분리): https://cs231n.github.io/classification/
 - 교육용 합성 비교이며 학습되거나 배포된 모델의 성능 수치를 표시하지 않습니다.

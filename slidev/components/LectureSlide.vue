@@ -14,6 +14,9 @@ const unit = computed(() => courseUnits.find(({ last }) => Number(props.number.s
       <p v-if="lead" class="lecture-lead">{{ lead }}</p>
     </header>
     <div class="lecture-body"><slot /></div>
-    <footer class="lecture-footer"><span>{{ foot }}</span><span>{{ number }}</span></footer>
+    <footer class="lecture-footer">
+      <span class="lecture-takeaway">{{ foot }}</span>
+      <LectureFolio :number="number" />
+    </footer>
   </article>
 </template>

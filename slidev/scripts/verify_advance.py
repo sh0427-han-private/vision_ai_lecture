@@ -17,6 +17,7 @@ def deck_steps():
 def verify(page, url, action):
     page.goto(url, wait_until="networkidle")
     expect(page.locator(".lecture-cover")).to_have_text("Vision AI 기초")
+    expect(page.locator(".lecture-cover .lecture-credit")).to_have_count(0)
     states = 1
     for n, last in deck_steps():
         article = page.locator(f'article[data-lecture-number="P{n:02}"]')
@@ -26,6 +27,16 @@ def verify(page, url, action):
             else:
                 page.keyboard.press(action)
             expect(article).to_be_visible()
+            margins = article.evaluate("""a => {
+              const r = sel => a.querySelector(sel).getBoundingClientRect(), frame = a.getBoundingClientRect();
+              const t = r('.lecture-takeaway'), c = r('.lecture-credit'), p = r('.lecture-page');
+              const separate = (left, right) => Math.max(right.left - left.right, right.top - left.bottom);
+              return [separate(t,c), separate(c,p), frame.right - p.right, frame.bottom - Math.max(c.bottom,p.bottom)];
+            }""")
+            assert min(margins) >= -1, (action, n, i, margins)
+            if i == 0:
+                expect(article.locator(".lecture-credit")).to_have_text("메모리 설비/부품기술팀 한상훈(sh0427.han)")
+                expect(article.locator(".lecture-page")).to_have_text(f"P{n:02}")
             if i:
                 expect(page).to_have_url(re.compile(rf"#/{n + 1}\?clicks={i}$"))
             if n == 8:
@@ -65,13 +76,22 @@ def verify(page, url, action):
                 expect(article.locator(f'[data-desk-state="{state}"]')).to_be_visible()
             if n == 39:
                 expect(article.locator(f'[data-shared-groups="{[4, 0][i]}"]')).to_be_visible()
-            if n == 41:
+            if n == 41 and i < 2:
                 expect(article.locator("[data-learning=prediction]")).to_have_text(["1", "3.4"][i])
+            if n == 41 and i == 2:
+                expect(article.locator('[data-training-topic="counts"] .batch')).to_have_count(7)
+                expect(article.locator(".callout")).to_contain_text("21회 갱신")
+            if n == 43 and i == 1:
+                section = article.locator('[data-training-topic="update"]')
+                expect(section.locator(".run strong")).to_have_text(["1.1", "1.7"])
+            if n == 47 and i == 1:
+                expect(article.locator('[data-training-topic="fit"] [data-fit-state]')).to_have_count(3)
+                expect(article.locator('[data-fit-state] polyline')).to_have_count(6)
             if n == 46:
                 expect(article.locator(f'[data-anomaly-step="{i}"]')).to_be_visible()
                 if i == 3:
                     expect(article.locator('figure[data-l2="720"]')).to_have_count(3)
-            if n == 47:
+            if n == 47 and i == 0:
                 expect(article.locator("[data-apple-shortcut] figure[data-apple]")).to_have_count(4)
                 expect(article.locator("[data-apple-shortcut] .wrong")).to_have_count(2)
             if n == 55:
