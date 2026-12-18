@@ -17,14 +17,14 @@
         <span class="method-sign" aria-hidden="true">◫</span>
         <div>
           <h2>예시에서 기준을 배웁니다 · 머신러닝</h2>
-          <p>귀나 얼굴처럼 볼 특징은 사람이 고르고, 구분하는 기준은 예시 사진에서 배웁니다.</p>
+          <p>전통적인 머신러닝의 한 예로, 사람이 고른 귀 길이와 얼굴 폭을 보고 구분 기준을 배웁니다.</p>
         </div>
       </article>
       <article class="method-card">
         <span class="method-sign" aria-hidden="true">▤</span>
         <div>
           <h2>볼 특징까지 배웁니다 · 딥러닝</h2>
-          <p>여러 층의 신경망이 사진을 보며 구분에 쓸 특징도 배웁니다.</p>
+          <p>딥러닝은 머신러닝의 한 갈래입니다. 여러 층의 신경망이 사진에서 구분에 쓸 특징까지 배웁니다.</p>
         </div>
       </article>
     </div>

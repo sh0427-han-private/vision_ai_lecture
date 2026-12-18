@@ -53,7 +53,9 @@ const request = computed(() => active.value === 'question' ? '컵 옆에 뭐가 
 .vision-task-modes { display:grid; gap:10px; }
 .mode-tabs { display:flex; flex-wrap:nowrap; gap:8px; }
 .vision-task-modes .mode-tabs button { min-height:32px; padding:4px 13px; }
-.original :deep(.lecture-architecture svg) { max-height:277px; }
+.vision-task-modes:has(.original) { gap: 5px; }
+.original :deep(.network-diagram) { gap: 4px; }
+.original :deep(.lecture-architecture svg) { max-height:249px; }
 .desk-task { display:grid; grid-template-columns:minmax(0, 1fr) 27px minmax(0, 1fr); align-items:center; gap:9px 15px; }
 .desk-task figure { min-width:0; background:#f4f8f9; border:1px solid #cbdcdf; padding:9px 12px !important; border-radius:6px; }
 .desk-task h2 { font-size:16px !important; margin-bottom:6px !important; }

@@ -1,5 +1,7 @@
 <script setup>
 import { computed, useId } from 'vue'
+import { features, rows } from '../lesson/dense-example.js'
+const signedFactor = value => value < 0 ? `(−${Math.abs(value)})` : value
 
 const props = defineProps({ mode: { type: String, required: true } })
 const training = computed(() => props.mode === 'training')
@@ -14,7 +16,7 @@ const layers = { 'conv-a': 206, 'conv-b': 628, head: 1039 }
     <ArchitectureFigure :compact="compact" :highlight="compact ? Object.keys(layers) : []" />
     <template v-if="compact">
       <svg class="weight-path" viewBox="0 0 1280 228" role="img"
-        :aria-label="training ? '예측과 정답으로 구한 손실을 역전파해 Conv A, Conv B, Dense 2의 가중치를 갱신합니다.' : '세 층의 가중치를 고정한 채 새 사진의 점수만 계산합니다. 검증할 때는 그 뒤에 정답과 비교합니다.'">
+        :aria-label="training ? '역전파로 손실의 기울기를 구하고, 옵티마이저가 Conv A, Conv B, Dense 2의 가중치를 갱신합니다.' : '세 층의 가중치를 고정한 채 새 사진의 점수만 계산합니다. 검증할 때는 그 뒤에 정답과 비교합니다.'">
         <defs>
           <marker :id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
             <path d="M0 0 L6 3 L0 6 Z" fill="#16735d" />
@@ -48,7 +50,20 @@ const layers = { 'conv-a': 206, 'conv-b': 628, head: 1039 }
         </g>
       </svg>
     </template>
-    <p v-else class="network-note"><strong>특징 추출부(Backbone)</strong>는 사진의 단서를 모으고, <strong>출력부(Head)</strong>는 그 단서로 검사 점수 두 개를 계산합니다.</p>
+    <section v-else class="dense-example" aria-label="가상 검사 모델의 출력부 계산 예시">
+      <div class="dense-input">
+        <b>특징 추출부 → 채널별 평균 16개</b>
+        <span>설명용 숫자: [{{ features[0] }}, {{ features[1] }}, 0, …, 0] · 나머지 14개는 0</span>
+      </div>
+      <svg viewBox="0 0 48 52" aria-hidden="true"><path d="M1 26H13L33 10H44m-6-5 7 5-7 5M13 26l20 16h11m-6-5 7 5-7 5" /></svg>
+      <div class="dense-head">
+        <b>출력부 → 같은 16개에 서로 다른 가중치와 편향</b>
+        <div class="dense-row" v-for="row in rows" :key="row.label">
+          <span>{{ row.label }}</span>
+          <code>{{ features[0] }}×{{ signedFactor(row.weights[0]) }} + {{ features[1] }}×{{ signedFactor(row.weights[1]) }} + 편향 {{ row.bias }} = <strong>{{ row.score }}</strong></code>
+        </div>
+      </div>
+    </section>
   </div>
 </template>
 
@@ -60,4 +75,10 @@ const layers = { 'conv-a': 206, 'conv-b': 628, head: 1039 }
 .weight-path text { fill: var(--lecture-ink); font-size: 27px; font-weight: 720; text-anchor: middle; }
 .weight-path .detail { font-size: 22px; font-weight: 500; }
 .weight-path .fixed { font-size: 23px; fill: var(--lecture-accent); }
+.dense-example { display:grid;grid-template-columns:minmax(0,.9fr) 40px minmax(0,1.15fr);gap:7px;align-items:center;padding:5px 10px;border-left:3px solid #4d837a;background:#eef5f3;color:#23464c;font-size:15px;line-height:1.3; }
+.dense-input,.dense-head { display:grid;gap:2px; }
+.dense-example svg { width:100%;fill:none;stroke:#487b71;stroke-width:2; }
+.dense-row { display:flex;align-items:baseline;gap:10px; }
+.dense-row span { font-weight:700; }
+.dense-row code { font:inherit;font-variant-numeric:tabular-nums;white-space:nowrap; }
 </style>
