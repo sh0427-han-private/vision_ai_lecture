@@ -29,3 +29,13 @@ test('forward prediction is shared; reversing calculates gradients rather than i
   assert.match(read('../units/F.md'), /학습과 추론.*순전파/)
   assert.match(read('../components/NetworkDiagram.vue'), /역전파.*기울기를.*옵티마이저/)
 })
+
+test('P36 names the Dense classifier on its own section line and distinguishes it from GAP', () => {
+  const diagram = read('../components/NetworkDiagram.vue')
+  const figure = read('../components/ArchitectureFigure.vue')
+  assert.match(diagram, /:show-classifier-label="mode === 'backbone'"/)
+  assert.match(diagram, /특징 추출기 · GAP로 채널별 평균 16개/)
+  assert.match(diagram, /분류기 · Dense 2/)
+  assert.match(figure, /showClassifierLabel && !props\.compact/)
+  assert.match(figure, /data-arch-role="classifier" x="1039" y="356"[^>]*>Classifier · 분류기</)
+})
