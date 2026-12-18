@@ -93,7 +93,12 @@ def verify(page, url, action):
             if n == 43 and i == 1:
                 section = article.locator('[data-training-topic="update"]')
                 expect(section.locator(".run strong")).to_have_text(["1.1", "1.7"])
-            if n == 43 and i >= 2:
+            if n == 43 and i >= 6:
+                valley = article.locator(f'[data-valley-step="{i-5}"]')
+                expect(valley).to_be_visible()
+                expect(valley.locator("[data-loss-point]")).to_have_count(1)
+                expect(valley.locator(".number")).to_contain_text(["0.36", "0.0144", "0.000576"][i-6])
+            if n == 43 and 2 <= i <= 5:
                 trace = article.locator(f'[data-weight-phase="{i - 2}"]')
                 expect(trace).to_be_visible()
                 expected = [["2", "0.5", "1", "9"], ["2", "0.5", "1", "9"], ["2", "1.7", "1", "9"], ["2", "1.7", "3.4", "0.36"]][i-2]
