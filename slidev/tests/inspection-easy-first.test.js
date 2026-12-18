@@ -5,11 +5,15 @@ import { readFileSync } from 'node:fs'
 const read = (file) => readFileSync(new URL('../' + file, import.meta.url), 'utf8')
 const slide = (id) => read('units/B.md').split('lectureNumber: ' + id)[1].split('lectureNumber:')[0]
 
-test('P14 starts from all three questions without changing its four advance reveals', () => {
+test('P14 starts from all three questions and advances through only its two comparison reveals', () => {
   const task = read('components/TaskExamples.vue')
   for (const text of ['상태를?', '위치를?', '어느 칸까지?']) assert.ok(task.includes(text), text)
   assert.match(task, /data-task-question[\s\S]*option\.mode/)
-  assert.match(slide('P14'), /clicks: 4/)
+  assert.match(slide('P14'), /^clicks: 2$/m)
+  assert.match(task, /useLectureChoice\(props\.challenge \? \[null, 1, 2\] : \[0, 1, 2\]\)/)
+  assert.doesNotMatch(read('components/InspectionOutputTabs.vue'), /ParcelOCR|운송장/)
+  for (const file of ['units/B.md', 'SPEAKER_RUN_SHEET.md', 'README.md', 'SOURCES.md', 'VISUAL_AUDIT.md'])
+    assert.doesNotMatch(read(file), /OCR|운송장|A0-17/, file)
 })
 
 test('P15 and P16 show the number of passed checks using the same rule', async () => {

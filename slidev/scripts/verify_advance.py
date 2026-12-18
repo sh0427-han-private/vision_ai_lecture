@@ -43,8 +43,13 @@ def verify(page, url, action):
             if n == 13:
                 expect(article.locator("[data-controlled-apple] figure")).to_have_count(3)
                 expect(article.locator(".apple-surface[data-crop=roi]")).to_have_count(3)
-            if n == 14 and i == 4:
-                expect(article.locator("[data-ocr-text]")).to_contain_text("A0-17")
+            if n == 14:
+                role = ["분류", "검출", "분할"][i]
+                expect(article.get_by_role("button", name=role, exact=True)).to_have_attribute("aria-pressed", "true")
+                expect(article.locator(".task-panel")).to_have_count(3)
+                expect(article.locator("[data-ocr-output]")).to_have_count(0)
+            if n == 15:
+                expect(page).to_have_url(re.compile(r"#/16$"))
             if n == 18 and i == 2:
                 expect(article.locator("[data-defect-cell]")).to_have_count(13)
             if n in (23, 27):

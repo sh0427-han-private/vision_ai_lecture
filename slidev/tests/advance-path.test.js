@@ -9,7 +9,7 @@ const fronts = [...deck.matchAll(/^lectureNumber: P(\d+)\n([\s\S]*?)^---$/gm)]
 test('a single advance path retains 59 stable lessons and all representative outcomes', () => {
   assert.equal(fronts.length, 59)
   const expected = {
-    3: 2, 4: 5, 8: 2, 9: 1, 14: 4, 18: 2, 23: 1, 27: 1, 30: 2,
+    3: 2, 4: 5, 8: 2, 9: 1, 14: 2, 18: 2, 23: 1, 27: 1, 30: 2,
     32: 1, 33: 1, 35: 4, 36: 3, 39: 1, 41: 1, 46: 4, 55: 1, 58: 1, 59: 1,
   }
   for (const [i, [, id, front]] of fronts.entries()) {
