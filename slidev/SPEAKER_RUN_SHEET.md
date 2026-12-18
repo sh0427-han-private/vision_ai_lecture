@@ -47,7 +47,7 @@
 | [P23](https://sh0427-han-private.github.io/vision_ai_lecture/slidev/#/24) | 한 번 넘기면 편향은 그대로이고 왼쪽 가중치만 1에서 1.2로 바뀝니다. 초록·빨강 상자의 점수가 딱 0이 되면, ‘0 이상이면 포장’인 규칙에서는 어떻게 될까요? |
 | [P24](https://sh0427-han-private.github.io/vision_ai_lecture/slidev/#/25) | 이번엔 주문만 ‘빨강 하나, 초록 하나’로 바꿉니다. 같은 정답끼리 이은 선분이 가운데서 만나는데, 직선 하나로 두 쌍을 나눌 수 있을까요? |
 | [P25](https://sh0427-han-private.github.io/vision_ai_lecture/slidev/#/26) | 직선 하나로 모자라면 곱하고 더하는 층을 두 번 이어 보죠. 첫 식을 둘째 식에 넣어도 결국 직선 하나라서, 입력에 따라 다르게 작동하는 연산이 필요합니다. |
-| [P26](https://sh0427-han-private.github.io/vision_ai_lecture/slidev/#/27) | 음수는 0으로 보내고 양수는 그대로 내보내면, 0에서 그래프가 꺾입니다. 이 연산을 조합하면 같은 네 상자에서 무엇이 달라질까요? |
+| [P26](https://sh0427-han-private.github.io/vision_ai_lecture/slidev/#/27) | 음수는 0으로 보내고 양수는 그대로 내보내면, 0에서 그래프가 꺾입니다. 한 번 넘겨 빨간 사과 두 개를 따라가세요. 은닉층의 두 단서가 0과 1이고 더하면 1입니다. 이 값은 같은 색이라는 단서이지 포장 판정은 아닙니다. 다음 장에서 이 단서가 경계를 어떻게 바꾸는지 봅니다. |
 | [P27](https://sh0427-han-private.github.io/vision_ai_lecture/slidev/#/28) | 한 직선에서는 빨간 사과 두 개가 든 상자가 잘못 통과하죠. 어느 판정이 바뀔지 답을 듣고 한 번 넘겨 꺾인 선(ReLU)에서 3개에서 4개가 맞는 걸 확인합니다. |
 
 ## D · 합성곱과 특징 맵 (25분)

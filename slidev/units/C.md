@@ -134,14 +134,20 @@ layout: lecture
 lectureNumber: P26
 concept: relu
 title: "ReLU는 음수를 0으로 바꿉니다"
+clicks: 1
 ---
 
-<LectureSlide number="P26" concept="relu" title="ReLU는 음수를 0으로 바꿉니다" lead="이번에는 음수만 0으로 바꾸고 양수는 그대로 둡니다. 표에서 −1과 1을 각각 읽고, 그래프가 어디서 꺾이는지 보세요." foot="ReLU는 0에서 기울기가 바뀝니다. 이렇게 한 직선으로 나타낼 수 없는 관계를 비선형이라고 합니다.">
-<TransferPlot relu />
+<NeuralCueBeat v-slot="{ network }">
+<LectureSlide number="P26" concept="relu" title="ReLU는 음수를 0으로 바꿉니다" :lead="network ? '작은 신경망은 사과 두 개가 같은 색인지 어떻게 알까요? 빨강은 0, 초록은 1입니다. 각 층의 숫자를 왼쪽부터 따라가 보세요.' : '이번에는 음수만 0으로 바꾸고 양수는 그대로 둡니다. 표에서 −1과 1을 각각 읽고, 그래프가 어디서 꺾이는지 보세요.'" :foot="network ? '여기서는 가중치와 편향을 정해 두었습니다. 딥러닝은 이런 중간 계산을 여러 층으로 쌓고 가중치와 편향을 데이터에서 학습합니다.' : 'ReLU는 0에서 기울기가 바뀝니다. 이렇게 한 직선으로 나타낼 수 없는 관계를 비선형이라고 합니다.'">
+<NeuralCue3D v-if="network" />
+<TransferPlot v-else relu />
 </LectureSlide>
+</NeuralCueBeat>
 
 <!--
 정류 선형 함수(Rectified Linear Unit, ReLU)의 입력과 출력을 읽습니다. 원한다면 ReLU(−1) + ReLU(1) = 0 + 1 = 1을 확인합니다. 입력의 부호를 뒤집어 두 ReLU에 넣은 뒤 합하면 절댓값이 되고, 다음 장은 이 조합을 사용합니다.
+
+한 번 넘기면 같은 사과 포장 예제의 2→2→1 신경망입니다. 왼쪽과 오른쪽이 모두 빨강이면 x₁=x₂=0입니다. 첫 은닉 유닛의 가중치는 (+1,+1), 편향은 −1이어서 가중합 0에 −1을 더한 뒤 ReLU로 0을 냅니다. 둘째는 (−1,−1), 편향 +1이어서 1을 냅니다. 출력 가중치 (1,1), 편향 0으로 두 값을 더합니다. 둘 다 초록이면 반대로 (1,0), 색이 다르면 (0,0)이 됩니다. 이 출력은 다음 장 점수에 들어가는 |s|(같은 색 단서)이지 확률이나 최종 포장 판정이 아닙니다. 은닉층은 중간 계산을 맡는 층입니다. 딥러닝에서는 이런 중간 계산을 여러 층으로 쌓고, 예시와 달리 가중치와 편향을 데이터에서 학습합니다.
 
 참고
 - MIT 6.S191, Lecture 1 Intro to Deep Learning: https://introtodeeplearning.com/#schedule

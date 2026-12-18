@@ -63,6 +63,15 @@ def verify(page, url, action):
                 expect(page).to_have_url(re.compile(r"#/16$"))
             if n == 18 and i == 2:
                 expect(article.locator("[data-defect-cell]")).to_have_count(13)
+            if n == 26:
+                if i == 0:
+                    expect(article.locator(".transfer-plot table tbody tr")).to_have_count(3)
+                else:
+                    scene = article.locator("[data-neural-cue]")
+                    expect(scene).to_be_visible()
+                    expect(scene.locator("[data-hidden-unit]")).to_have_count(2)
+                    expect(scene.locator(".total p")).to_have_text("0 + 1 = 1")
+                    expect(scene.locator(".total small")).to_contain_text("아직 포장 판정은 아닙니다")
             if n in (23, 27):
                 correct = [4, 3][i] if n == 23 else [3, 4][i]
                 expect(article.locator("[data-gate-summary]")).to_contain_text(f"{correct} / 4")
