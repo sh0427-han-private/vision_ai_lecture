@@ -15,7 +15,7 @@ const figure = computed(() => {
   if (props.compact) svg = svg.replace('height="430" viewBox="0 0 1280 430"', 'height="85" viewBox="0 0 1280 85"')
   // On the P36 full diagram only: label the existing green Dense bracket at its centre.
   if (props.showClassifierLabel && !props.compact) svg = svg.replace('</svg>',
-    '<text data-arch-role="classifier" x="1039" y="356" text-anchor="middle" font-size="23">Classifier · 분류기</text></svg>')
+    '<text data-arch-role="classifier" x="1039" y="356" text-anchor="middle" style="font-size:23px">Classifier · 분류기</text></svg>')
   for (const stage of props.highlight) {
     svg = svg.replace(`class="arch-node" data-arch-node="${stage}"`, `class="arch-node arch-hi" data-arch-node="${stage}"`)
   }
