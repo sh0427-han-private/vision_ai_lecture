@@ -111,10 +111,20 @@ const relu = t => Math.max(0, t)
 const xorOffset = 1.5
 const xorGain = 2
 
+// P26 exposes only the same-colour cue in P27, not its final packing score.
+export function sameColorCue(left, right) {
+  const hidden = [[1, 1, -1], [-1, -1, 1]].map(([w1, w2, bias]) => {
+    const weighted = 0 + left * w1 + right * w2 // Keep both zero-valued contributions as +0.
+    const pre = weighted + bias
+    return { weights: [w1, w2], weighted, bias, pre, value: relu(pre) }
+  })
+  return { hidden, cue: hidden[0].value + hidden[1].value }
+}
+
 export function xorScore(x, y, nonlinear) {
   const s = x + y - 1
   const d = x - y
-  return d + xorOffset - xorGain * (nonlinear ? relu(s) + relu(-s) : s)
+  return d + xorOffset - xorGain * (nonlinear ? sameColorCue(x, y).cue : s)
 }
 
 function clipToPositive(polygon, score) {
