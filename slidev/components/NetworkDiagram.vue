@@ -34,8 +34,8 @@ const layers = { 'conv-a': 206, 'conv-b': 628, head: 1039 }
           <text x="1086" y="192" class="detail">예측 점수와 정답을 비교합니다</text>
           <text x="640" y="157">역전파</text>
           <text x="640" y="192" class="detail">가중치마다 손실의 기울기를 구합니다</text>
-          <text x="194" y="157">가중치 갱신</text>
-          <text x="194" y="192" class="detail">기울기에 따라 값을 바꿉니다</text>
+          <text x="194" y="157">옵티마이저 · 갱신</text>
+          <text x="194" y="192" class="detail">기울기를 받아 가중치를 바꿉니다</text>
         </g>
         <g v-else>
           <g v-for="(x, name) in layers" :key="name" :data-fixed-target="name">

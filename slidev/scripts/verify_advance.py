@@ -65,13 +65,22 @@ def verify(page, url, action):
                 expect(article.locator(f'[data-desk-state="{state}"]')).to_be_visible()
             if n == 39:
                 expect(article.locator(f'[data-shared-groups="{[4, 0][i]}"]')).to_be_visible()
-            if n == 41:
+            if n == 41 and i < 2:
                 expect(article.locator("[data-learning=prediction]")).to_have_text(["1", "3.4"][i])
+            if n == 41 and i == 2:
+                expect(article.locator('[data-training-topic="counts"] .batch')).to_have_count(7)
+                expect(article.locator(".callout")).to_contain_text("21회 갱신")
+            if n == 43 and i == 1:
+                section = article.locator('[data-training-topic="update"]')
+                expect(section.locator(".run strong")).to_have_text(["1.1", "1.7"])
+            if n == 47 and i == 1:
+                expect(article.locator('[data-training-topic="fit"] [data-fit-state]')).to_have_count(3)
+                expect(article.locator('[data-fit-state] polyline')).to_have_count(6)
             if n == 46:
                 expect(article.locator(f'[data-anomaly-step="{i}"]')).to_be_visible()
                 if i == 3:
                     expect(article.locator('figure[data-l2="720"]')).to_have_count(3)
-            if n == 47:
+            if n == 47 and i == 0:
                 expect(article.locator("[data-apple-shortcut] figure[data-apple]")).to_have_count(4)
                 expect(article.locator("[data-apple-shortcut] .wrong")).to_have_count(2)
             if n == 55:
