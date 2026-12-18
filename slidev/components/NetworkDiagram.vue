@@ -13,7 +13,7 @@ const layers = { 'conv-a': 206, 'conv-b': 628, head: 1039 }
 
 <template>
   <div class="network-diagram" :class="{ 'network-pair': compact }">
-    <ArchitectureFigure :compact="compact" :highlight="compact ? Object.keys(layers) : []" />
+    <ArchitectureFigure :compact="compact" :show-classifier-label="mode === 'backbone'" :highlight="compact ? Object.keys(layers) : []" />
     <template v-if="compact">
       <svg class="weight-path" viewBox="0 0 1280 228" role="img"
         :aria-label="training ? '역전파로 손실의 기울기를 구하고, 옵티마이저가 Conv A, Conv B, Dense 2의 가중치를 갱신합니다.' : '세 층의 가중치를 고정한 채 새 사진의 점수만 계산합니다. 검증할 때는 그 뒤에 정답과 비교합니다.'">
@@ -52,12 +52,12 @@ const layers = { 'conv-a': 206, 'conv-b': 628, head: 1039 }
     </template>
     <section v-else class="dense-example" aria-label="가상 검사 모델의 출력부 계산 예시">
       <div class="dense-input">
-        <b>특징 추출부 → 채널별 평균 16개</b>
+        <b>특징 추출기 · GAP로 채널별 평균 16개</b>
         <span>설명용 숫자: [{{ features[0] }}, {{ features[1] }}, 0, …, 0] · 나머지 14개는 0</span>
       </div>
       <svg viewBox="0 0 48 52" aria-hidden="true"><path d="M1 26H13L33 10H44m-6-5 7 5-7 5M13 26l20 16h11m-6-5 7 5-7 5" /></svg>
       <div class="dense-head">
-        <b>출력부 → 같은 16개에 서로 다른 가중치와 편향</b>
+        <b>분류기 · Dense 2 (점수마다 다른 가중치·편향)</b>
         <div class="dense-row" v-for="row in rows" :key="row.label">
           <span>{{ row.label }}</span>
           <code>{{ features[0] }}×{{ signedFactor(row.weights[0]) }} + {{ features[1] }}×{{ signedFactor(row.weights[1]) }} + 편향 {{ row.bias }} = <strong>{{ row.score }}</strong></code>
