@@ -81,7 +81,7 @@ title: "이 검사에 필요한 정답을 골라봅니다"
 clicks: 2
 ---
 
-<LectureSlide number="P18" concept="task-model-data" title="이 검사에 필요한 정답을 골라봅니다" lead="사과의 반점이나 웨이퍼의 흠집이 차지한 칸을 세려면 어떤 답이 필요할까요?" foot="결함 칸만 세는 데 마스크를 씁니다. 실제 면적(㎟)은 촬영 배율이나 픽셀 크기를 보정해야 알 수 있습니다.">
+<LectureSlide number="P18" concept="task-model-data" title="이 검사에 필요한 정답을 골라봅니다" lead="사과의 반점이나 웨이퍼의 흠집이 차지한 칸을 세려면 어떤 답이 필요할까요?" foot="이 예에서는 넓이를 사진의 칸 수로 비교합니다. 실제 면적(㎟)을 알려면 사진 한 칸이 차지하는 실제 크기도 알아야 합니다.">
 <TaskExamples challenge />
 </LectureSlide>
 

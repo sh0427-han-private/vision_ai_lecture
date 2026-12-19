@@ -18,11 +18,11 @@ test('default layer slides explain the shape tradeoff before demanding optional 
   assert.match(text(33, 'foot'), /실제.*새로.*아닙니다/)
   assert.match(text(34, 'lead'), /왼쪽 위 2×2.*6.*출력/)
   assert.match(text(34, 'foot'), /가중치.*원래 위치/)
-  assert.match(text(36, 'foot'), /이름만.*검사.*정답/)
+  assert.match(text(36, 'foot'), /정상 3.*불량 1.*설명용.*예측: 정상/)
 })
 test('retain all original chapter IDs and the existing compare and advance counts', () => {
   assert.deepEqual(chapters.map(([, id]) => id), Array.from({length: 18}, (_, i) => `P${i + 19}`))
-  const counts={23:1,26:1,27:1,30:2,32:1,33:1,35:4,36:3}
+  const counts={23:1,26:1,27:1,30:2,32:1,33:1,35:4,36:0}
   for (const [, id, body] of chapters)
     assert.equal(Number(body.match(/^clicks: (\d+)/m)?.[1] ?? 0), counts[Number(id.slice(1))] ?? 0)
   assert.match(get(35), /<CnnTrace \/>/)

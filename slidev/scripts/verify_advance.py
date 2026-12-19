@@ -39,6 +39,9 @@ def verify(page, url, action):
                 expect(article.locator(".lecture-page")).to_have_text(f"P{n:02}")
             if i:
                 expect(page).to_have_url(re.compile(rf"#/{n + 1}\?clicks={i}$"))
+            if n == 7:
+                expect(article.locator("[data-source-rgb]")).to_contain_text("줄인 사진의 같은 칸")
+                expect(article.locator(".channel-picture figcaption b")).to_have_count(3)
             if n == 8:
                 expect(article.locator(f'[data-equipment-fps="{i}"]')).to_be_visible()
                 if i == 0:
@@ -61,7 +64,12 @@ def verify(page, url, action):
                 expect(article.locator("[data-ocr-output]")).to_have_count(0)
             if n == 15:
                 expect(page).to_have_url(re.compile(r"#/16$"))
+            if n == 18 and i < 2:
+                expect(article).not_to_contain_text("마스크를 씁니다")
+                if i == 1:
+                    expect(article.locator("[data-label-demo=box]")).to_contain_text("25칸")
             if n == 18 and i == 2:
+                expect(article).to_contain_text("마스크를 씁니다")
                 expect(article.locator("[data-defect-cell]")).to_have_count(13)
             if n == 26:
                 if i == 0:
@@ -75,14 +83,20 @@ def verify(page, url, action):
             if n in (23, 27):
                 correct = [4, 3][i] if n == 23 else [3, 4][i]
                 expect(article.locator("[data-gate-summary]")).to_contain_text(f"{correct} / 4")
+            if n == 27:
+                expect(article.locator("[data-same-apples]")).to_have_count(1)
+                expect(article).to_contain_text("같은 색 단서")
+                expect(article).not_to_contain_text("d = x")
             if n == 30:
                 expect(article.locator("input")).to_have_value(["2", "7", "7"][i])
                 expect(article.locator(f'[data-response-change="{[0, 0, 5][i]}"]')).to_be_visible()
             if n == 35:
                 expect(article.locator(f'[data-step="{i}"]')).to_be_visible()
             if n == 36:
-                state = ["architecture", "classify", "question", "edit"][i]
-                expect(article.locator(f'[data-desk-state="{state}"]')).to_be_visible()
+                expect(article.locator('[data-desk-state="architecture"]')).to_be_visible()
+                expect(article.locator("[data-arch-role=classifier]")).to_be_visible()
+                expect(article.locator(".lecture-takeaway")).to_contain_text("예측: 정상")
+                expect(article.locator("[data-task-mode]")).to_have_count(0)
             if n == 39:
                 expect(article.locator(f'[data-shared-groups="{[4, 0][i]}"]')).to_be_visible()
             if n == 41 and i < 2:
@@ -92,6 +106,7 @@ def verify(page, url, action):
                 expect(article.locator(".callout")).to_contain_text("21회 갱신")
             if n == 43 and i == 1:
                 section = article.locator('[data-training-topic="update"]')
+                expect(section).to_contain_text("W는 그대로 0.5")
                 expect(section.locator(".run strong")).to_have_text(["1.1", "1.7"])
             if n == 43 and i >= 6:
                 valley = article.locator(f'[data-valley-step="{i-5}"]')
@@ -210,6 +225,15 @@ if __name__ == "__main__":
                 has_touch=touch, reduced_motion="reduce" if touch else "no-preference",
             )
             verify(page, base, action)
+            for old in (1, 2, 3):
+                page.goto(base + f"#/37?clicks={old}")
+                expect(page.locator("[data-desk-state=architecture]")).to_be_visible()
+                expect(page).to_have_url(re.compile(r"#/37(?:\?clicks=0)?$"))
+                if action == "tap":
+                    page.get_by_role("button", name="Go to next slide", exact=True).tap()
+                else:
+                    page.keyboard.press(action)
+                expect(page.locator("[data-lecture-number=P37]")).to_be_visible()
             verify_park(page, base, action)
             if action == "ArrowRight":
                 verify_focus(page, base)

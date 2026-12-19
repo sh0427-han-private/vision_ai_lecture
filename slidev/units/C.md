@@ -162,7 +162,7 @@ title: "XOR에 선형과 비선형 경계를 적용해봅니다"
 clicks: 1
 ---
 
-<LectureSlide number="P27" concept="xor-gate" title="XOR에 선형과 비선형 경계를 적용해봅니다" lead="빨강 하나와 초록 하나만 포장합니다. 같은 네 상자에서 직선을 한 번 꺾으면 어느 상자의 판정이 달라질까요?" foot="포장 기준은 두 경우 모두 점수 z ≥ 0입니다. 두 ReLU를 조합해 점수를 바꾸면 결정 경계 한쪽이 꺾입니다.">
+<LectureSlide number="P27" concept="xor-gate" title="XOR에 선형과 비선형 경계를 적용해봅니다" lead="빨강 하나와 초록 하나만 포장합니다. 같은 네 상자에서 직선을 한 번 꺾으면 어느 상자의 판정이 달라질까요?" foot="네 상자의 정답은 그대로입니다. 색칠한 쪽에 들어가면 포장한다는 판정입니다.">
 <LogicGate kind="xor" interactive />
 </LectureSlide>
 
