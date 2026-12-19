@@ -5,7 +5,7 @@ concept: dataset
 title: "운영 중 만날 조건을 사진에 담습니다"
 ---
 
-<LectureSlide number="P37" concept="dataset" title="운영 중 만날 조건을 사진에 담습니다" lead="웨이퍼의 흠집도 사과 반점처럼 조명에 따라 다르게 보입니다. 실제 검사에서는 밝을 때도 어두울 때도 정상과 불량을 함께 모읍니다." foot="불량만 어둡게 찍으면 모델이 반점 대신 밝기를 단서로 삼을 수 있습니다. 촬영 조건과 정답을 따로 기록합니다.">
+<LectureSlide number="P37" concept="dataset" title="운영 중 만날 조건을 사진에 담습니다" lead="밝은 정상과 어두운 불량만 모으면 밝기만으로도 모두 맞힙니다. 이 규칙이 틀리는 사진 두 장을 찾아보세요." foot="웨이퍼 흠집을 검사할 때도 조명마다 정상과 불량을 함께 모읍니다. 그래야 밝기만으로 답을 맞힐 수 없습니다.">
 <DatasetConditions />
 </LectureSlide>
 

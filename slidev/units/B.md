@@ -61,7 +61,7 @@ concept: model-choice
 title: "가장 단순한 검사 방법부터 비교합니다"
 ---
 
-<LectureSlide number="P17" concept="model-choice" title="가장 단순한 검사 방법부터 비교합니다" lead="같은 새 사진을 세 방법에 주고, 원하는 답을 제대로 내는 가장 단순한 방법을 고릅니다." foot="세 그림은 방법의 예시입니다. 이미 충분한 답을 낸다면 새로 학습할 필요는 없습니다.">
+<LectureSlide number="P17" concept="model-choice" title="가장 단순한 검사 방법부터 비교합니다" lead="어두운 사진에서 색 규칙이 반점을 놓쳤습니다. 조명을 고정할 수 있을 때와 없을 때, 무엇부터 시도할까요?" foot="세 그림은 방법의 예시입니다. 이미 충분한 답을 낸다면 새로 학습할 필요는 없습니다.">
 <InspectionOptions />
 </LectureSlide>
 

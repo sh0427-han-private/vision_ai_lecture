@@ -23,12 +23,12 @@ concept: cnn-overview
 title: "합성곱 신경망은 특징을 모아 예측합니다"
 ---
 
-<LectureSlide number="P20" concept="cnn-overview" title="합성곱 신경망은 특징을 모아 예측합니다" lead="이 가상 검사에서는 합성곱 신경망(CNN)이 여러 위치에서 얻은 무늬의 반응을 모아 정상과 불량에 각각 점수를 냅니다." foot="64×64 사진을 넣는 가상 모델입니다. 다음 장에서는 점수 계산만 떼어 내 숫자 두 개로 연습합니다.">
+<LectureSlide number="P20" concept="cnn-overview" title="합성곱 신경망은 특징을 모아 예측합니다" lead="이 사과에는 반점이 있습니다. 합성곱 신경망(CNN)이 더 높은 점수를 고르면 반점을 제대로 찾은 걸까요?" foot="64×64 가상 검사는 불량을 놓쳤습니다. 다음 장에서는 숫자 두 개로 점수를 만드는 법을 연습합니다.">
 <InspectionOverview />
 </LectureSlide>
 
 <!--
-먼저 사진에서 특징을 모아 정상·불량 점수를 낸다는 흐름만 짚습니다. 점수가 어디서 나오는지 보려고 잠깐 사진 대신 왼쪽·오른쪽 사과 색을 뜻하는 숫자 두 개만 씁니다. 포장 예는 계산을 떼어 낸 연습입니다. P35는 별도 모델 SqueezeNet의 실제 추론, P36은 이 가상 검사 모델의 상세 구조입니다.
+P36에서 풀어 볼 가상 점수를 먼저 읽습니다. 반점이 있으면 불량이라는 정답과 모델의 예측을 따로 말하게 합니다. 점수가 어디서 나오는지 보려고 잠깐 사진 대신 왼쪽·오른쪽 사과 색을 뜻하는 숫자 두 개만 씁니다. 포장 예는 계산을 떼어 낸 연습입니다. P35는 별도 모델 SqueezeNet의 실제 추론, P36은 이 가상 검사 모델의 상세 구조입니다.
 
 참고
 - Stanford CS231n, Conv Layer 및 Pooling Layer: https://cs231n.github.io/convolutional-networks/
@@ -117,7 +117,7 @@ concept: nonlinear
 title: "직선 관계만 이어도 결과는 직선 관계입니다"
 ---
 
-<LectureSlide number="P25" concept="nonlinear" title="직선 관계만 이어도 결과는 직선 관계입니다" lead="앞에서 직선 하나로는 XOR을 못 나눴죠. 가중치를 곱하고 편향을 더하는 층을 두 번 이어 보겠습니다." foot="두 층의 계산을 합쳐도 한 직선이라 XOR은 그대로 나뉘지 않습니다. 다음 장에서는 입력에 따라 다르게 작동하는 연산을 봅니다.">
+<LectureSlide number="P25" concept="nonlinear" title="직선 관계만 이어도 결과는 직선 관계입니다" lead="직선 하나로는 두 색 조합을 가르지 못했습니다. 입력을 하나로 줄여, 계산을 두 번 하면 그래프가 꺾이는지 봅시다." foot="두 층의 계산을 합쳐도 한 직선이라 XOR은 그대로 나뉘지 않습니다. 다음 장에서는 입력에 따라 다르게 작동하는 연산을 봅니다.">
 <TransferPlot />
 </LectureSlide>
 

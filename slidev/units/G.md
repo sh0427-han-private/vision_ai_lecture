@@ -23,7 +23,7 @@ concept: confusion
 title: "정답과 예측을 네 칸으로 셉니다"
 ---
 
-<LectureSlide number="P49" concept="confusion" title="정답과 예측을 네 칸으로 셉니다" lead="같은 100곳과 기준 0.50입니다. ‘실제’는 사람이 확인한 정답, ‘예측 · 불량’은 모델이 알린 영역입니다. 알림은 총 몇 건일까요?" foot="찾아낸 불량 18건과 잘못 알린 정상 4건을 합하면 알림은 22건입니다. 하루 한도 25건 안에 듭니다.">
+<LectureSlide number="P49" concept="confusion" title="정답과 예측을 네 칸으로 셉니다" lead="첫 번째 줄은 실제 불량입니다. 그중 몇 곳을 놓쳤나요? 이번에는 ‘예측 · 불량’ 열을 따라 알림을 모두 세어 보세요." foot="처음에 귀 모양만 보고 강아지를 놓치고 고양이를 고른 것처럼, 이 검사도 불량 2건을 놓치고 정상 4건을 잘못 알렸습니다.">
 <ScoreMatrix />
 </LectureSlide>
 

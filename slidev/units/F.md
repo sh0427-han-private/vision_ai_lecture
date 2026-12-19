@@ -6,7 +6,7 @@ title: "학습을 한 단계씩 실행해 손실을 비교합니다"
 clicks: 2
 ---
 
-<LectureSlide number="P41" concept="learn" title="학습을 한 단계씩 실행해 손실을 비교합니다" lead="먼저 숫자 하나로 가중치를 한 번 바꿔 봅니다. 학습 사진이 700장이라면 한 바퀴에 몇 번 바꿀까요?" foot="한 번의 갱신과 학습 사진 전체를 한 번 보는 일은 다릅니다.">
+<LectureSlide number="P41" concept="learn" title="학습을 한 단계씩 실행해 손실을 비교합니다" lead="입력 2에 어떤 수를 곱하면 정답 4가 될까요? 먼저 가중치를 한 번 바꿔 보고, 사진 700장을 배울 때의 갱신 횟수도 세어 봅시다." foot="한 번의 갱신과 학습 사진 전체를 한 번 보는 일은 다릅니다.">
 <TrainingBeat :at="2" topic="counts">
 <TrainingLab />
 </TrainingBeat>
@@ -96,7 +96,7 @@ concept: transfer
 title: "이미 배운 특징을 새 사과 문제에 씁니다"
 ---
 
-<LectureSlide number="P45" concept="transfer" title="이미 배운 특징을 새 사과 문제에 씁니다" lead="이미 경계와 무늬를 배운 앞부분은 고정합니다. 새 검사 정답으로는 뒤의 분류부만 학습해 봅니다." foot="앞부분을 고정하는 전이학습의 한 예입니다. 새 검사에도 특징이 쓸 만한지는 검증으로 확인합니다.">
+<LectureSlide number="P45" concept="transfer" title="이미 배운 특징을 새 사과 문제에 씁니다" lead="새 검사에 쓸 사진이 적다면 처음부터 다시 배워야 할까요? 경계와 무늬를 찾는 앞부분은 두고, 판정하는 뒷부분만 학습합니다." foot="앞부분을 고정하는 전이학습의 한 예입니다. 새 검사에도 특징이 쓸 만한지는 검증으로 확인합니다.">
 <TransferFeatures />
 </LectureSlide>
 
@@ -143,7 +143,7 @@ title: "익숙한 배경 밖에서도 결함을 찾을까요?"
 clicks: 1
 ---
 
-<LectureSlide number="P47" concept="overfit" title="익숙한 배경 밖에서도 결함을 찾을까요?" lead="익숙한 사진에서 잘 맞혔습니다. 배경을 바꾼 새 사진에서도 그럴까요?" foot="학습 데이터에서 잘 맞혔다는 사실만으로 새 검사 사진의 성능을 알 수는 없습니다.">
+<LectureSlide number="P47" concept="overfit" title="익숙한 배경 밖에서도 결함을 찾을까요?" lead="앞에서 밝기만으로 정답을 맞힐 수 있었습니다. 이번에는 배경색과 반점 중 무엇을 보고 있는지 확인해 봅시다." foot="학습 데이터에서 잘 맞혔다는 사실만으로 새 검사 사진의 성능을 알 수는 없습니다.">
 <TrainingBeat :at="1" topic="fit">
 <ShortcutComparison />
 </TrainingBeat>

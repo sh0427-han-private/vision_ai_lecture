@@ -3,28 +3,28 @@
     <figure class="album-example">
       <div class="album-query"><span>사진 검색</span><strong>강아지</strong></div>
       <EverydayScene scene="album" />
-      <figcaption>파일 이름에 ‘강아지’가 없어도 사진에서 찾는 예</figcaption>
+      <figcaption>왼쪽은 귀가 접힌 강아지, 오른쪽은 귀가 뾰족한 고양이입니다.</figcaption>
     </figure>
     <div class="methods">
       <article class="method-card">
         <span class="method-sign" aria-hidden="true">↳</span>
         <div>
           <h2>사람이 규칙을 써 줍니다</h2>
-          <p>“귀가 뾰족하면 강아지.” 그럼 귀가 접힌 강아지는요?</p>
+          <p>“귀가 뾰족하면 강아지.” 이 규칙은 강아지를 놓치고 고양이를 고릅니다.</p>
         </div>
       </article>
       <article class="method-card">
         <span class="method-sign" aria-hidden="true">◫</span>
         <div>
           <h2>예시에서 기준을 배웁니다 · 머신러닝</h2>
-          <p>전통적인 머신러닝의 한 예로, 사람이 고른 귀 길이와 얼굴 폭을 보고 구분 기준을 배웁니다.</p>
+          <p>전통적인 머신러닝의 한 예입니다. 사람이 귀 길이와 얼굴 폭을 재면 모델이 구분 기준을 배웁니다.</p>
         </div>
       </article>
       <article class="method-card">
         <span class="method-sign" aria-hidden="true">▤</span>
         <div>
           <h2>볼 특징까지 배웁니다 · 딥러닝</h2>
-          <p>딥러닝은 머신러닝의 한 갈래입니다. 여러 층의 신경망이 사진에서 구분에 쓸 특징까지 배웁니다.</p>
+          <p>딥러닝은 머신러닝의 한 갈래입니다. 사진을 보며 어떤 모양을 비교할지도 함께 배웁니다.</p>
         </div>
       </article>
     </div>

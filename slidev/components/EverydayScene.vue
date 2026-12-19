@@ -5,7 +5,7 @@ defineProps({ scene: {type: String, required: true} })
 const id = useId()
 const cutout = 'M69 31Q68 21 74 17Q81 11 91 16Q99 21 96 33L94 38Q90 43 93 48L102 51Q114 58 114 75H49Q49 58 60 53L73 48Q78 44 73 39Z'
 const labels = {
-  album: '앨범의 세 사진 중 강아지가 나온 사진 전체를 골라 체크했습니다.',
+  album: '귀가 접힌 강아지, 산, 귀가 뾰족한 고양이 중 강아지 사진만 선택했습니다.',
   floor: '로봇청소기 카메라에 찍힌 바닥. 신발 위치에만 점선 상자를 표시했습니다.',
   meeting: '화상 회의에서 배경은 흐리게 하고, 사람의 실루엣만 선명하게 남겼습니다.',
 }
@@ -48,10 +48,16 @@ const labels = {
       <path d="M63 55l10-16 7 10-6-2-5 6Z" fill="#f3f9ff"/>
       <path d="M58 70q22-9 45-2v11H58Z" fill="#799d93"/>
       <rect x="109" y="25" width="45" height="54" rx="4" fill="#f2d7b9"/>
-      <path d="M110 67q21-15 43-10v22h-43z" fill="#c28154"/>
-      <path d="M130 73Q134 50 137 36M134 52l-11-7" stroke="#774c3d" stroke-width="2" fill="none"/>
-      <ellipse cx="139" cy="42" rx="7" ry="9" fill="#a6543d"/>
-      <ellipse cx="124" cy="46" rx="7" ry="5" fill="#b57444"/>
+      <g data-album-cat>
+        <path d="M110 68Q124 58 153 63V78H110Z" fill="#d4af91"/>
+        <path d="M119 77Q118 61 127 55H137Q145 62 145 77Z" fill="#8b6e63"/>
+        <path d="M117 47L117 30L127 38Q132 36 137 38L147 30L146 48Q147 61 132 62Q116 61 117 47Z" fill="#715953"/>
+        <path d="M119 40V34L124 39M140 39L145 34V41" fill="#f2bfad"/>
+        <path d="M126 59Q118 54 125 50L132 52L139 50Q146 55 136 60L133 72Z" fill="#fff1d9"/>
+        <g fill="#cfde98"><ellipse cx="125" cy="46" rx="3" ry="2.5"/><ellipse cx="139" cy="46" rx="3" ry="2.5"/></g>
+        <path d="M125 44V48M139 44V48M131 54L114 52M131 55L115 57M133 54L150 52M133 55L149 57" stroke="#362e2b" stroke-width=".8"/>
+        <path d="M129 51H135L132 54Z" fill="#b46e62"/>
+      </g>
     </g>
 
     <g v-else-if="scene === 'floor'">
