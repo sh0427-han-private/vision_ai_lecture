@@ -66,8 +66,8 @@ if (props.stage === 'practice') {
     <header>
       <p class="topic">특징 추출 · {{ stages[stage] }}</p>
       <h1>{{ title }}</h1>
-      <p v-if="stage === 'concept'" class="lead">사과 두 입력에 가중치를 곱해 더했던 계산을, 이번에는 작은 픽셀 창에 적용합니다.</p>
-      <p v-else-if="stage === 'worked'" class="lead">입력 창과 커널에서 같은 위치에 있는 값을 곱한 뒤 아홉 결과를 더합니다.</p>
+      <p v-if="stage === 'concept'" class="lead">포장 문제에서 두 숫자에 가중치를 곱했죠. 이번에는 픽셀 아홉 개로 왼쪽과 오른쪽 중 어느 쪽이 더 밝은지 알아봅니다.</p>
+      <p v-else-if="stage === 'worked'" class="lead">왜 −6이 나왔을까요? 파란 열은 1을 곱해 그대로 두고, 주황 열은 −1을 곱해 부호를 바꿉니다. 아홉 칸을 모두 더해 보세요.</p>
       <p v-else-if="pixelValue === 7 && selected(0, 1)" class="lead">같은 픽셀의 밝기를 2에서 7로 바꾸자 첫 출력은 −6 그대로이고, 둘째 출력은 12에서 17로 바뀝니다.</p>
       <p v-else-if="pixelValue === 7 && selected(0, 0)" class="lead">첫 창의 가중치는 이 자리에서 0입니다. 창을 한 칸 옮겨도 그대로일까요?</p>
       <p v-else class="lead">밝기를 2에서 7로 올리기 전에 예측해 보세요. 특징 맵 첫 행에서 어느 값이 달라질까요?</p>
@@ -75,23 +75,28 @@ if (props.stage === 'practice') {
 
     <div v-if="stage === 'concept'" class="figure">
       <section class="panel">
-        <h2>입력 · 작은 픽셀 창</h2>
-        <div class="pixel-diagram" aria-hidden="true">
-          <i v-for="index in 25" :key="index" :class="{ emphasized: inWindow(Math.floor((index - 1) / 5), (index - 1) % 5) }" />
+        <h2>입력 · 가상 밝기 0~9</h2>
+        <div class="pixel-diagram" role="img" aria-label="5×5에서 왼쪽 위 아홉 칸 선택. 왼쪽 열 1, 4, 7과 오른쪽 열 3, 6, 9를 비교합니다.">
+          <i v-for="(value, i) in input.flat()" :key="i" :class="{ emphasized: inWindow(Math.floor(i / 5), i % 5) }"
+            :style="{ background: 'hsl(210 12% ' + (12 + value * 9) + '%)', color: value < 4 ? 'white' : '#102338' }">{{ value }}</i>
         </div>
-        <p>밝기만 담은 5×5 예시에서 한 창을 고릅니다.</p>
+        <p>테두리 안의 3×3 영역을 봅니다.</p>
       </section>
       <span class="arrow" aria-hidden="true">→</span>
       <section class="panel">
-        <h2>처리 · 커널로 곱하고 더하기</h2>
-        <div class="kernel-diagram" aria-hidden="true"><i v-for="index in 9" :key="index" /></div>
-        <p>커널은 각 위치에 곱할 가중치의 배열입니다.</p>
+        <h2>처리 · 가중치 표(커널)</h2>
+        <div class="kernel-diagram" role="img" aria-label="각 행의 왼쪽은 더하고, 가운데는 무시하고, 오른쪽은 뺍니다.">
+          <i v-for="(w, i) in edgeKernel.flat()" :key="i">{{ w > 0 ? '+' : '' }}{{ mathNumber(w) }}</i>
+        </div>
+        <p>왼쪽 합 12에서 오른쪽 합 18을 뺍니다.</p>
       </section>
       <span class="arrow" aria-hidden="true">→</span>
       <section class="panel">
-        <h2>출력 · 특징 맵의 한 칸</h2>
-        <div class="output-diagram" aria-hidden="true"><i v-for="index in 9" :key="index" :class="{ emphasized: index === 1 }" /></div>
-        <p>한 위치에서 계산한 반응 하나를 기록합니다.</p>
+        <h2>출력 · 특징 맵의 첫 칸</h2>
+        <div class="output-diagram" role="img" :aria-label="'왼쪽 위 출력은 ' + output[0][0]">
+          <i v-for="index in 9" :key="index" :class="{ emphasized: index === 1 }">{{ index === 1 ? mathNumber(output[0][0]) : '' }}</i>
+        </div>
+        <p>결과가 음수이므로 오른쪽이 더 밝습니다.</p>
       </section>
     </div>
 
@@ -146,7 +151,7 @@ if (props.stage === 'practice') {
 
     <footer>
       <p class="lecture-takeaway" v-if="stage === 'concept'">같은 커널을 옮겨 적용하면 위치마다 얻은 반응이 특징 맵을 이룹니다.</p>
-      <p class="lecture-takeaway" v-else-if="stage === 'worked'">첫 곱은 1×1=1, 첫 행의 합은 1+0−3=−2입니다. 이 예의 편향은 0입니다.</p>
+      <p class="lecture-takeaway" v-else-if="stage === 'worked'">첫 행은 1 + 0 − 3 = −2입니다. 가운데 열은 0을 곱하므로 이 열의 밝기가 달라져도 결과는 같습니다. 편향은 0입니다.</p>
       <p class="lecture-takeaway" v-else>출력 칸을 바꾸면 같은 커널이 이동합니다. 바꾼 픽셀을 읽지 않는 창은 영향을 받지 않습니다.</p>
       <LectureFolio v-if="number" :number="number" />
     </footer>
@@ -233,9 +238,29 @@ if (props.stage === 'practice') {
 }
 
 .pixel-diagram { grid-template-columns: repeat(5, 36px); grid-auto-rows: 36px; }
-.pixel-diagram i, .kernel-diagram i, .output-diagram i { border: 1px solid #adbfda; border-radius: 4px; background: #e6eef9; }
-.pixel-diagram .emphasized, .kernel-diagram i { border-color: #5485be; background: #c5dcf7; }
-.output-diagram .emphasized { border-color: #217b81; background: #97cecd; }
+.pixel-diagram { position: relative; }
+.pixel-diagram::after {
+  content: "";
+  position: absolute;
+  inset: -3px auto auto -3px;
+  width: 124px;
+  height: 124px;
+  box-sizing: border-box;
+  border: 4px solid #137369;
+  box-shadow: 0 0 0 2px white;
+}
+.pixel-diagram i, .kernel-diagram i, .output-diagram i {
+  display: grid;
+  place-items: center;
+  border: 1px solid #adbfda;
+  border-radius: 4px;
+  background: #e6eef9;
+  font: 700 23px 'Lecture Pretendard', sans-serif;
+}
+.pixel-diagram i:not(.emphasized) { border-color: #fff; }
+.kernel-diagram i:nth-child(3n+1), [data-stage='worked'] :deep(.matrix-cell:first-child) { color:#174f8b; background:#daeafa; }
+.kernel-diagram i:nth-child(3n), [data-stage='worked'] :deep(.matrix-cell:last-child) { color:#843f12; background:#ffe5cf; }
+.output-diagram .emphasized { border: 2px solid #217b81; background: #c8e6e7; }
 
 .convolution-sample :deep(.matrix) { width: max-content; gap: 5px; }
 .convolution-sample :deep(.matrix-row) { gap: 5px; }

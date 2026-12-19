@@ -1,40 +1,52 @@
+<script setup>
+import { rows } from '../lesson/dense-example.js'
+
+const maxScore = Math.max(...rows.map(row => row.score))
+</script>
+
 <template>
   <section class="inspection-overview">
     <figure>
-      <h2>사진</h2>
-      <AppleView />
-      <figcaption>64×64 RGB로 줄일 사과 사진</figcaption>
+      <h2>사람이 붙인 정답</h2>
+      <AppleView mode="box" crop="240 85 475 475" />
+      <figcaption>갈색 반점이 있으므로 <b>불량</b></figcaption>
     </figure>
     <span aria-hidden="true">→</span>
     <figure>
       <h2>무늬를 찾는 부분</h2>
-      <svg viewBox="0 0 248 164" role="img" aria-label="설명용 그림. 서로 다른 무늬를 찾는 격자 두 장">
-        <g v-for="k in [0,1]" :key="k" :transform="'translate(' + (27 + 71*k) + ' ' + (10 + 41*k) + ')'">
-          <rect x="-7" y="-7" width="125" height="117" rx="4" fill="white" stroke="#9fbacb"/>
-          <rect v-for="n in 49" :key="n" :x="(n-1)%7*16" :y="Math.floor((n-1)/7)*15" width="14" height="13" rx="1"
-            :fill="k ? ([17,18,23,24,25,30,31].includes(n) ? '#127970' : '#dfeeea') : ((n+7)%8 === 0 ? '#285f99' : '#e5eef8')"/>
-        </g>
-      </svg>
-      <figcaption>가장자리나 작은 점에 반응할 수 있습니다.</figcaption>
+      <div class="patches">
+        <div><AppleView crop="534 169 110 110" /><span>반점 주변</span></div>
+        <div><AppleView crop="377 214 110 110" /><span>다른 위치</span></div>
+      </div>
+      <figcaption>여러 곳에서 색과 경계를 비교</figcaption>
     </figure>
     <span aria-hidden="true">→</span>
     <figure>
-      <h2>점수를 내는 부분</h2>
-      <div>
-        <strong>정상 점수</strong><strong>불량 점수</strong>
+      <h2>모델의 예측</h2>
+      <div class="class-scores">
+        <div v-for="row in rows" :key="row.label" :class="{ chosen: row.score === maxScore }">
+          <strong data-class-score>{{ row.label }} {{ row.score }}</strong>
+          <i :style="{ width: (100 * row.score / maxScore) + '%' }" />
+        </div>
       </div>
-      <figcaption>찾은 무늬를 모아 두 점수를 계산합니다.</figcaption>
+      <figcaption>더 높은 점수를 받은 <b>{{ rows.find(row => row.score === maxScore).label }}</b> 선택</figcaption>
     </figure>
   </section>
+  <p class="example-note">가운데는 원본의 두 곳을 확대한 그림입니다. 점수는 64×64 입력을 가정한 계산 예시입니다.</p>
 </template>
 
 <style scoped>
-.inspection-overview { display:grid; grid-template-columns:repeat(2,1fr 34px) 1fr; align-items:center; text-align:center; gap:9px }
-.inspection-overview figure { display:grid; gap:12px }
+.inspection-overview { display:grid; grid-template-columns:repeat(2,minmax(0,1fr) 26px) minmax(0,1fr); align-items:center; text-align:center; gap:9px }
+.inspection-overview figure { display:grid; gap:12px; min-width:0 }
 .inspection-overview h2 { font-size:19px }
-.inspection-overview svg, .inspection-overview figure div { width:100%; height:166px; border-radius:5px; background:var(--lecture-surface) }
-.inspection-overview figure div { display:grid; padding:21px 25px; gap:14px }
-.inspection-overview strong { display:grid; align-content:center; font-size:18px; color:var(--lecture-accent); background:#e1efec; border-radius:4px }
-.inspection-overview > span { font-size:30px; color:var(--lecture-accent) }
-.inspection-overview figcaption { font-size:14px }
+.inspection-overview figure > :nth-child(2) { width:100%; height:166px; border-radius:5px; background:var(--lecture-surface) }
+.patches { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:8px; padding:10px; font-size:14px }
+.patches svg { display:block; width:100%; margin-bottom:7px }
+.class-scores { display:grid; padding:18px 22px; gap:12px; text-align:left; font-size:18px }
+.class-scores i { display:block; height:17px; background:#8da6bf; margin-top:5px }
+.chosen i { background:var(--lecture-accent) }
+.inspection-overview > span { font-size:28px; color:var(--lecture-accent) }
+.inspection-overview figcaption { font-size:16px }
+.inspection-overview b { color:var(--lecture-accent) }
+.example-note { text-align:center; font-size:14px; color:var(--lecture-muted) }
 </style>

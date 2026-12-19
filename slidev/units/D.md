@@ -163,7 +163,7 @@ concept: backbone
 title: "특징을 뽑는 부분과 답을 내는 부분을 나눕니다"
 ---
 
-<LectureSlide number="P36" concept="backbone" title="특징을 뽑는 부분과 답을 내는 부분을 나눕니다" lead="앞 장의 224×224 모델은 후보별 지도의 평균이 곧 점수였습니다. 이 64×64 가상 검사에서는 평균 16개로 정상·불량 점수를 각각 만듭니다." foot="정상 3 &gt; 불량 1 → 이 설명용 계산의 예측: 정상">
+<LectureSlide number="P36" concept="backbone" title="특징을 뽑는 부분과 답을 내는 부분을 나눕니다" lead="앞 장의 224×224 모델은 후보별 지도의 평균이 곧 점수였습니다. 앞서 본 64×64 사과 검사로 돌아가 보죠. 평균 16개로 두 점수를 어떻게 만들까요?" foot="정상 3 &gt; 불량 1 → 이 설명용 계산의 예측: 정상. 반점이 있는 불량 사과를 놓쳤습니다.">
 <BackboneConclusion />
 </LectureSlide>
 

@@ -39,6 +39,21 @@ def verify(page, url, action):
                 expect(article.locator(".lecture-page")).to_have_text(f"P{n:02}")
             if i:
                 expect(page).to_have_url(re.compile(rf"#/{n + 1}\?clicks={i}$"))
+            if n == 1:
+                expect(article.locator("[data-album-cat]")).to_have_count(1)
+            if n == 20:
+                expect(article.locator("[data-class-score]")).to_have_text(["정상 3", "불량 1"])
+            if n == 28:
+                expect(article.locator(".pixel-diagram .emphasized")).to_have_text(list("123456789"))
+                expect(article.locator(".kernel-diagram i")).to_have_text(["+1", "0", "−1"] * 3)
+                expect(article.locator(".output-diagram .emphasized")).to_have_text("−6")
+            if n == 37:
+                expect(article.locator("[data-capture-grid] .counterexample")).to_have_count(2)
+            if n == 49:
+                for kind, count in (("tp", 18), ("fn", 2), ("fp", 4), ("tn", 76)):
+                    expect(article.locator(f"[data-outcome={kind}]")).to_have_count(count)
+            if n == 55:
+                expect(article.locator("[data-recap-figure=input] [data-wafer-illustration=region]")).to_be_visible()
             if n == 7:
                 expect(article.locator("[data-source-rgb]")).to_contain_text("줄인 사진의 같은 칸")
                 expect(article.locator(".channel-picture figcaption b")).to_have_count(3)
