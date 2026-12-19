@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 const read = path => readFileSync(new URL('../'+path,import.meta.url),'utf8')
-test('P36 includes the original model diagram and a distinct illustrative three-output task', () => {
+test('retired desk examples remain available to authors, outside the regular inspection lesson', () => {
  const source=read('components/VisionTaskModes.vue')
  assert.match(source,/<NetworkDiagram mode="backbone"/)
  for (const mode of ['classify','question','edit']) assert.match(source, new RegExp('id: .'+mode))
@@ -10,7 +10,10 @@ test('P36 includes the original model diagram and a distinct illustrative three-
  assert.match(source,/컵 옆에 뭐가 있어/)
  assert.match(source,/컵을 파랗게 바꿔줘/)
  assert.match(source,/실제.*아닙니다/)
- assert.match(read('units/D.md'), /<VisionTaskModes /)
+ const p36=read('units/D.md').split('lectureNumber: P36')[1]
+ assert.doesNotMatch(p36, /<VisionTaskModes|clicks: [1-9]|컵/)
+ assert.match(p36, /<BackboneConclusion/)
+ assert.match(p36,/정상 3 &gt; 불량 1|정상 3 > 불량 1/)
 })
 test('the same desk scene preserves spoon/cup geometry while changing only the cup tint', () => {
  const source=read('components/DeskScene.vue')

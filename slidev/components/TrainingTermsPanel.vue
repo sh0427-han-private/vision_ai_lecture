@@ -25,7 +25,7 @@ const line = values => values.map((v, i) => [x(i+1), y(v)].join(',')).join(' ')
     <template v-else-if="topic === 'update'">
       <p class="eyebrow">P42의 숫자 예제 · 가중치 W 하나</p>
       <h2>기울기를 구하는 일과, 값을 바꾸는 일은 달라요</h2>
-      <div class="update-flow"><div><b>역전파</b><span>지금 W에서 손실의 기울기 <strong>−12</strong>를 구합니다.</span></div><i aria-hidden="true">→</i><div><b>옵티마이저 <small>Optimizer</small></b><span>기울기를 받아 <strong>W를 어떻게 바꿀지</strong> 정합니다.</span></div></div>
+      <div class="update-flow"><div><b>역전파</b><span>기울기 <strong>−12</strong>: 지금 W를 조금 키우면 손실이 줄어드는 방향입니다. 이때 W는 그대로 0.5입니다.</span></div><i aria-hidden="true">→</i><div><b>옵티마이저 <small>Optimizer</small></b><span>기울기를 받아 <strong>W를 어떻게 바꿀지</strong> 정합니다.</span></div></div>
       <div class="ruler" role="img" aria-label="같은 출발 가중치 0.5에서 학습률 0.05이면 1.1까지, 0.10이면 1.7까지 이동">
         <div v-for="(choice, i) in s.choices" :key="choice.rate" class="run"><b>학습률 {{ choice.rate.toFixed(2) }}</b><span class="start">{{ s.weight.toFixed(1) }}</span><i :class="{ longer: i }"></i><strong>{{ choice.end.toFixed(1) }}</strong></div>
       </div>

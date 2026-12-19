@@ -47,7 +47,7 @@ onMounted(async () => {
         <figcaption>{{ channel.name }} 채널 · 이 점은 <b>{{ rgb[i] }}</b></figcaption>
       </figure>
     </div>
-    <p class="featured-stat" data-source-rgb>같은 위치 (x {{ location.x }}, y {{ location.y }})  →  RGB ({{ rgb.join(', ') }})</p>
+    <p class="featured-stat" :data-source-rgb="rgb.join(',')" :data-source-x="location.x" :data-source-y="location.y">사진을 줄이면서 좌표와 RGB 값은 조금 바뀌었습니다. 오른쪽 세 장은 줄인 사진의 같은 칸을 보여줍니다.</p>
   </div>
   <p v-else role="status">{{ error || '색 채널 계산 중' }}</p>
 </template>

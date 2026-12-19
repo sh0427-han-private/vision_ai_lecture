@@ -54,6 +54,7 @@ const plot = computed(() => {
         </thead>
         <tbody>
           <tr v-for="row in gate.rows" :key="`${row.x}${row.y}`"
+            :data-same-apples="xorLab && row.x === 0 && row.y === 0 ? '' : undefined"
             :data-gate-correct="interactive ? String(row.target === row.prediction) : undefined">
             <td><ApplePack :x="row.x" :y="row.y" /></td>
             <td><span v-if="!interactive">{{ color(row.x) }} · {{ color(row.y) }}</span> ({{ row.x }}, {{ row.y }})</td>
@@ -83,10 +84,7 @@ const plot = computed(() => {
       </div>
       <div v-if="interactive && xor" class="condition">
         <strong aria-live="polite">{{ nonlinear ? '서로 다른 색만 포장' : '빨간 사과 두 개도 포장됨' }}</strong>
-        <div class="gate-formula">
-          <span>s = x₁ + x₂ − 1, d = x₁ − x₂</span>
-          <span>z = d + 1.5 − 2{{ nonlinear ? '|s|' : 's' }}<template v-if="nonlinear"> · |s| = ReLU(s) + ReLU(−s)</template></span>
-        </div>
+        <p class="gate-bridge">앞 장에서 빨강 둘은 ‘같은 색 단서’가 1이었어요.<br/>이번에는 빨강·초록 하나씩만 포장하니 빨강 둘의 정답은 0(제외)입니다.</p>
       </div>
     </div>
     <figure>
@@ -142,6 +140,9 @@ const plot = computed(() => {
 .gate-lab figure { text-align: center; }
 .gate-lab figcaption { font-size: 15px; }
 .condition { display: flex; justify-content: space-between; margin-top: 9px; font-size: 15px; }
-.gate-formula { text-align: right; }
-.gate-formula span { display: block; }
+.gate-bridge { margin: 0; line-height: 1.38; }
+.condition { gap: 12px; align-items: baseline; }
+.condition > strong { flex: 0 0 134px; }
+.gate-table [data-same-apples] { background: #f4f7fa; }
+.gate-table [data-same-apples] td:first-child { box-shadow: inset 3px 0 #597284; }
 </style>
