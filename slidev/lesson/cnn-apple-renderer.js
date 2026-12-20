@@ -902,7 +902,7 @@ function update(){
  host.dataset.step=String(step);
  const isComparison=step===SCENE.Compare;stage.hidden=isComparison;$('comparison').hidden=!isComparison;if(isComparison){showComparison();$('comparison').scrollTop=0;}
  $('title').textContent=step===SCENE.Photo?'사과 사진 한 장':step===SCENE.Cues?'사람이 사과를 알아보는 단서':step===SCENE.RGB?'빨강·초록·파랑 세 채널':step===SCENE.Conv2?'두 번째 합성곱 · 특징 맵 4장에서 16장으로':conv?L.tag+' · 같은 위치, 다른 필터':L.kind==='relu'?L.tag+' · 음수는 0, 양수는 그대로':step===SCENE.Result?'Softmax · 초록 사과, 빨간 사과, 배':L.name;
- let msg=step===SCENE.Photo?'':step===SCENE.Cues?'사람은 전체 모습과 단서를 함께 봅니다. CNN 필터는 작은 창으로 이미지 전체를 훑으며 픽셀 패턴을 뽑고 조합합니다. 표시한 단서는 사람이 보는 예시입니다.':step===SCENE.RGB?'학습하지 않은 설명용 CNN입니다. 사진을 32×32로 줄이고 빨강·초록·파랑 값을 분리합니다. 사진: Amanda Mills / CDC PHIL 13652.':
+ let msg=step===SCENE.Photo||step===SCENE.Compare?'':step===SCENE.Cues?'사람은 전체 모습과 단서를 함께 봅니다. CNN 필터는 작은 창으로 이미지 전체를 훑으며 픽셀 패턴을 뽑고 조합합니다. 표시한 단서는 사람이 보는 예시입니다.':step===SCENE.RGB?'학습하지 않은 설명용 CNN입니다. 사진을 32×32로 줄이고 빨강·초록·파랑 값을 분리합니다. 사진: Amanda Mills / CDC PHIL 13652.':
  step===SCENE.Conv2?'합성곱(Conv)은 작은 창에서 패턴을 찾습니다. 네 채널을 함께 읽는 필터 16개가 특징 맵 16장을 만듭니다.':
  step===SCENE.Conv1?'합성곱(Conv)은 작은 창에서 패턴을 찾습니다. 3×3 창의 세 색 채널과 필터를 곱해 더하고 편향을 더해, 출력 한 칸을 만듭니다.':
  L.kind==='relu'?'ReLU는 음수를 0으로 바꾸고, 양수와 0은 그대로 통과시킵니다. 모든 채널이 같은 규칙을 따릅니다.':
