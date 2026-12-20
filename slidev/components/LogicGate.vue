@@ -117,7 +117,7 @@ const plot = computed(() => {
         </g>
       </svg>
       <figcaption v-if="interactive && xor">점 안은 정답 · <b>색칠한 곳은 판정 1</b> · 고리는 오답</figcaption>
-      <figcaption v-else-if="interactive">점 안의 숫자는 정답, <b>색칠한 영역은 판정 1</b>입니다.</figcaption>
+      <figcaption v-else-if="interactive">점 안은 정답 · <b>색칠한 영역은 판정 1</b><br/>w₁x₁ + x₂ + b ≥ 0이면 포장</figcaption>
       <figcaption v-else>{{ xor ? '정답이 같은 점끼리 이으면 두 선이 교차합니다.' : '오른쪽 위의 점 (1, 1)만 정답이 1입니다.' }}</figcaption>
     </figure>
   </div>

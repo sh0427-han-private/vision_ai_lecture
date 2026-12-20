@@ -1,7 +1,7 @@
 <script setup>
 import { useId } from 'vue'
 
-defineProps({ scene: {type: String, required: true} })
+const props = defineProps({ scene: {type: String, required: true}, hideAnswer: Boolean })
 const id = useId()
 const cutout = 'M69 31Q68 21 74 17Q81 11 91 16Q99 21 96 33L94 38Q90 43 93 48L102 51Q114 58 114 75H49Q49 58 60 53L73 48Q78 44 73 39Z'
 const labels = {
@@ -12,7 +12,7 @@ const labels = {
 </script>
 
 <template>
-  <svg class="everyday-scene" viewBox="0 0 160 88" role="img" :aria-label="labels[scene]" :data-scene="scene">
+  <svg class="everyday-scene" viewBox="0 0 160 88" role="img" :aria-label="props.hideAnswer ? '왼쪽은 귀가 접힌 동물, 가운데는 산, 오른쪽은 귀가 뾰족한 동물' : labels[scene]" :data-scene="scene">
     <defs>
       <pattern :id="id+'-wall'" width="9" height="9" patternUnits="userSpaceOnUse">
         <path d="M0 9L9 0" stroke="#8199ac" stroke-width="1" opacity=".35"/>
@@ -31,7 +31,7 @@ const labels = {
       <circle cx="13" cy="12.5" r="2.3" fill="#7d96b0"/><circle cx="21" cy="12.5" r="2.3" fill="#9ab1ca"/>
       <path d="M122 10h21m-21 5h16" stroke="#849eb9" stroke-width="1.3" stroke-linecap="round"/>
       <g data-output="selection">
-        <rect x="6" y="25" width="46" height="54" rx="4" fill="#d9edd5" stroke="#085e4e" stroke-width="2.6"/>
+        <rect x="6" y="25" width="46" height="54" rx="4" fill="#d9edd5" :stroke="hideAnswer ? 'none' : '#085e4e'" stroke-width="2.6"/>
         <path d="M8 58q14-9 42 1v18H8Z" fill="#9bc27e"/>
         <path d="M19 63q0-11 7-15l10 2q9 4 9 13v12H18Z" fill="#96623b"/>
         <path d="M23 37q5-6 12-2l4 10-2 10-11 4-7-9Z" fill="#bd8554"/>
@@ -39,8 +39,10 @@ const labels = {
         <ellipse cx="28" cy="51" rx="8" ry="6" fill="#f2d4b1"/>
         <path d="M25 49h6l-3 3Z" fill="#392d2a"/>
         <circle cx="25" cy="43" r="1.35" fill="#392d2a"/><circle cx="32" cy="42.5" r="1.35" fill="#392d2a"/>
-        <circle cx="47" cy="72" r="8" fill="#08604f" stroke="white"/>
-        <path d="M43.5 72l2.5 2.5 4.5-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+        <g v-if="!hideAnswer" data-album-answer>
+          <circle cx="47" cy="72" r="8" fill="#08604f" stroke="white"/>
+          <path d="M43.5 72l2.5 2.5 4.5-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
       </g>
       <rect x="58" y="25" width="45" height="54" rx="4" fill="#d0e3f2"/>
       <circle cx="90" cy="39" r="6" fill="#f6e3b6"/>

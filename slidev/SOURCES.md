@@ -3,13 +3,18 @@
 - P01의 귀가 접힌 강아지와 뾰족한 귀의 고양이는 직접 그린 SVG입니다. P20은 기존 사과의 두 위치를 확대한 그림이며, 점수는 P36과 같은 `lesson/dense-example.js`의 가상 계산입니다. 실제 검출 결과가 아닙니다.
 - P28–30은 `lesson/calculations.js`의 가상 입력과 커널을 공유합니다. P37은 기존 두 원본과 밝기 변환을 비교합니다. P49의 작은 칸은 `lesson/inspection-monitor.js`의 가상 검증 집계이며 실제 공간 위치를 뜻하지 않습니다. P55는 기존 웨이퍼 SVG를 재사용합니다.
 
+- P10은 저장소의 사과 사진에서 (589, 224)를 중심으로 205×143픽셀을 잘랐습니다. [밝기와 잡음 변환](lesson/brown.js)은 RGB를 0.48배로 줄이거나 픽셀별로 −48~48의 같은 정수를 세 채널에 더해 0~255로 제한합니다. 노란 원의 숫자는 해당 화면의 픽셀 값입니다. 센서 실측치는 아닙니다.
+- P11의 [같은 사과 비교](components/AppleIdentity.vue)는 P10과 같은 로컬 사진 전체에서 RGB를 0.48배로 줄이거나 청회색 가림판을 겹친 모의 장면입니다. 막대는 세 장 모두 같은 좌표 (589, 224)에서 읽은 채널별 값이며 공통 범위는 0~255입니다. 세 번째 값은 가림판의 색입니다. 분류 모델을 실행하거나 인식률을 측정한 그림이 아닙니다.
+- P14의 [출력 예시](components/TaskExamples.vue)는 분류 점수 0.2와 0.8, 검출 점수 0.9, 분할 기준 0.5를 가정했습니다. 박스는 원본 사진 좌표이며 마스크는 손으로 그린 예시입니다. P20의 오분류는 별도 가상 모델의 점수입니다.
+- P31의 [채널 계산](lesson/channel-demo.js)은 가상 RGB 배열에서 가운데 칸의 채널별 응답을 더합니다. P47의 [학습·검증 곡선](lesson/training-terms.js)은 같은 축에 그린 가상 예시로, 오른쪽 최저점은 검증 손실 배열에서 구합니다.
+
 슬라이드별 참고 원문과 그림 출처입니다. 각 원문은 해당 개념과 계산을 확인하는 데 사용했습니다.
 
 - P08의 설비와 액적, P46의 금속 부품과 고리, P56–59의 보충 신발·가림은 직접 그린 교육용 장면입니다. 모델 실행, 실제 제품 결과 또는 성능을 기록한 자료가 아닙니다. 신발의 거리와 가림의 정답은 그림과 함께 만든 수치입니다.
 - P08은 [모의 60 FPS 원본과 공간 해상도 계산](lesson/fps-sampling.js)을 [설비 SVG](components/EquipmentFrame.vue)로 그린 예입니다. 15/60 FPS 시간축은 같은 원본을 골라 짜며, 가상의 액적과 흠집을 실제 공정 촬영이나 판정 데이터로 읽지 않습니다.
 - P01의 강아지 앨범과 P14의 앨범·청소기·화상 회의 장면은 직접 그린 SVG 예시입니다. 기기 화면의 캡처나 실제 모델 결과가 아닙니다. P02의 개념 영역도는 비율을 뜻하지 않습니다. P31의 RGB 배열과 출력은 [합성 입력과 계산 코드](lesson/channel-demo.js)로부터 그립니다.
 - P39의 사과 썸네일은 기존 반점 사진, 정상 사과 합성 이미지, `docs/assets/intro_photos/apple.webp`, `docs/assets/generated/capture_conditions.jpg`의 첫 장면입니다. 사과 ID·정답·프레임은 분할 설명용이며 실제 관측치가 아닙니다.
-- P04: [Central Park in Autumn](https://commons.wikimedia.org/wiki/File:Central_Park_in_Autumn.jpg), Paul Harrison / Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Commons의 1,280×853 미리보기를 같은 크기의 RGB PNG로 변환한 사진입니다. 보관용 원본 해상도가 아닙니다. 제공받은 시연 자료의 PNG를 바이트 그대로 사용합니다(SHA-256: 8473b68d435a26e2b640a107fcf9b9428c39b15ec4524f051c305f05dca54975). 채널 분리·부분 확대·숫자 표시는 교육용 변형이며 사진 및 변형에 같은 라이선스를 적용합니다.
+- P02·P04: [Central Park in Autumn](https://commons.wikimedia.org/wiki/File:Central_Park_in_Autumn.jpg), Paul Harrison / Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Commons의 1,280×853 미리보기를 같은 크기의 RGB PNG로 변환한 사진입니다. 보관용 원본 해상도가 아닙니다. 제공받은 시연 자료의 PNG를 바이트 그대로 사용합니다(SHA-256: 8473b68d435a26e2b640a107fcf9b9428c39b15ec4524f051c305f05dca54975). P02의 노란 틀과 P04의 확대 영역은 원본의 (852, 537)에서 시작하는 동일한 160×160 영역입니다. 초점 위치는 수업용으로 표시했습니다. P04 마지막 화면의 5×5 숫자는 직전 장면에서 분리한 R 채널의 값입니다. 채널 분리·부분 확대·숫자 표시는 교육용 변형이며 사진 및 변형에 같은 라이선스를 적용합니다.
 - 사과 사진 두 장은 본 저장소의 교육용 생성 자산입니다. P03의 타원과 P14/P40의 박스 및 마스크는 직접 그린 설명용 주석입니다. [기존 이미지 기록](../assets/SOURCES.md)
 - P35는 저장소의 사과 사진을 실제 ImageNet 사전학습 SqueezeNet1.1에서 추론했습니다. 가중치 URL, 원본 해시, 전처리 및 출력 층·채널은 [계산 기록](figures/apple-feature-maps.json)에 기록했습니다. [재현 스크립트](scripts/render_feature_maps.py)는 같은 입력에서 [특징 맵과 최종 분류 점수](figures/apple-forward.json)를 함께 검증합니다.
 - P35 따라 보기: [torchvision 0.24.1의 SqueezeNet1.1](https://github.com/pytorch/vision/blob/v0.24.1/torchvision/models/squeezenet.py#L53-L95)과 공식 `IMAGENET1K_V1` 클래스 이름을 사용합니다. 중간 특징 맵은 채널마다 2–99 백분위로 밝기를 조정합니다. 분류부의 후보 지도 세 장은 세 지도 전체의 최댓값을 기준으로 같은 밝기 척도를 쓰며, 위치별 반응은 물체의 경계나 판정 이유를 의미하지 않습니다. 지도 평균은 색으로 변환하기 전의 값으로 구합니다. 표시 점수는 반올림한 모델 출력이며 확률이나 검사 성능이 아닙니다.

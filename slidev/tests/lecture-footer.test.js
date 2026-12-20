@@ -12,6 +12,13 @@ test('credit belongs only to the common numbered footer; the cover remains title
   const folio = read('components/LectureFolio.vue')
   assert.ok(folio.includes(credit))
   assert.ok(folio.indexOf(credit) < folio.indexOf('{{ number }}'))
-  assert.ok(footer.includes('{{ foot }}'))
+  for (const component of [source, read('components/ConvolutionSample.vue'), read('components/CnnAppleWalk.vue')]) {
+    const content = component.match(/<footer\b[^>]*>([\s\S]+?)<\/footer>/)[1]
+    assert.match(content.trim(), /^<LectureFolio [^>]+\/>$/)
+    assert.doesNotMatch(component, /lecture-takeaway|\bfoot:/)
+  }
+  for (const id of 'ABCDEFGHI') {
+    assert.doesNotMatch(read('units/' + id + '.md'), /\bfoot=/)
+  }
   assert.ok(!read('slides.md').includes(credit))
 })

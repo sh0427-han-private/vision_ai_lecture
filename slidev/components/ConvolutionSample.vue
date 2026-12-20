@@ -66,8 +66,8 @@ if (props.stage === 'practice') {
     <header>
       <p class="topic">특징 추출 · {{ stages[stage] }}</p>
       <h1>{{ title }}</h1>
-      <p v-if="stage === 'concept'" class="lead">포장 문제에서 두 숫자에 가중치를 곱했죠. 이번에는 픽셀 아홉 개로 왼쪽과 오른쪽 중 어느 쪽이 더 밝은지 알아봅니다.</p>
-      <p v-else-if="stage === 'worked'" class="lead">왜 −6이 나왔을까요? 파란 열은 1을 곱해 그대로 두고, 주황 열은 −1을 곱해 부호를 바꿉니다. 아홉 칸을 모두 더해 보세요.</p>
+      <p v-if="stage === 'concept'" class="lead">포장 예시에서는 두 입력에 가중치를 곱해 더했습니다. 이번에는 이웃한 픽셀 아홉 개로 밝기 차이를 구합니다.</p>
+      <p v-else-if="stage === 'worked'" class="lead">파란 열은 더하고 주황 열은 뺍니다. 가운데 열에 0을 곱하면 그 칸의 밝기가 달라져도 결과는 같습니다.</p>
       <p v-else-if="pixelValue === 7 && selected(0, 1)" class="lead">같은 픽셀의 밝기를 2에서 7로 바꾸자 첫 출력은 −6 그대로이고, 둘째 출력은 12에서 17로 바뀝니다.</p>
       <p v-else-if="pixelValue === 7 && selected(0, 0)" class="lead">첫 창의 가중치는 이 자리에서 0입니다. 창을 한 칸 옮겨도 그대로일까요?</p>
       <p v-else class="lead">밝기를 2에서 7로 올리기 전에 예측해 보세요. 특징 맵 첫 행에서 어느 값이 달라질까요?</p>
@@ -80,7 +80,7 @@ if (props.stage === 'practice') {
           <i v-for="(value, i) in input.flat()" :key="i" :class="{ emphasized: inWindow(Math.floor(i / 5), i % 5) }"
             :style="{ background: 'hsl(210 12% ' + (12 + value * 9) + '%)', color: value < 4 ? 'white' : '#102338' }">{{ value }}</i>
         </div>
-        <p>테두리 안의 3×3 영역을 봅니다.</p>
+        <p>3×3 창을 한 칸씩 옮깁니다.</p>
       </section>
       <span class="arrow" aria-hidden="true">→</span>
       <section class="panel">
@@ -88,7 +88,7 @@ if (props.stage === 'practice') {
         <div class="kernel-diagram" role="img" aria-label="각 행의 왼쪽은 더하고, 가운데는 무시하고, 오른쪽은 뺍니다.">
           <i v-for="(w, i) in edgeKernel.flat()" :key="i">{{ w > 0 ? '+' : '' }}{{ mathNumber(w) }}</i>
         </div>
-        <p>왼쪽 합 12에서 오른쪽 합 18을 뺍니다.</p>
+        <p>왼쪽 12 − 오른쪽 18 = −6 · 오른쪽이 더 밝음</p>
       </section>
       <span class="arrow" aria-hidden="true">→</span>
       <section class="panel">
@@ -96,7 +96,7 @@ if (props.stage === 'practice') {
         <div class="output-diagram" role="img" :aria-label="'왼쪽 위 출력은 ' + output[0][0]">
           <i v-for="index in 9" :key="index" :class="{ emphasized: index === 1 }">{{ index === 1 ? mathNumber(output[0][0]) : '' }}</i>
         </div>
-        <p>결과가 음수이므로 오른쪽이 더 밝습니다.</p>
+        <p>위치별 결과를 모은 표가 특징 맵입니다.</p>
       </section>
     </div>
 
@@ -150,9 +150,6 @@ if (props.stage === 'practice') {
     </div>
 
     <footer>
-      <p class="lecture-takeaway" v-if="stage === 'concept'">같은 커널을 옮겨 적용하면 위치마다 얻은 반응이 특징 맵을 이룹니다.</p>
-      <p class="lecture-takeaway" v-else-if="stage === 'worked'">첫 행은 1 + 0 − 3 = −2입니다. 가운데 열은 0을 곱하므로 이 열의 밝기가 달라져도 결과는 같습니다. 편향은 0입니다.</p>
-      <p class="lecture-takeaway" v-else>출력 칸을 바꾸면 같은 커널이 이동합니다. 바꾼 픽셀을 읽지 않는 창은 영향을 받지 않습니다.</p>
       <LectureFolio v-if="number" :number="number" />
     </footer>
   </article>
@@ -310,7 +307,6 @@ if (props.stage === 'practice') {
   cursor: pointer;
 }
 
-.convolution-sample footer { display: flex; justify-content: space-between; gap: 24px; margin-top: auto; padding-top: 11px; border-top: 1px solid #bddbdc; color: var(--teal); }
-.convolution-sample footer p { margin: 0; color: inherit; font-size: 20px; font-weight: 700; }
+.convolution-sample footer { display: flex; justify-content: flex-end; margin-top: auto; padding-top: 11px; border-top: 1px solid #bddbdc; color: var(--teal); }
 .convolution-sample footer span { color: #334963; font-size: 19px; }
 </style>

@@ -63,7 +63,7 @@ onBeforeUnmount(stop)
               <span>{{ timeLabel(frame.ms) }}</span>
             </li>
           </ol>
-          <p>같은 카메라로 얻은 프레임을 시간순으로 모으면 영상이 됩니다.</p>
+          <p>RGB 사진(H×W×3)을 시간순으로 T장 쌓으면 T×H×W×3입니다.</p>
         </section>
       </div>
       <aside class="summary">

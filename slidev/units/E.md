@@ -5,7 +5,7 @@ concept: dataset
 title: "운영 중 만날 조건을 사진에 담습니다"
 ---
 
-<LectureSlide number="P37" concept="dataset" title="운영 중 만날 조건을 사진에 담습니다" lead="밝은 정상과 어두운 불량만 모으면 밝기만으로도 모두 맞힙니다. 이 규칙이 틀리는 사진 두 장을 찾아보세요." foot="웨이퍼 흠집을 검사할 때도 조명마다 정상과 불량을 함께 모읍니다. 그래야 밝기만으로 답을 맞힐 수 없습니다.">
+<LectureSlide number="P37" concept="dataset" title="운영 중 만날 조건을 사진에 담습니다" lead="위치가 달라져도 같은 필터를 썼습니다. 밝기가 달라져도 반점을 찾을까요? 밝기만 믿으면 틀리는 사진 두 장을 찾아보세요.">
 <DatasetConditions />
 </LectureSlide>
 
@@ -24,7 +24,7 @@ concept: split
 title: "학습·검증·테스트는 서로 다른 일을 합니다"
 ---
 
-<LectureSlide number="P38" concept="split" title="학습·검증·테스트는 서로 다른 일을 합니다" lead="학습으로 가중치를 맞추고, 검증에서 모델과 알림 기준을 고릅니다. 테스트에선 모델과 기준을 둘 다 고정합니다." foot="700·150·150장은 교육용 예시입니다. 최종 테스트 결과를 보고 다시 고르면 그 테스트는 더 이상 독립 평가가 아닙니다.">
+<LectureSlide number="P38" concept="split" title="학습·검증·테스트는 서로 다른 일을 합니다" lead="학습으로 가중치를 맞추고, 검증으로 모델과 기준을 고릅니다. 테스트에서는 둘 다 고정합니다.">
 <StudySplit />
 </LectureSlide>
 
@@ -44,7 +44,7 @@ title: "같은 사과의 사진을 한 집합에 모읍니다"
 clicks: 1
 ---
 
-<LectureSlide number="P39" concept="leakage" title="같은 사과의 사진을 한 집합에 모읍니다" lead="낱장 분할에서는 같은 사과 C1·C2가 학습과 테스트로 갈립니다. 새 사과를 평가하려면 어떻게 묶어야 할까요?" foot="현장도 같은 웨이퍼의 사진은 한 집합에 둡니다. 새 로트에서도 통할지 보려면 로트를 통째로 시험용으로 남깁니다.">
+<LectureSlide number="P39" concept="leakage" title="같은 사과의 사진을 한 집합에 모읍니다" lead="같은 사과의 사진 C1과 C2가 학습과 테스트에 나뉘면 새 사과를 알아보는 실력을 잴 수 있을까요?">
 <SplitLab />
 </LectureSlide>
 
@@ -62,7 +62,7 @@ concept: augment
 title: "사진을 자르거나 확대하면 정답 위치도 옮깁니다"
 ---
 
-<LectureSlide number="P40" concept="augment" title="사진을 자르거나 확대하면 정답 위치도 옮깁니다" lead="왼쪽 사진을 잘라 확대해도 새로 촬영한 사진은 아닙니다. 반점의 정답 박스도 사진을 따라 옮깁니다." foot="촬영한 묶음을 먼저 나눈 뒤 학습용 사진만 증강합니다. 원본과 변환본은 다른 집합에 두지 않습니다.">
+<LectureSlide number="P40" concept="augment" title="사진을 자르거나 확대하면 정답 위치도 옮깁니다" lead="학습 사진을 확대할 때 정답 박스도 함께 옮깁니다. 반점이 통째로 잘려 나가도 원래 정답을 써도 될까요?">
 <AppleComparisons :cases="[[&quot;기준 이미지&quot;,&quot;사과와 정답 박스&quot;,{&quot;mode&quot;:&quot;box&quot;}],[&quot;같은 내용 확대&quot;,&quot;사과 위치를 확대하면 박스도 함께 확대&quot;,{&quot;mode&quot;:&quot;box&quot;,&quot;zoom&quot;:true}]]" />
 </LectureSlide>
 

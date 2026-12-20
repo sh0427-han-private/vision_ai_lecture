@@ -58,7 +58,7 @@ const chartY = count => 138 - count * 2.16
             <text :x="chartX(threshold) + 5" y="17" fill="#935820">기준 {{ threshold.toFixed(2) }}</text>
             <text x="357" y="168" text-anchor="end" fill="#536b78">불량 점수 →</text>
           </svg>
-          <figcaption>회색 · 실제 정상　 초록 · 실제 불량</figcaption>
+          <figcaption>회색 정상 · 초록 불량　│　놓침 {{ metrics.fn }}건 · 오경보 {{ metrics.fp }}건</figcaption>
         </figure>
         <section aria-live="polite">
           <h2>정답 × 예측</h2>
