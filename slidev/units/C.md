@@ -5,12 +5,12 @@ concept: cnn-why
 title: "작은 무늬가 어디에 있어도 찾아야 합니다"
 ---
 
-<LectureSlide number="P19" concept="cnn-why" title="작은 무늬가 어디에 있어도 찾아야 합니다" lead="컨베이어에서 사과 위치가 달라지면 반점도 사진 속 다른 곳에 잡힙니다. 위치마다 새 규칙이 필요할까요?" foot="작은 창을 옮겨도 같은 계산을 씁니다. 위치마다 필터를 따로 배울 때보다 학습할 가중치가 적습니다.">
+<LectureSlide number="P19" concept="cnn-why" title="작은 무늬가 어디에 있어도 찾아야 합니다" lead="반점의 넓이를 재려면 먼저 반점을 찾아야 합니다. 합성곱 신경망(CNN)은 작은 창을 옮겨도 같은 계산으로 무늬를 찾습니다.">
 <LocalWindowStory />
 </LectureSlide>
 
 <!--
-반점을 감싼 창은 사진과 같은 양만큼 이동하므로 두 창에서 원본의 같은 영역을 보고 있습니다. 창의 크기와 커널의 가중치는 유지됩니다. 실제 필터 결과가 아니라 국소 연결과 가중치 공유를 보여 주는 도식입니다. 창은 함께 움직여도 최종 판정이 반드시 같다는 뜻은 아닙니다. P17처럼 촬영 조건과 규칙이 안정적이면 CNN이 필요하지 않을 수도 있습니다.
+반점을 감싼 창은 사진과 같은 양만큼 이동하므로 두 창에서 원본의 같은 영역을 보고 있습니다. 창의 크기와 커널의 가중치는 유지됩니다. 위치마다 필터를 따로 배울 때보다 필요한 가중치가 적습니다. 이 장에서 다루는 변화는 위치입니다. 가려진 표면까지 복원할 수는 없습니다. 실제 필터 결과가 아니라 국소 연결과 가중치 공유를 보여 주는 도식입니다. 창은 함께 움직여도 최종 판정이 반드시 같다는 뜻은 아닙니다. P17처럼 촬영 조건과 규칙이 안정적이면 CNN이 필요하지 않을 수도 있습니다.
 
 참고
 - Stanford CS231n, Conv Layer 및 Pooling Layer: https://cs231n.github.io/convolutional-networks/
@@ -23,7 +23,7 @@ concept: cnn-overview
 title: "합성곱 신경망은 특징을 모아 예측합니다"
 ---
 
-<LectureSlide number="P20" concept="cnn-overview" title="합성곱 신경망은 특징을 모아 예측합니다" lead="이 사과에는 반점이 있습니다. 합성곱 신경망(CNN)이 더 높은 점수를 고르면 반점을 제대로 찾은 걸까요?" foot="64×64 가상 검사는 불량을 놓쳤습니다. 다음 장에서는 숫자 두 개로 점수를 만드는 법을 연습합니다.">
+<LectureSlide number="P20" concept="cnn-overview" title="합성곱 신경망은 특징을 모아 예측합니다" lead="이제 사진 한 장을 정상과 불량으로 분류합니다. 64×64 사진을 쓰는 가상 검사에서 높은 점수를 고르면 정답과 일치할까요?">
 <InspectionOverview />
 </LectureSlide>
 
@@ -42,7 +42,7 @@ concept: perceptron
 title: "입력에 가중치를 곱해 판단 점수를 만듭니다"
 ---
 
-<LectureSlide number="P21" concept="perceptron" title="입력에 가중치를 곱해 판단 점수를 만듭니다" lead="퍼셉트론은 여러 단서의 점수를 모아 하나의 ‘예/아니오’를 내는 작은 판정기입니다. 지금은 사진 검사가 아닌 포장 연습입니다. 초록은 1, 빨강은 0입니다." foot="가중치는 입력이 커질 때 점수를 어느 쪽으로 얼마나 바꿀지 정합니다. 편향은 입력이 모두 0일 때의 시작 점수입니다.">
+<LectureSlide number="P21" concept="perceptron" title="입력에 가중치를 곱해 판단 점수를 만듭니다" lead="점수는 어떻게 만들까요? 뉴런 하나로 포장 여부를 정해 봅시다. 이 퍼셉트론은 초록 1과 빨강 0을 받아 예·아니오로 답합니다.">
 <GateExample />
 </LectureSlide>
 
@@ -60,7 +60,7 @@ concept: and-rule
 title: "AND의 정답은 두 입력이 모두 1일 때입니다"
 ---
 
-<LectureSlide number="P22" concept="and-rule" title="AND의 정답은 두 입력이 모두 1일 때입니다" lead="주문 조건은 ‘초록 사과 두 개’입니다. 초록은 1, 빨강은 0으로 놓으면 어떤 상자를 포장해야 할까요?" foot="가로축은 왼쪽 사과(x₁), 세로축은 오른쪽 사과(x₂)입니다. 점 안의 숫자는 주문 조건에 따른 정답입니다.">
+<LectureSlide number="P22" concept="and-rule" title="AND의 정답은 두 입력이 모두 1일 때입니다" lead="가로축은 왼쪽 사과, 세로축은 오른쪽 사과입니다. 두 사과가 모두 초록인 점은 어디일까요?">
 <LogicGate kind="and" />
 </LectureSlide>
 
@@ -79,7 +79,7 @@ title: "직선을 움직여 AND의 정답을 맞춰봅니다"
 clicks: 1
 ---
 
-<LectureSlide number="P23" concept="and-gate" title="직선을 움직여 AND의 정답을 맞춰봅니다" lead="초록 사과 두 개만 포장하려면 직선이 어디를 지나야 할까요? w₁을 바꾸면 선이 기울고, b를 바꾸면 평행하게 움직입니다." foot="w₂를 1로 고정해 z = w₁x₁ + x₂ + b가 0 이상이면 포장합니다. 직접 경계를 바꿔 보는 실습이며 모델이 학습하는 과정은 아닙니다.">
+<LectureSlide number="P23" concept="and-gate" title="직선을 움직여 AND의 정답을 맞춰봅니다" lead="가중치(Weight)는 입력의 영향력, 편향(Bias)은 시작 점수입니다. w₁과 b를 하나씩 움직여 보세요.">
 <LogicGate kind="and" interactive />
 </LectureSlide>
 
@@ -99,7 +99,7 @@ concept: xor-rule
 title: "XOR의 정답은 두 입력이 다를 때입니다"
 ---
 
-<LectureSlide number="P24" concept="xor-rule" title="XOR의 정답은 두 입력이 다를 때입니다" lead="이번 주문은 ‘빨강 하나, 초록 하나’입니다. 같은 네 상자에서 포장할 두 상자를 찾아보세요." foot="교차점은 두 선분에 모두 속합니다. 따라서 한 직선 양쪽에 포장할 상자와 제외할 상자를 따로 모을 수 없습니다.">
+<LectureSlide number="P24" concept="xor-rule" title="XOR의 정답은 두 입력이 다를 때입니다" lead="빨강 하나와 초록 하나만 포장합니다. 대각선으로 마주 보는 두 점을 직선 하나로 가를 수 있을까요?">
 <LogicGate kind="xor" />
 </LectureSlide>
 
@@ -117,7 +117,7 @@ concept: nonlinear
 title: "직선 관계만 이어도 결과는 직선 관계입니다"
 ---
 
-<LectureSlide number="P25" concept="nonlinear" title="직선 관계만 이어도 결과는 직선 관계입니다" lead="직선 하나로는 두 색 조합을 가르지 못했습니다. 입력을 하나로 줄여, 계산을 두 번 하면 그래프가 꺾이는지 봅시다." foot="두 층의 계산을 합쳐도 한 직선이라 XOR은 그대로 나뉘지 않습니다. 다음 장에서는 입력에 따라 다르게 작동하는 연산을 봅니다.">
+<LectureSlide number="P25" concept="nonlinear" title="직선 관계만 이어도 결과는 직선 관계입니다" lead="두 층을 합쳐도 그래프가 직선이면 XOR의 두 조합을 구분할 수 없습니다.">
 <TransferPlot />
 </LectureSlide>
 
@@ -138,7 +138,7 @@ clicks: 1
 ---
 
 <NeuralCueBeat v-slot="{ network }">
-<LectureSlide number="P26" concept="relu" title="ReLU는 음수를 0으로 바꿉니다" :lead="network ? '작은 신경망은 사과 두 개가 같은 색인지 어떻게 알까요? 빨강은 0, 초록은 1입니다. 각 층의 숫자를 왼쪽부터 따라가 보세요.' : '이번에는 음수만 0으로 바꾸고 양수는 그대로 둡니다. 표에서 −1과 1을 각각 읽고, 그래프가 어디서 꺾이는지 보세요.'" :foot="network ? '여기서는 가중치와 편향을 정해 두었습니다. 딥러닝은 이런 중간 계산을 여러 층으로 쌓고 가중치와 편향을 데이터에서 학습합니다.' : 'ReLU는 0에서 기울기가 바뀝니다. 이렇게 한 직선으로 나타낼 수 없는 관계를 비선형이라고 합니다.'">
+<LectureSlide number="P26" concept="relu" title="ReLU는 음수를 0으로 바꿉니다" :lead="network ? '뉴런을 층으로 연결한 것이 신경망입니다. 앞 층의 출력이 다음 층의 입력이 되는 과정을 따라가 보세요.' : '음수는 0으로, 양수는 그대로 보냅니다. 0에서 꺾여 직선 하나로 표현할 수 없는 비선형 함수입니다.'">
 <NeuralCue3D v-if="network" />
 <TransferPlot v-else relu />
 </LectureSlide>
@@ -162,7 +162,7 @@ title: "XOR에 선형과 비선형 경계를 적용해봅니다"
 clicks: 1
 ---
 
-<LectureSlide number="P27" concept="xor-gate" title="XOR에 선형과 비선형 경계를 적용해봅니다" lead="빨강 하나와 초록 하나만 포장합니다. 같은 네 상자에서 직선을 한 번 꺾으면 어느 상자의 판정이 달라질까요?" foot="네 상자의 정답은 그대로입니다. 색칠한 쪽에 들어가면 포장한다는 판정입니다.">
+<LectureSlide number="P27" concept="xor-gate" title="XOR에 선형과 비선형 경계를 적용해봅니다" lead="색칠한 쪽은 포장합니다. 직선을 한 번 꺾으면 네 상자 중 어느 판정이 바뀔까요?">
 <LogicGate kind="xor" interactive />
 </LectureSlide>
 

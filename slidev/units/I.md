@@ -5,7 +5,7 @@ concept: visual-similarity
 title: "무엇을 특징으로 삼느냐에 따라 닮은 신발이 달라집니다"
 ---
 
-<LectureSlide number="P56" concept="visual-similarity" title="무엇을 특징으로 삼느냐에 따라 닮은 신발이 달라집니다" lead="보충 1/4 · 파란 운동화 A의 색을 볼 때와 모양을 볼 때, 무엇이 가장 가까울까요?" foot="가까울수록 고른 특징이 비슷합니다. 같은 종류나 같은 제품이라는 뜻은 아니며, 좌표는 모델이 계산한 값이 아닙니다.">
+<LectureSlide number="P56" concept="visual-similarity" title="무엇을 특징으로 삼느냐에 따라 닮은 신발이 달라집니다" lead="사과를 알아볼 때 어떤 단서를 썼나요? 이번에는 신발의 색과 모양 중 무엇을 보느냐에 따라 가장 닮은 신발이 달라집니다.">
   <ShoeSimilarityLesson />
 </LectureSlide>
 
@@ -20,7 +20,7 @@ concept: embedding-neighbors
 title: "특징 공간에서 가까운 신발을 찾아봅니다"
 ---
 
-<LectureSlide number="P57" concept="embedding-neighbors" title="특징 공간에서 가까운 신발을 찾아봅니다" lead="보충 2/4 · A와 가장 가까운 신발 및 거리가 먼저 보입니다. 궁금하면 기준 신발과 특징을 바꿔 보세요." foot="고른 특징의 숫자 좌표 사이를 잰 거리입니다. 픽셀 사이 거리나 정확도가 아닙니다.">
+<LectureSlide number="P57" concept="embedding-neighbors" title="특징 공간에서 가까운 신발을 찾아봅니다" lead="가상 좌표에서 잰 거리는 특징이 얼마나 비슷한지 나타냅니다. 픽셀 사이 거리나 정확도가 아닙니다.">
   <ShoeSimilarityLesson interactive />
 </LectureSlide>
 
@@ -36,7 +36,7 @@ title: "가린 부분의 원래 픽셀로 배울 수 있습니다"
 clicks: 1
 ---
 
-<LectureSlide number="P58" concept="masked-learning" title="가린 부분의 원래 픽셀로 배울 수 있습니다" lead="보충 3/4 · 운동화의 일부를 가렸습니다. 원래 픽셀은 한 번 넘기면 보입니다." foot="원본에서 정답을 얻는 자기지도 학습의 한 예입니다. 가운데 그림은 직접 그린 예측 예시이며, 모델을 실행한 결과가 아닙니다.">
+<LectureSlide number="P58" concept="masked-learning" title="가린 부분의 원래 픽셀로 배울 수 있습니다" lead="검색에 쓸 특징을 이름표 없이 어떻게 배울까요? 사진 일부를 가리고 원래 픽셀을 맞히며 배우는 자기지도 학습을 살펴봅니다.">
   <MaskedPatchDemo />
 </LectureSlide>
 
@@ -52,7 +52,7 @@ title: "무엇에서 학습 신호를 얻는지 비교합니다"
 clicks: 1
 ---
 
-<LectureSlide number="P59" concept="learning-signals" title="무엇에서 학습 신호를 얻는지 비교합니다" lead="보충 4/4 · 가린 칸이 틀렸는지 알려 줄 정보는 무엇일까요? 한 번 넘기거나 직접 골라 확인하세요." foot="배운 특징을 새 과제에 재사용할 수는 있지만, 가까운 거리나 복원 성공이 분류나 품질 검사의 정확도를 보장하지는 않습니다.">
+<LectureSlide number="P59" concept="learning-signals" title="무엇에서 학습 신호를 얻는지 비교합니다" lead="사람이 붙인 이름, 사진끼리의 관계, 가리기 전 픽셀 중 무엇으로 틀린 답을 알 수 있을까요?">
   <ShoeLearningCheck />
 </LectureSlide>
 

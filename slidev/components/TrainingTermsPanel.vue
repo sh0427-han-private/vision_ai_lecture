@@ -3,6 +3,9 @@ import { trainingCounts as c, sgdExample as s, lossExamples, epochAxis, lossAxis
 defineProps({ topic: { type: String, required: true } })
 const x = epoch => 28 + (epoch - epochAxis[0]) / (epochAxis[1] - epochAxis[0]) * 178
 const y = value => 112 - (value - lossAxis[0]) / (lossAxis[1] - lossAxis[0]) * 101
+const validation = lossExamples.find(item => item.id === 'overfit').validation
+const minimum = Math.min(...validation)
+const bestEpoch = validation.indexOf(minimum) + 1
 const line = values => values.map((v, i) => [x(i+1), y(v)].join(',')).join(' ')
 </script>
 
@@ -24,12 +27,14 @@ const line = values => values.map((v, i) => [x(i+1), y(v)].join(',')).join(' ')
     </template>
     <template v-else-if="topic === 'update'">
       <p class="eyebrow">P42의 숫자 예제 · 가중치 W 하나</p>
-      <h2>기울기를 구하는 일과, 값을 바꾸는 일은 달라요</h2>
-      <div class="update-flow"><div><b>역전파</b><span>기울기 <strong>−12</strong>: 지금 W를 조금 키우면 손실이 줄어드는 방향입니다. 이때 W는 그대로 0.5입니다.</span></div><i aria-hidden="true">→</i><div><b>옵티마이저 <small>Optimizer</small></b><span>기울기를 받아 <strong>W를 어떻게 바꿀지</strong> 정합니다.</span></div></div>
+      <h2>기울기를 구한 뒤 가중치를 바꿉니다</h2>
+      <div class="update-flow"><div><b>역전파</b><span>기울기는 <strong>−12</strong>입니다. W를 조금 키우면 손실이 줄어듭니다. 아직 W는 그대로 0.5입니다.</span></div><i aria-hidden="true">→</i><div><b>옵티마이저 <small>Optimizer</small></b><span>기울기를 받아 <strong>W를 어떻게 바꿀지</strong> 정합니다.</span></div></div>
       <div class="ruler" role="img" aria-label="같은 출발 가중치 0.5에서 학습률 0.05이면 1.1까지, 0.10이면 1.7까지 이동">
-        <div v-for="(choice, i) in s.choices" :key="choice.rate" class="run"><b>학습률 {{ choice.rate.toFixed(2) }}</b><span class="start">{{ s.weight.toFixed(1) }}</span><i :class="{ longer: i }"></i><strong>{{ choice.end.toFixed(1) }}</strong></div>
+        <div v-for="choice in s.choices" :key="choice.rate" class="run"><b>학습률 {{ choice.rate.toFixed(2) }}</b><span class="start">{{ s.weight.toFixed(1) }}</span>
+          <div class="track"><i :style="{ width: (choice.end - s.weight) / (2 - s.weight) * 100 + '%' }"></i><strong>{{ choice.end.toFixed(1) }}</strong></div>
+          <span>목표 W = 2</span></div>
       </div>
-      <p class="callout">기본 SGD 한 걸음: <b>새 W = 현재 W − 학습률 × 기울기</b></p>
+      <p class="callout">확률적 경사하강법(SGD) 한 걸음　 <b>새 W = 현재 W − 학습률 × 기울기</b></p>
       <p class="hint">학습률(learning rate)은 한 걸음의 크기를 조절합니다. 큰 걸음이 항상 더 좋은 것은 아닙니다.</p>
     </template>
     <template v-else>
@@ -45,11 +50,16 @@ const line = values => values.map((v, i) => [x(i+1), y(v)].join(',')).join(' ')
             <g class="ticks"><text x="22" y="16" text-anchor="end">1</text><text x="22" y="115" text-anchor="end">0</text><text x="28" y="131">1</text><text x="206" y="131" text-anchor="end">8 에폭</text></g>
             <polyline :points="line(item.train)" fill="none" stroke="#11558b" stroke-width="3.3" stroke-linejoin="round"/>
             <polyline :points="line(item.validation)" fill="none" stroke="#a34608" stroke-width="3.3" stroke-dasharray="7 4" stroke-linejoin="round"/>
+            <g v-if="item.id === 'overfit'" data-validation-minimum>
+              <line :x1="x(bestEpoch)" :x2="x(bestEpoch)" :y1="y(minimum)" y2="112" stroke="#a34608" stroke-dasharray="3 3"/>
+              <circle :cx="x(bestEpoch)" :cy="y(minimum)" r="5" stroke="#a34608" fill="white" stroke-width="2.5"/>
+              <text :x="x(bestEpoch)" y="131" text-anchor="middle" class="best-epoch">{{ bestEpoch }}</text>
+            </g>
           </svg>
           <figcaption>{{ item.takeaway }}</figcaption>
         </figure>
       </div>
-      <p class="hint">곡선은 진단의 단서이지 원인의 증명은 아닙니다. 모델·에폭 선택에는 검증셋을, 마지막 독립 평가에는 테스트셋을 씁니다.</p>
+      <p class="hint">오른쪽 그래프에서 검증 손실은 {{ bestEpoch }}에폭에 {{ minimum }}로 가장 낮습니다. 검증 결과로 모델을 고르고 별도 테스트로 평가합니다.</p>
     </template>
   </section>
 </template>
@@ -74,11 +84,13 @@ const line = values => values.map((v, i) => [x(i+1), y(v)].join(',')).join(' ')
 .update-flow > div { display:grid; } .update-flow b {font-size:19px;} .update-flow i {font-style:normal; font-size:23px;}
 .ruler { display:grid; gap:9px; margin:11px 0 14px; }
 .run { display:flex; gap:9px; align-items:center; font-size:17px; } .run b { min-width:125px; }
-.run i { display:block; width:22%; height:4px; background:#176b75; position:relative; }
-.run i::after { content:''; position:absolute; right:0; top:-4px; border:6px solid transparent; border-right:0; border-left:9px solid #176b75; } .run i.longer {width:44%;}
+.track { display:flex; align-items:center; width:50%; gap:10px; height:24px; border-right:2px solid #956234; background:linear-gradient(#b5c8d4,#b5c8d4) center/100% 1px no-repeat; }
+.track strong { background:white; padding:0 3px; }
+.run i { display:block; height:4px; background:#176b75; position:relative; }
+.run i::after { content:''; position:absolute; right:0; top:-4px; border:6px solid transparent; border-right:0; border-left:9px solid #176b75; }
 .key, .key span {display:flex; align-items:center; gap:8px; } .term-sheet .key { gap:22px; margin-top:9px; font-size:15px; }
 .key i { display:inline-block; width:30px; border-top:3px solid #11558b; } .key i.dash { border-top-style:dashed; border-color:#a34608; }
 .charts {gap:10px; margin:9px 0 4px;} .charts h3 {font-size:19px; line-height:1.25;} .charts small {display:block;}
-.charts svg {width:100%; height:122px;display:block;} .charts .ticks { fill:#3c5260;font:12px sans-serif; }
+.charts svg {width:100%; height:122px;display:block;} .charts .best-epoch { fill:#923c0c; font:700 13px sans-serif; } .charts .ticks { fill:#3c5260;font:12px sans-serif; }
 .charts figcaption { font-size:15px;line-height:1.4; font-weight:600; }
 </style>

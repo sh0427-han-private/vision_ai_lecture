@@ -10,8 +10,9 @@ import { localPhotoWindows } from '../lesson/local-window.js'
         <svg viewBox="0 0 120 38" aria-hidden="true">
           <path d="M2 19H108M95 7L108 19L95 31" />
         </svg>
-        <strong>같은 가중치</strong>
-        <span>창만 옮깁니다</span>
+        <strong>같은 필터</strong>
+        <AppleView crop="533 168 112 112" />
+        <span>두 창 안의 무늬</span>
       </aside>
       <figure>
         <h2>{{ i === 0 ? '첫 번째 위치' : '두 번째 위치' }}</h2>
@@ -20,7 +21,7 @@ import { localPhotoWindows } from '../lesson/local-window.js'
           <rect :x="x" :y="y" :width="size" :height="size" fill="none" stroke="#142a47" stroke-width="10" />
           <rect class="scan-window" :x="x" :y="y" :width="size" :height="size" fill="none" stroke="#ffdc75" stroke-width="6" />
         </svg>
-        <figcaption>{{ i === 0 ? '작은 창 안의 밝기와 색을 함께 살핍니다.' : '다른 위치에도 같은 계산을 적용합니다.' }}</figcaption>
+        <figcaption>{{ i === 0 ? '작은 창 안의 색과 밝기를 읽습니다.' : '같은 필터를 다시 써서 배울 값이 줄어듭니다.' }}</figcaption>
       </figure>
     </template>
   </section>
@@ -32,6 +33,7 @@ import { localPhotoWindows } from '../lesson/local-window.js'
 .local-windows figure svg { display: block; width: min(100%, 304px); border-radius: 6px; }
 .local-windows aside { display: grid; justify-items: center; color: var(--lecture-accent); font-size: 16px; }
 .local-windows aside svg { width: 100%; fill: none; stroke: currentColor; stroke-width: 2.5; }
+.local-windows aside .apple-view { width:90px; height:90px; margin:8px 0; border:2px solid #dbac35; }
 .local-windows aside strong { font-size: 18px; }
 .local-windows figcaption { font-size: 16px; }
 </style>

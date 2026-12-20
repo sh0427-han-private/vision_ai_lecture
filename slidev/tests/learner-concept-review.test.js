@@ -26,7 +26,7 @@ test('example dense head uses both complete feature rows; the worked example is 
   assert.equal(svg.match(/학습값 없음/g)?.length,4)
 })
 test('forward prediction is shared; reversing calculates gradients rather than immediately changing the weights',()=>{
-  assert.match(read('../units/F.md'), /학습과 추론.*순전파/)
+  assert.match(read('../components/WeightTraceBeat.vue'), /학습과 추론.*순전파/)
   assert.match(read('../components/NetworkDiagram.vue'), /역전파.*기울기를.*옵티마이저/)
 })
 

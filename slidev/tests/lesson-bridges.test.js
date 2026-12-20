@@ -7,9 +7,9 @@ function slideDeclaration(unit, n) {
   return body.match(new RegExp('<LectureSlide number="' + n + '"[^>]*>'))?.[0]
 }
 
-test('novice handoffs name the default apple output, window reuse, held-out selection, and the supplement', () => {
+test('novice handoffs name the default apple output, window reuse, held-out selection, and the final inspection question', () => {
   assert.match(slideDeclaration('B', 'P14'), /입력.*상태.*위치.*모양/)
   assert.match(slideDeclaration('C', 'P19'), /작은 창을 옮겨도 같은 계산/)
-  assert.match(slideDeclaration('G', 'P48'), /검증에서.*기준을 고르고.*테스트에서는.*바꾸지 않습니다/)
-  assert.match(slideDeclaration('H', 'P55'), /본편 120분.*보충 18분.*특징.*사진/)
+  assert.match(slideDeclaration('G', 'P48'), /가상 검증.*25건.*기준/)
+  assert.match(slideDeclaration('H', 'P55'), /웨이퍼.*알림.*통과/)
 })

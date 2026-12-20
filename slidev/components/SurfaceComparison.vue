@@ -23,7 +23,7 @@ import { surfaceExamples } from '../lesson/apple-inspection.js'
         <figcaption>{{ sample.detail }}</figcaption>
       </figure>
     </div>
-    <p class="surface-note"><strong>같은 위치를 보세요.</strong> 밝기가 달라지는 것과 껍질이 손상되는 것은 다릅니다.</p>
+    <p class="surface-note"><strong>밝기만으로는 구별하기 어렵습니다.</strong> 반사도 픽셀을 바꾸므로 주변의 무늬와 껍질 경계까지 살펴봅니다.</p>
   </section>
 </template>
 

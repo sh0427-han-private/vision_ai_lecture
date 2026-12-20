@@ -5,7 +5,7 @@ concept: threshold
 title: "불량 알림 기준을 바꾸면 어떤 오류가 늘까요?"
 ---
 
-<LectureSlide number="P48" concept="threshold" title="불량 알림 기준을 바꾸면 어떤 오류가 늘까요?" lead="웨이퍼 검사 영역 100곳을 확인한 가상 검증 자료입니다. 사람이 하루 25건까지 확인한다면 어떤 기준이 놓침을 줄일까요?" foot="검사 영역 100곳은 웨이퍼 100장이 아닙니다. 점수는 확률이 아니며, 검증에서 기준을 고르고 테스트에서는 바꾸지 않습니다.">
+<LectureSlide number="P48" concept="threshold" title="불량 알림 기준을 바꾸면 어떤 오류가 늘까요?" lead="모델을 고른 뒤 웨이퍼 검사 영역 100곳의 가상 검증 결과를 봅니다. 하루 25건 이내로 불량을 가장 적게 놓치는 기준은 무엇일까요?">
 <ScoreExercise />
 </LectureSlide>
 
@@ -23,7 +23,7 @@ concept: confusion
 title: "정답과 예측을 네 칸으로 셉니다"
 ---
 
-<LectureSlide number="P49" concept="confusion" title="정답과 예측을 네 칸으로 셉니다" lead="첫 번째 줄은 실제 불량입니다. 그중 몇 곳을 놓쳤나요? 이번에는 ‘예측 · 불량’ 열을 따라 알림을 모두 세어 보세요." foot="처음에 귀 모양만 보고 강아지를 놓치고 고양이를 고른 것처럼, 이 검사도 불량 2건을 놓치고 정상 4건을 잘못 알렸습니다.">
+<LectureSlide number="P49" concept="confusion" title="정답과 예측을 네 칸으로 셉니다" lead="실제 불량은 첫 행, 알림은 첫 열입니다. 놓친 불량과 잘못 알린 정상은 각각 몇 건일까요?">
 <ScoreMatrix />
 </LectureSlide>
 
@@ -41,7 +41,7 @@ concept: imbalance
 title: "모두 정상이라고 해도 정확도는 80%입니다"
 ---
 
-<LectureSlide number="P50" concept="imbalance" title="모두 정상이라고 해도 정확도는 80%입니다" lead="같은 100곳을 전부 정상으로 보내는 가상 검사를 비교합니다. 알림이 한 건도 없으면 좋은 검사일까요?" foot="하루 알림 25건을 넘지 않아도 불량을 모두 놓칠 수 있습니다. 정확도만으로는 판단하기 어렵습니다.">
+<LectureSlide number="P50" concept="imbalance" title="모두 정상이라고 해도 정확도는 80%입니다" lead="같은 100곳에 한 번도 알리지 않으면 불량 20곳을 모두 놓칩니다. 정확도만으로 좋은 검사인지 판단할 수 있을까요?">
 <ScoreExercise mode="accuracy" />
 </LectureSlide>
 
@@ -61,7 +61,7 @@ concept: metrics
 title: "알림을 얼마나 믿고, 불량을 얼마나 찾았나요?"
 ---
 
-<LectureSlide number="P51" concept="metrics" title="알림을 얼마나 믿고, 불량을 얼마나 찾았나요?" lead="찾아낸 불량 18건은 같지만 나누는 전체가 다릅니다. 정밀도는 알림 22건, 재현율은 실제 불량 20건으로 나눕니다." foot="검증에서 세 후보 중 0.50을 택합니다. 고정해 테스트하며, 운영에서도 하루 22건으로 유지된다는 보장은 없습니다.">
+<LectureSlide number="P51" concept="metrics" title="알림을 얼마나 믿고, 불량을 얼마나 찾았나요?" lead="찾아낸 불량 18건을 알림 22건으로 나누면 정밀도, 실제 불량 20건으로 나누면 재현율입니다.">
 <ScoreExercise mode="metrics" />
 </LectureSlide>
 
@@ -79,7 +79,7 @@ concept: iou
 title: "박스 위치가 얼마나 겹치는지 계산합니다"
 ---
 
-<LectureSlide number="P52" concept="iou" title="박스 위치가 얼마나 겹치는지 계산합니다" lead="지금까지는 웨이퍼 영역마다 불량 유무를 물었습니다. 같은 종류의 영역에서 불량 위치까지 그리는 별도 과제라면 무엇을 볼까요?" foot="IoU = 겹친 픽셀 ÷ 두 박스가 한 번 이상 덮은 픽셀. 두 박스를 감싼 큰 사각형의 면적은 아닙니다. 이 수치는 불량 유무를 맞힌 비율과 다릅니다.">
+<LectureSlide number="P52" concept="iou" title="박스 위치가 얼마나 겹치는지 계산합니다" lead="불량을 찾아도 상자 위치는 틀릴 수 있습니다. 정답과 예측 상자가 겹친 넓이를 두 상자가 덮은 전체 넓이로 나눈 값이 IoU입니다.">
 <IouExample />
 </LectureSlide>
 

@@ -1,8 +1,8 @@
 <script setup>
-import { inputs, kernels, outputs } from '../lesson/channel-demo.js'
+import { inputs, kernels, outputs, centerResponses } from '../lesson/channel-demo.js'
 const bands = ['R','G','B']
 const inks = ['#9d3034','#13724f','#254e93']
-const channels = ['좌우 색 변화','상하 색 변화']
+const channels = ['오른쪽 − 왼쪽', '아래 − 위']
 const weight = (i,n) => kernels[i][Math.floor((n-1)/3)][(n-1)%3]
 const peak = Math.max(...outputs.flat(2))
 const coords = (dy=0) => bands.map((_,i) => 'translate('+(55+31*i)+' '+(42+30*(2-i)+dy)+')')
@@ -47,12 +47,17 @@ const coords = (dy=0) => bands.map((_,i) => 'translate('+(55+31*i)+' '+(42+30*(2
           <g v-for="(row,y) in outputs[i]" :key="y">
             <rect v-for="(v,x) in row" :key="x" :x="x*24" :y="y*24" width="22" height="22" fill="#155d64" :opacity=".09+.89*v/peak"/>
           </g>
+          <rect x="23" y="23" width="24" height="24" fill="none" stroke="#ffdb78" stroke-width="3"/>
         </g>
+        <text x="580" y="147" class="sum" :data-channel-sum="i">
+          <tspan v-for="(part, c) in centerResponses[i]" :key="c" :fill="inks[c]">{{ c ? ' + ' : '' }}{{ bands[c] }} {{ part }}</tspan>
+          <tspan> = {{ outputs[i][1][1] }}</tspan>
+        </text>
         <text x="788" y="81" class="main-label">특징 맵 {{'AB'[i]}}</text>
         <text x="787" y="103">{{ channels[i] }}</text>
       </g>
-      <text x="437" y="290">필터 하나가 입력 3채널을 함께 계산</text>
-      <text x="750" y="290">필터당 특징 맵 1장</text>
+      <text x="437" y="290">가상 입력 · 점선 안의 채널별 계산값</text>
+      <text x="750" y="290">노란 테두리 = 가운데 칸</text>
     </svg>
   </figure>
 </template>
@@ -63,6 +68,7 @@ const coords = (dy=0) => bands.map((_,i) => 'translate('+(55+31*i)+' '+(42+30*(2
 .channel-filters text { text-anchor:middle; font-size:15px; fill:var(--lecture-muted); font-family:var(--lecture-font); }
 .top-label text { font-size:20px; font-weight:740; fill:var(--lecture-ink); }
 .channel-filters .main-label { font-size:17px; font-weight:710; fill:var(--lecture-ink); }
+.channel-filters .sum { font-size:17px; font-weight:700; }
 .channel-filters .weight { font-size:12px; font-weight:700; }
 .channel-filters .band-label { fill:white; font-size:16px; font-weight:750; }
 </style>

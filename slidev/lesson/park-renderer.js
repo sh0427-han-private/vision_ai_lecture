@@ -295,6 +295,10 @@ export function createParkRenderer({ host, bg, stage, annot, photo, initial, onF
    ctx.putImageData(d,0,0);
    cache.glyphs={ch,c};return c
   }
+  function redTile(){
+   const [x,y]=centerTile()
+   return Array.from({length:PARK_TILE**2},(_,i)=>rgb(x+i%PARK_TILE,y+Math.floor(i/PARK_TILE))[0])
+  }
   function centerTile(){
    return [clamp(px,crop.x+2,crop.x+crop.n-3)-2,clamp(py,crop.y+2,crop.y+crop.n-3)-2]
   }
@@ -583,6 +587,7 @@ export function createParkRenderer({ host, bg, stage, annot, photo, initial, onF
     photo:showPhoto, band:numericBand, arrayReady:numReady(), auto:inspecting&&t<inspectTo,
     brightness, split:splitOverride>.001||!!splitEase, tint,
     levelsReady:s===5&&f.phase>=4.995&&f.phase<=5.24,
+    redTile:s===5&&f.phase>=4.995?redTile():null,
     resultOpacity:ease(5.57,6,f.phase)*(1-ease(6,6.39,f.phase)),
     flowOpacity:ease(6.67,6.99,f.phase),
    });

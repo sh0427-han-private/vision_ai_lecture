@@ -4,7 +4,7 @@ import { studySplit } from '../lesson/teaching-visual-values.js'
 
 <template>
   <figure class="study-split">
-    <p>칸 하나 = 사진 10장 · 세 집합은 사과별로 겹치지 않게 나눕니다.</p>
+    <p>가상 예시 · 한 칸은 사진 10장입니다. 같은 사과는 한 집합에만 넣습니다.</p>
     <div class="split-tiles">
       <section v-for="part in studySplit" :key="part.name" :data-study-split="part.tone">
         <h2>{{ part.name }} <strong>{{ part.samples }}장</strong></h2>

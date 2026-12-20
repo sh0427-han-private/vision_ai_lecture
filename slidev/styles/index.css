@@ -51,13 +51,15 @@
 .slidev-layout.lecture .lecture-topic { margin-bottom: 5px; color: var(--lecture-blue); font-size: 13px; font-weight: 700; }
 .slidev-layout.lecture .lecture-lead { margin-top: 7px; color: var(--lecture-muted); opacity: 1; font-size: 16px; line-height: 1.38; }
 .lecture-body { display: flex; flex-direction: column; flex: 1; justify-content: safe center; gap: 11px; }
-.lecture-footer { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding-top: 7px; border-top: 1px solid #bddbdc; color: var(--lecture-accent); font-size: 13px; font-weight: 650; }
-.lecture-takeaway { min-width: 0; flex: 1 1 auto; }
+.lecture-footer { display: flex; justify-content: flex-end; padding-top: 7px; border-top: 1px solid #bddbdc; color: var(--lecture-accent); font-size: 13px; font-weight: 650; }
 .lecture-signature { flex: 0 0 auto; max-width: 50%; display: flex; align-items: baseline; justify-content: flex-end; gap: 0 12px; flex-wrap: wrap; text-align: right; font-variant-numeric: tabular-nums; color: var(--lecture-muted); }
 .lecture-credit { font-size: 12px; font-weight: 550; line-height: 1.3; word-break: keep-all; }
 .lecture-page { white-space: nowrap; }
-/* Keep the two-line threshold takeaway and full credit inside this dense slide. */
+/* Keep the score controls and histogram together. */
 .lecture-slide[data-lecture-number='P48'] { row-gap: 6px; padding-top: 30px; }
+
+.lecture-slide[data-lecture-number='P04'] { row-gap: 6px; padding-top: 30px; }
+.lecture-slide[data-lecture-number='P02']:has(.park-question) { row-gap: 7px; padding-top: 29px; }
 
 /* Make room for the two worked scores without shrinking the lecture text. */
 .lecture-slide[data-lecture-number='P36']:has([data-desk-state='architecture']) { padding-top: 24px; row-gap: 5px; }
@@ -175,7 +177,7 @@ button.matrix-cell:hover, .matrix-cell.selected { background: #c5ece0; border-co
 .apple-comparisons h2 { margin-top: 11px !important; }
 .comparison-photo { position: relative; height: 174px; border-radius: 3px; background: #eceff0; overflow: hidden; }
 .comparison-photo.rotate .apple-view { transform: rotate(18deg) scale(.87); }
-.comparison-photo.occlude::after { position: absolute; inset: 22% 22% 25% 49%; background: #6c7e7a; content: ''; }
+.comparison-photo.occlude::after { position: absolute; inset: 0 26% 45% 55%; background: #4d677a; content: ''; }
 .comparison-photo .apple-view { border-radius: 0; }
 .lecture-slide:is([data-lecture-number='P03'], [data-lecture-number='P16']) .comparison-photo { height: 125px; }
 .lecture-slide:is([data-lecture-number='P03'], [data-lecture-number='P16']) .concept-card { padding-block: 11px; }

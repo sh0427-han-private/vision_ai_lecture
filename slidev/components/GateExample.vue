@@ -19,7 +19,7 @@ const arrow=useId()
     <text class="big" x="707" y="171">포장 제외</text>
    </g>
   </svg>
-  <figcaption><b>인공 뉴런 하나</b> · z = w₁x₁ + w₂x₂ + b = 1 × 1 + 0 × 1 − 1.2 = −0.2. 입력이 모두 0이면 시작 점수는 −1.2입니다.</figcaption>
+  <figcaption><b>인공 뉴런 하나</b> · 입력 × 가중치의 합에 편향을 더합니다. 1×1 + 0×1 − 1.2 = −0.2. 입력이 모두 0이면 시작 점수는 −1.2입니다.</figcaption>
  </figure>
 </template>
 <style scoped>

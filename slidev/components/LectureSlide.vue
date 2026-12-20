@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { courseUnits } from '../lesson/course.js'
 
-const props = defineProps({ number: String, concept: String, title: String, lead: String, foot: String })
+const props = defineProps({ number: String, concept: String, title: String, lead: String })
 const unit = computed(() => courseUnits.find(({ last }) => Number(props.number.slice(1)) <= last))
 </script>
 
@@ -15,7 +15,6 @@ const unit = computed(() => courseUnits.find(({ last }) => Number(props.number.s
     </header>
     <div class="lecture-body"><slot /></div>
     <footer class="lecture-footer">
-      <span class="lecture-takeaway">{{ foot }}</span>
       <LectureFolio :number="number" />
     </footer>
   </article>

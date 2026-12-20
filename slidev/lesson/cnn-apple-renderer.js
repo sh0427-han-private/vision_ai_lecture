@@ -1,5 +1,5 @@
 // Adapted from the original v15. Each mounted slide owns one renderer and model instance.
-export function mountAppleWalk(host, modelText) {
+export function mountAppleWalk(host, modelText, onPlayback) {
 const $=key=>host.querySelector('[data-part="'+key+'"]'),net=JSON.parse(modelText),stage=$('scan'),g=stage.getContext('2d',{alpha:false}),RED=matchMedia('(prefers-reduced-motion: reduce)');
 const SCENE={Photo:0, Cues:1, RGB:2, Conv1:3, Relu1:4, Pool1:5, Conv2:6, Relu2:7, Pool2:8, Flat:9, FC:10, Result:11, Compare:12};
 const chain=[{tag:'사진',kind:'photo',shape:net.input},{tag:'사람의 단서',kind:'cues',shape:net.input},{tag:'RGB 입력',kind:'image',shape:net.input},
@@ -162,7 +162,7 @@ function inputScene(flow=1){
  T('입력 이미지',a[0],a[1]+a[2]*.67,mobile?17:25,C.dull,720);
  T('빨강 · 초록 · 파랑',b[0],b[1]+b[2]*.70,mobile?17:24,C.dull,720);
  T('32 × 32 × 3',b[0],b[1]+b[2]*.70+(mobile?22:35),mobile?19:27,C.blue,800);
- T('사과 사진 한 장',mobile?190:640,mobile?37:55,mobile?24:40,C.navy,830)
+ T('빨강·초록·파랑을 각각 한 장으로',mobile?190:640,mobile?37:55,mobile?24:40,C.navy,830)
 }
 function cellPosition(box, yaw, rows, cols, row, col){
  const [x,y,side]=box, dx=((col+.5)/cols-.5)*side, dy=((row+.5)/rows-.5)*side;
@@ -300,7 +300,7 @@ function convScene(t,count){
 
  }else{
   T('출력 '+L.shape[0]+' × '+L.shape[1]+' × '+L.shape[2],972,549,21,C.blue,800);
-  T(count.toLocaleString('en-US')+' / '+total.toLocaleString('en-US')+'칸 · 모두 같은 위치',972,581,16,C.dull,660);
+  T(count.toLocaleString('en-US')+' / '+total.toLocaleString('en-US')+'칸 · 맵 한 장 기준',972,581,16,C.dull,660);
   signedLegend(491,570,114,L.reluScale);
  }
 }
@@ -318,13 +318,13 @@ function conv2Rack(t,count){
  });
  const pulse=count===total||stage.dataset.state==='idle'?0:((count%27)+.6)/27;
  if(mobile){
-  T('사진 한 장 → 4장 → 16장',190,30,20,C.navy,820);
+  T('특징 맵 4장 → 필터 16개 → 특징 맵 16장',190,30,20,C.navy,820);
   T('앞 층의 4채널 · Pool 1을 지난 뒤',213,71,14,C.dull,690);
   T('4개 채널 전부 → 각 필터',190,206,15,C.blue,825);
   T('3 × 3 × 4 필터',190,245,14,C.blue,680);
   T('필터당 한 칸 · 출력 16장',190,271,14,C.teal,810);
  }else{
-  T('사진 한 장 → 4장 → 16장',640,47,34,C.navy,820);
+  T('특징 맵 4장 → 필터 16개 → 특징 맵 16장',640,47,34,C.navy,820);
   T('사진 한 장',106,432,21,C.navy,800);
   T('앞 층의 4채널 · Pool 1을 지난 뒤',344,416,19,C.blue,795);
   T('입력 16 × 16 × 4',344,444,21,C.dull,690);
@@ -382,7 +382,7 @@ function conv2Rack(t,count){
   if(i!==picked)cellOutline([...slots[i],cell],mobile?.15:.35,rows,cols,r,c);
  }
  showConvWrite(L,t,count,hub,slots,cell,mobile?.15:.35,[picked,r,c],null);
- if(!mobile)T('3×3 창 → 필터당 한 칸',961,77,18,C.teal,810);
+
  stage.dataset.filled=JSON.stringify(visible);stage.dataset.rackMaps=String(L.images.length);
  stage.dataset.carryMaps=String(A.imgs.length);stage.dataset.rackChannels=JSON.stringify(L.channels);
 }
@@ -561,12 +561,12 @@ function flatScene(i,t){
  T(String(start+1),left+1,y+height*1.38,mobile?11:14,C.dull,690,'left');
  T(String(start+count),left+spread-1,y+height*1.38,mobile?11:14,C.dull,690,'right');
  if(mobile){
-  T('한 줄 벡터 · '+placed+' / 256개 펼침',190,551,16,C.blue,800);
+  T('앞 4장 · '+placed+' / 256개 펼침',190,551,16,C.blue,800);
   T('오른쪽 점선: 나머지 768개',190,576,12,C.dull,720);
   T('벡터 '+focus+'번째로 이동 · 값 '+precise(featureTrace.value),190,602,16,green,810);
   T('실제 1,024개 전부가 다음 층으로 갑니다',190,632,14,C.blue,760);
  }else{
-  T('한 줄 벡터 · '+placed+' / 256개 펼침',640,520,20,C.blue,790);
+  T('앞 4장 · '+placed+' / 256개 펼침',640,520,20,C.blue,790);
   T('오른쪽 점선: 나머지 768개 · 실제 1,024개 전부를 다음 층에 전달',640,550,17,C.dull,720);
   T('채널 3 · 8행 6열 → 벡터 '+focus+'번째 · 같은 값 '+precise(featureTrace.value),640,584,22,green,820);
  }
@@ -677,26 +677,26 @@ function result(t=1){
  const order=Array.from(probabilities,(_,i)=>i).sort((a,b)=>probabilities[b]-probabilities[a]);
  const xr=m?62:575, bw=m?258:485, y0=m?251:250, dy=m?104:90;
  const s=m?104:288, px=m?190:264, py=m?142:330;
- T('Softmax · 세 점수를 0~1로 바꾸기',m?190:650,m?24:61,m?23:39,C.navy,830,'center',m?350:1140);
- T('e^(각 점수) ÷ 모든 e^(점수)의 합',m?190:650,m?59:111,m?14:20,C.dull,675);
+ T('Softmax · 세 점수를 비율로 바꾸기',m?190:650,m?24:61,m?23:39,C.navy,830,'center',m?350:1140);
+ T('각 점수에 지수함수를 적용한 뒤, 세 값의 합으로 나눕니다',m?190:650,m?59:111,m?14:20,C.dull,675);
  panel($('photo'),px,py,s,.18,{edge:'#b8d3b4'});
  if(!m){T('입력 이미지',px,py+s*.72,22,C.dull,710);arrow(447,326,526,326,C.blue,2.3);}
  const reg=[];
  for(let j=0;j<order.length;j++){
   const i=order[j],name=L.classes[i],prob=probabilities[i],y=y0+j*dy,cc=i===a.i?TRACE_COLOR:'#3d73a9',
-   ww=bw*prob*smooth(t);
+   ww=bw*prob;
   T(name,xr,y-21,m?18:24,cc,815,'left');
-  T(prob.toFixed(2),xr+bw,y-21,m?19:26,cc,830,'right');
+  T((prob*100).toFixed(2)+'%',xr+bw,y-21,m?19:26,cc,830,'right');
   round(xr,y,bw,m?15:20,m?5:7);g.fillStyle='#d9e6f1';g.fill();
-  if(ww>.08){round(xr,y,ww,m?15:20,Math.min(m?5:7,ww*.5));g.fillStyle=cc;g.fill();}
+  if(ww>.08){g.save();g.globalAlpha=.42+.58*smooth(t);round(xr,y,ww,m?15:20,Math.min(m?5:7,ww*.5));g.fillStyle=cc;g.fill();g.restore();}
   T('FC 점수 '+score(L.val[i]),xr,y+(m?34:42),m?12:16,i===a.i?TRACE_COLOR:C.dull,i===a.i?795:625,'left');
   reg.push({label:name,prob,width:ww,totalWidth:bw});
  }
  const base=y0+2*dy+(m?61:72);
  line(xr,base,xr+bw,base,'#8ba9c6',1.1);
- for(let i=0;i<3;i++){const x=xr+i*bw*.5;line(x,base,x,base+7,'#8ba9c6',1.1);T(['0','0.5','1'][i],x,base+21,m?12:15,C.dull,670);}
- T('e^('+score(a.logit)+') ÷ 세 지수값의 합 ≈ '+probabilities[a.i].toFixed(2),m?190:818,base+(m?48:54),m?17:23,TRACE_COLOR,820);
- T('세 값의 합 = '+probabilities.reduce((x,y)=>x+y,0).toFixed(3),m?190:818,base+(m?76:84),m?14:17,C.dull,720);
+ for(let i=0;i<3;i++){const x=xr+i*bw*.5;line(x,base,x,base+7,'#8ba9c6',1.1);T(['0%','50%','100%'][i],x,base+21,m?12:15,C.dull,670);}
+ T('가장 높은 비율 → '+L.classes[order[0]],m?190:818,base+(m?48:54),m?17:23,TRACE_COLOR,820);
+ T('세 비율의 합 = 100% · 표시값은 반올림',m?190:818,base+(m?76:84),m?14:17,C.dull,720);
  stage.dataset.softmaxBars=JSON.stringify(reg);
  markTrace('softmax',{logit:a.logit,probability:probabilities[a.i]});
 }
@@ -706,14 +706,20 @@ function reluScene(L,t){
  // The plate travels to the right while the operation writes its original columns in left-to-right order.
  const ease=x=>.45*x+.55*smooth(x),phase=(x,a,b)=>ease(minmax((x-a)/(b-a)));
  const motion=phase(t,.05,.94),crossing=phase(t,.20,.80);
- const px=RED.matches?cx:lerp(left,right,motion);
+ const px=lerp(left,right,motion);
  const columns=Math.round(crossing*W),first=0,cut=px-s/2+s*columns/W,gate=cut;
  const shift=s*(m?.055:.068),top=cy-s/2; // subtle perspective; x coordinates stay aligned to the gate
  const role=L===net.layers[0]?'1':'2';
  T('ReLU '+role+' · 음수만 0으로',cx,m?29:43,m?24:37,C.navy,840);
- T('왼쪽부터 한 열씩 적용합니다. 같은 칸에서 음수만 0이 됩니다.',cx,m?62:86,m?14:21,C.dull,680);
+ T('왼쪽은 변환 전, 오른쪽은 변환 후입니다. 같은 칸을 비교해 보세요.',cx,m?62:86,m?14:21,C.dull,680);
  function outline(x){g.save();g.translate(x,cy);g.transform(1,-shift/s,0,1,0,0);g.setLineDash([4,5]);g.strokeStyle='#9ab4c8';g.lineWidth=1.4;g.strokeRect(-s/2,-s/2,s,s);g.restore();}
- if(!RED.matches){outline(left);outline(right);}
+ // Keep a fixed reference when the transformed map moves to the right.
+ if(motion>.001){
+  g.save();g.translate(left,cy);g.transform(1,-shift/s,0,1,0,0);
+  g.imageSmoothingEnabled=false;g.drawImage(L.preImages[ch],-s/2,-s/2,s,s);g.restore();
+ }
+ outline(left);outline(right);
+ if(motion>.8)arrow(left+s*.68,cy,right-s*.68,cy,C.blue,3);
  // Display a single plate. Before crossing, its actual signed values are painted.
  // Only the completed original columns are replaced with actual post-activation cells.
  g.save();g.translate(px,cy);g.transform(1,-shift/s,0,1,0,0);
@@ -733,8 +739,8 @@ function reluScene(L,t){
  }
  const zerosByCol=L.zeroColumns||(L.zeroColumns=Array.from({length:W},(_,col)=>{let z=0;for(let r=0;r<H;r++)z+=Number(v.preData[r*W+col]<0);return z}));
  const passed=columns*H,zeroed=zerosByCol.slice(0,columns).reduce((a,b)=>a+b,0),kept=passed-zeroed;
- T(RED.matches?'이동을 줄인 보기 · 같은 자리에서 변환': '입력',m?(RED.matches?cx:left):(RED.matches?cx:left),m?100:117,m?13:17,C.dull,740);
- if(!RED.matches)T('출력',right,m?100:117,m?13:17,C.teal,780);
+ T('입력',left,m?100:117,m?13:17,C.dull,740);
+ T('출력',right,m?100:117,m?13:17,C.teal,780);
  T('채널 '+(ch+1)+'  ·  '+W+' × '+H+' 그대로     |     통과 '+passed.toLocaleString('en-US')+' / '+(W*H).toLocaleString('en-US')+'칸',cx,m?279:379,m?13:18,C.blue,745);
  const gy=m?405:489,gx=m?92:363,rad=m?43:54,domain=Math.max(...q.map(o=>Math.abs(o.before)))*1.22;
  T('ReLU(x) = max(0, x)',gx,gy-rad-(m?28:22),m?14:17,C.navy,790);
@@ -767,7 +773,7 @@ function appleCues(t){
  g.setTransform(pixelRatio,0,0,pixelRatio,0,0);g.fillStyle='#fff';g.fillRect(0,0,w,h);
  g.imageSmoothingEnabled=true;g.drawImage($('photo'),r.x,r.y,s,s);
  const sz=wide?22:14,blue='#174e87',muted='#4c657d',green='#146c61';
- T('어떤 단서로 사과라고 알아볼까요?',cx,wide?35:49,wide?35:23,C.navy,820,'center',w-36);
+ T('꼭지와 윤곽도 함께 봅니다',cx,wide?35:49,wide?35:23,C.navy,820,'center',w-36);
  const anchor=(u,v)=>[r.x+u*s,r.y+v*s], left=r.x, right=r.x+s, bottom=r.y+s, below=h-bottom;
  const cue=[
   {name:'둥근 윤곽',spot:anchor(.132,.53),at:wide?[left-92,r.y+s*.62]:[cx-s*.27,bottom+Math.min(61,below*.36)],col:blue,delay:.08,edge:-1},
@@ -794,7 +800,7 @@ function appleCues(t){
   g.restore();shown++;
  }
  stage.dataset.appleCues=String(shown);
- if(wide)T('색만으로는 부족합니다. 배도 초록빛일 수 있으니까요.',cx,h-63,17,muted,650);
+ if(wide)T('CNN의 필터가 이 세 가지를 그대로 찾도록 정한 것은 아닙니다.',cx,h-63,18,muted,650);
  else if(below>120)T('배도 초록빛일 수 있어요.',cx,bottom+Math.min(105,below*.62),13,muted,650);
 }
 /* v15: one controlled intervention. Both inputs follow the SAME trained:false JSON,
@@ -865,14 +871,14 @@ function showComparison(){
   row.append(title,vals,bar,delta);list.append(row);
  });
  const aTop=d.a.prob.indexOf(Math.max(...d.a.prob)),bTop=d.b.prob.indexOf(Math.max(...d.b.prob));
- $('cmpTake').textContent=aTop===bTop?'국소 반응과 세 점수는 달라졌지만, 1위는 여전히 '+net.layers[5].classes[bTop]+'예요.':'가장 높은 클래스가 '+net.layers[5].classes[aTop]+'에서 '+net.layers[5].classes[bTop]+'로 바뀌었어요.';
+ $('cmpTake').textContent=aTop===bTop?'세 비율이 모두 달라졌지만, 1위는 여전히 '+net.layers[5].classes[bTop]+'입니다.':'가장 높은 클래스가 '+net.layers[5].classes[aTop]+'에서 '+net.layers[5].classes[bTop]+'로 바뀌었어요.';
  host.dataset.ready='1';
 }
 
-let lastOperatorFrame=0;
+let lastFrame=1;
 function draw(flow=1){
  if(step===SCENE.Compare)return;
- if(chain[step].pool||chain[step].flat||chain[step].kind==="relu"||step===SCENE.FC)lastOperatorFrame=flow;
+ lastFrame=flow;
  if(step<SCENE.Flat)delete stage.dataset.trace;
  if(step===SCENE.Photo){imageOnly();return}
  delete stage.dataset.hero;
@@ -895,30 +901,18 @@ function layout(){
  const bw=mobile?380:1280,bh=mobile?680:608, extra=mobile?40:29;k=Math.min(w/bw,h/(bh+extra));
  ox=(w-bw*k)/2;oy=(h-(bh+extra)*k)/2;pixelRatio=Math.min(devicePixelRatio||1,2);
  if(stage.width!==Math.round(w*pixelRatio)||stage.height!==Math.round(h*pixelRatio)){stage.width=Math.round(w*pixelRatio);stage.height=Math.round(h*pixelRatio);}
- draw(chain[step].pool||chain[step].flat||chain[step].kind==="relu"||step===SCENE.FC?lastOperatorFrame:1);
+ draw(lastFrame);
 }
 function update(){
  const L=chain[step], conv=L.kind==='conv';
  host.dataset.step=String(step);
  const isComparison=step===SCENE.Compare;stage.hidden=isComparison;$('comparison').hidden=!isComparison;if(isComparison){showComparison();$('comparison').scrollTop=0;}
- $('title').textContent=step===SCENE.Photo?'사과 사진 한 장':step===SCENE.Cues?'사람이 사과를 알아보는 단서':step===SCENE.RGB?'빨강·초록·파랑 세 채널':step===SCENE.Conv2?'두 번째 합성곱 · 특징 맵 4장에서 16장으로':conv?L.tag+' · 같은 위치, 다른 필터':L.kind==='relu'?L.tag+' · 음수는 0, 양수는 그대로':step===SCENE.Result?'Softmax · 초록 사과, 빨간 사과, 배':L.name;
- let msg=step===SCENE.Photo||step===SCENE.Compare?'':step===SCENE.Cues?'사람은 전체 모습과 단서를 함께 봅니다. CNN 필터는 작은 창으로 이미지 전체를 훑으며 픽셀 패턴을 뽑고 조합합니다. 표시한 단서는 사람이 보는 예시입니다.':step===SCENE.RGB?'학습하지 않은 설명용 CNN입니다. 사진을 32×32로 줄이고 빨강·초록·파랑 값을 분리합니다. 사진: Amanda Mills / CDC PHIL 13652.':
- step===SCENE.Conv2?'합성곱(Conv)은 작은 창에서 패턴을 찾습니다. 네 채널을 함께 읽는 필터 16개가 특징 맵 16장을 만듭니다.':
- step===SCENE.Conv1?'합성곱(Conv)은 작은 창에서 패턴을 찾습니다. 3×3 창의 세 색 채널과 필터를 곱해 더하고 편향을 더해, 출력 한 칸을 만듭니다.':
- L.kind==='relu'?'ReLU는 음수를 0으로 바꾸고, 양수와 0은 그대로 통과시킵니다. 모든 채널이 같은 규칙을 따릅니다.':
- step===SCENE.Result?'설명용으로 정한 가중치의 결과입니다(FC 공통 배율 1.63). 실제 분류기의 정확도나 확신도를 뜻하지 않습니다.':
- L.readout?'예: '+featureTrace.position+'번째 입력 '+precise(featureTrace.value)+' × 초록 사과 가중치 '+precise(featureTrace.terms[0].weight)+' = '+precise(featureTrace.terms[0].term)+' · 설명용 고정 가중치이며 표시값은 반올림했습니다.':R_note(L);
- $('caption').textContent=msg;
- const a=featureTrace,q=a.terms[0],ratio=net.top.find(x=>x.id===a.i).prob.toFixed(2);
+ const msg=$('caption').textContent;
+ const a=featureTrace,ratio=(100*softmax(chain[SCENE.FC].val)[a.i]).toFixed(2)+'%';
  const accessibleTrace=step===SCENE.Flat?a.position+'번째 값 '+precise(a.value)+'는 그대로입니다.':
-  step===SCENE.FC?'한 줄의 입력 벡터 중 16개를 대표로 표시했습니다. 각 점에서 선이 세 클래스 각각으로 이어집니다. 실제로는 1,024개 입력값 모두가 세 클래스에 각각 연결됩니다. 64개씩 가중치를 곱해 누적하고 각 클래스의 편향을 한 번 더합니다. 초록 사과, 빨간 사과, 배의 점수는 각각 '+Array.from(chain[SCENE.FC].val,x=>precise(x,4)).join(', ')+'. 확률은 다음 단계에서 계산합니다.':
+  step===SCENE.FC?'한 줄의 입력 벡터 중 16개를 대표로 표시했습니다. 각 점에서 선이 세 클래스 각각으로 이어집니다. 실제로는 1,024개 입력값 모두가 세 클래스에 각각 연결됩니다. 64개씩 가중치를 곱해 누적하고 각 클래스의 편향을 한 번 더합니다. 초록 사과, 빨간 사과, 배의 점수는 각각 '+Array.from(chain[SCENE.FC].val,x=>precise(x,4)).join(', ')+'. 분류 비율은 다음 단계에서 계산합니다.':
   step===SCENE.Result?'Flatten '+a.position+'번째 값도 더해 얻은 초록 사과 점수 '+score(a.logit)+'. 초록 사과의 지수값을 세 지수값의 합으로 나누면 '+ratio+'.':'';
- stage.setAttribute('aria-label',step===SCENE.Photo?'사과 사진 한 장':[$('title').textContent,msg,step===SCENE.Result?net.top.map(o=>o.name+': '+o.prob.toFixed(3)).join(', '):shape(L.shape),accessibleTrace].filter(Boolean).join('. '));
-}
-function R_note(L){
- if(L.flat)return '크기순으로 정렬하지 않습니다. 채널 1~4에서 왼쪽부터 한 행씩 256개를 펼칩니다. FC에는 실제 1,024개가 값과 순서 그대로 전달됩니다.';
- if(L.pool)return '최대 풀링(Max Pooling)은 2×2 영역마다 가장 큰 값 하나만 남겨 특징 맵을 줄입니다. 채널 수는 그대로입니다.';
- return '이전 층의 실제 값을 다음 층으로 전달합니다.';
+ stage.setAttribute('aria-label',step===SCENE.Photo?'사과 사진 한 장':[$('title').textContent,msg,step===SCENE.Result?net.top.map(o=>o.name+': '+(o.prob*100).toFixed(2)+'%').join(', '):shape(L.shape),accessibleTrace].filter(Boolean).join('. '));
 }
 function progress(t){
  const intro=step===SCENE.Conv1?.22:.17;
@@ -926,23 +920,56 @@ function progress(t){
  return Math.min(total,6+Math.floor(Math.pow(minmax((t-intro)/(.965-intro)),1.13)*(total-6)));
 }
 function counts(n){cells=n;if(n===0)stage.dataset.filled=JSON.stringify(Array(step===SCENE.Conv2?16:4).fill(0));}
-function run(now){
- const L=chain[step],isConv=L.kind==='conv',
-  duration=isConv?(step===SCENE.Conv1?(RED.matches?7150:9700):(step===SCENE.Conv2?(RED.matches?3900:6500):(RED.matches?2900:4450))):
-  L.kind==='cues'?(RED.matches?1500:2750):L.kind==='relu'?(RED.matches?2900:5350):L.pool?(step===SCENE.Pool1?7400:4800):L.flat?(RED.matches?1850:8500):step===SCENE.FC?(RED.matches?50:11400):(RED.matches?400:860);
- const t=minmax((now-began)/duration);elapsed=now-began;
- if(isConv||L.pool||step===SCENE.FC){if(isConv)counts(progress(t));if(t===1){stage.dataset.state='done';}}
- draw(t);if(t<1)tick=requestAnimationFrame(run);else stage.dataset.demoDone='1';
+// Pausing freezes both the drawing and the arithmetic. Resizing redraws
+// the same frame without advancing the scan or filling the remaining cells.
+function playback(state){
+ stage.dataset.state=state;
+ onPlayback(state);
 }
-function move(n){
- if(n===step||n<0||n>=chain.length)return;
- cancelAnimationFrame(tick);old=step;step=n;elapsed=0;counts(0);delete stage.dataset.demoDone;delete stage.dataset.poolDisplayed;delete stage.dataset.flatDisplayed;delete stage.dataset.convWindow;delete stage.dataset.poolFlow;delete stage.dataset.flatFlow;delete stage.dataset.rackMaps;delete stage.dataset.carryMaps;delete stage.dataset.rackChannels;delete stage.dataset.reluExamples;delete stage.dataset.reluOperator;delete stage.dataset.fcDisplayed;delete stage.dataset.fcNetwork;delete stage.dataset.fcDense;delete stage.dataset.reluSweep;delete stage.dataset.appleCues;delete stage.dataset.softmaxBars;
- const L=chain[step],conv=L.kind==='conv';total=conv?L.shape[0]*L.shape[1]:0;stage.dataset.total=String(total);stage.dataset.state=conv||L.pool||step===SCENE.FC?'running':'idle';
+function finish(){
+ cancelAnimationFrame(tick);
+ if(total)counts(total);
+ draw(1);
+ stage.dataset.demoDone='1';
+ playback('done');
+}
+function run(now){
+ elapsed=Math.max(0,now-began);
+ const L=chain[step];
+ const duration=step===SCENE.Conv1?9700:step===SCENE.Conv2?6500:
+  L.kind==='cues'?2750:L.kind==='relu'?5350:L.pool?(step===SCENE.Pool1?7400:4800):
+  L.flat?8500:step===SCENE.FC?11400:1200;
+ const t=minmax(elapsed/duration);
+ if(t===1){finish();return}
+ if(total)counts(progress(t));
+ draw(t);
+ tick=requestAnimationFrame(run);
+}
+function play(){
+ began=performance.now()-elapsed;
+ playback('playing');
+ tick=requestAnimationFrame(run);
+}
+function toggle(){
+ if(stage.dataset.state==='playing'){
+  cancelAnimationFrame(tick);
+  playback('paused');
+ }else if(stage.dataset.state==='paused'){
+  play();
+ }else{
+  move(step,true);
+ }
+}
+function move(n,replay=false){
+ if((n===step&&!replay)||n<0||n>=chain.length)return;
+ cancelAnimationFrame(tick);old=replay?n-1:step;step=n;elapsed=0;counts(0);delete stage.dataset.demoDone;delete stage.dataset.poolDisplayed;delete stage.dataset.flatDisplayed;delete stage.dataset.convWindow;delete stage.dataset.poolFlow;delete stage.dataset.flatFlow;delete stage.dataset.rackMaps;delete stage.dataset.carryMaps;delete stage.dataset.rackChannels;delete stage.dataset.reluExamples;delete stage.dataset.reluOperator;delete stage.dataset.fcDisplayed;delete stage.dataset.fcNetwork;delete stage.dataset.fcDense;delete stage.dataset.reluSweep;delete stage.dataset.appleCues;delete stage.dataset.softmaxBars;
+ const L=chain[step],conv=L.kind==='conv';total=conv?L.shape[0]*L.shape[1]:0;stage.dataset.total=String(total);
  update();
- if(step===SCENE.Compare)return;
- layout();began=performance.now();
- if(RED.matches){if(conv)counts(total);draw(1);stage.dataset.demoDone='1';stage.dataset.state='done';return}
- draw(0);tick=requestAnimationFrame(run)
+ if(step===SCENE.Compare){playback('done');return}
+ lastFrame=0;
+ layout();
+ if(step===SCENE.Photo||(RED.matches&&!replay)){finish();return}
+ play();
 }
 async function boot(){
  await Promise.all([$('photo').decode(),$('apple').decode(),document.fonts.load('700 22px "Lecture Pretendard"')]);
@@ -954,10 +981,10 @@ async function boot(){
   for(let j=0;j<pix.data.length;j+=4){q.data[j+ch]=pix.data[j+ch];q.data[j+3]=255}
   d.putImageData(q,0,0);rgbCanvases.push(c);
  }
- ready=true;update();layout();move(requested);observer.observe(stage);host.dataset.ready='1';
+ ready=true;move(requested,true);observer.observe(stage);host.dataset.ready='1';
 }
 let ready=false, disposed=false, requested=0;
 const observer=new ResizeObserver(()=>{if(!disposed && step!==SCENE.Compare)layout()});
-boot().catch(e=>{if(!disposed){host.dataset.error='true';$('caption').textContent='그림을 불러오지 못했습니다. 강의 페이지를 새로고침해 주세요.';console.error(e)}});
-return { show(n){requested=n;if(ready&&!disposed)move(n)}, dispose(){disposed=true;cancelAnimationFrame(tick);observer.disconnect()} };
+boot().catch(e=>{if(!disposed){host.dataset.error='true';playback('error');console.error(e)}});
+return { toggle, finish, show(n){requested=n;if(ready&&!disposed)move(n)}, dispose(){disposed=true;cancelAnimationFrame(tick);observer.disconnect()} };
 }

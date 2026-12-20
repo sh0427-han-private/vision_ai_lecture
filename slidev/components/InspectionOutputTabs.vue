@@ -1,6 +1,6 @@
 <template>
   <section class="inspection-output-tabs lecture-interaction">
-    <p class="example-label">사과 검사 · 같은 사진으로 세 가지 질문에 답하기</p>
+    <p class="example-label">이번 검사에서는 갈색 반점을 불량으로 봅니다. 그림과 점수는 가상 예측입니다.</p>
     <slot />
   </section>
 </template>

@@ -5,7 +5,7 @@ concept: workflow
 title: "사진 입력에서 놓친 불량까지 연결합니다"
 ---
 
-<LectureSlide number="P53" concept="workflow" title="사진 입력에서 놓친 불량까지 연결합니다" lead="같은 웨이퍼 영역 검사를 준비할 때와 라인에서 새 영역을 확인할 때를 나눠 봅니다." foot="검증에서 고른 기준 0.50은 그대로 씁니다. 기준 이상이면 추가 확인이 필요한 후보이지, 불량 확정은 아닙니다.">
+<LectureSlide number="P53" concept="workflow" title="사진 입력에서 놓친 불량까지 연결합니다" lead="다시 웨이퍼 영역별 알림을 봅시다. 검증에서 고른 기준은 0.50입니다. 새 영역의 점수가 0.60이면 누가 다시 확인할까요?">
 <InspectionFlow />
 </LectureSlide>
 
@@ -23,7 +23,7 @@ concept: project-iterate
 title: "실패 사진을 보고 다음 검사를 설계합니다"
 ---
 
-<LectureSlide number="P54" concept="project-iterate" title="실패 사진을 보고 다음 검사를 설계합니다" lead="조명이 바뀐 다른 운영일입니다. 고정 기준 0.50에서 영역 100곳 중 알림이 31건 왔다면, 불량이 늘었다고 말할 수 있을까요?" foot="먼저 알림 유무를 모두 포함해 정답을 확인합니다. 새 자료로 다시 평가할 때는 같은 웨이퍼의 영역을 한 묶음에 둡니다.">
+<LectureSlide number="P54" concept="project-iterate" title="실패 사진을 보고 다음 검사를 설계합니다" lead="같은 기준인데 알림이 22건에서 31건으로 늘었습니다. 불량이 늘었는지 확인하려면 어떤 영역을 검사해야 할까요?">
 <DriftCase />
 </LectureSlide>
 
@@ -44,7 +44,7 @@ title: "처음 보는 웨이퍼를 검사하는 과정을 설명합니다"
 clicks: 1
 ---
 
-<LectureSlide number="P55" concept="project-check" title="처음 보는 웨이퍼를 검사하는 과정을 설명합니다" lead="새 웨이퍼에서 알림이 없었습니다. 그대로 통과시켜도 될까요? 네 질문에 답한 뒤 한 번 넘겨 확인하세요." foot="본편 120분을 마칩니다. 보충 18분에서는 사진의 특징으로 닮은 사진을 찾고, 이미지 자체에서 배우는 예를 봅니다.">
+<LectureSlide number="P55" concept="project-check" title="처음 보는 웨이퍼를 검사하는 과정을 설명합니다" lead="새 웨이퍼에서 알림이 없었습니다. 그대로 통과시켜도 될까요?">
 <RecapQuestions />
 </LectureSlide>
 

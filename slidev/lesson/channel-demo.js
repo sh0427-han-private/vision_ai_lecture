@@ -9,7 +9,8 @@ export const inputs = [0, 1, 2].map(c =>
 const vertical = [[-1,0,1],[-1,0,1],[-1,0,1]]
 const horizontal = [[-1,-1,-1],[0,0,0],[1,1,1]]
 export const kernels = [vertical, horizontal]
-export const outputs = kernels.map(kernel => {
-  const single = inputs.map(image => correlate(image,kernel))
+const byChannel = kernels.map(kernel => inputs.map(image => correlate(image, kernel)))
+export const centerResponses = byChannel.map(maps => maps.map(map => map[1][1]))
+export const outputs = byChannel.map(single => {
   return single[0].map((row,y) => row.map((_,x) => single.reduce((sum,map) => sum + map[y][x], 0)))
 })

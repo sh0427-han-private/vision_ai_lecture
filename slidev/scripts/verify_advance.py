@@ -1,6 +1,8 @@
 """Check the built Slidev deck via browser. Requires playwright + Chromium."""
 from argparse import ArgumentParser
 from pathlib import Path
+import json
+import math
 import re
 
 from playwright.sync_api import expect, sync_playwright
@@ -29,9 +31,12 @@ def verify(page, url, action):
             expect(article).to_be_visible()
             margins = article.evaluate("""a => {
               const r = sel => a.querySelector(sel).getBoundingClientRect(), frame = a.getBoundingClientRect();
-              const t = r('.lecture-takeaway'), c = r('.lecture-credit'), p = r('.lecture-page');
+              const f = a.querySelector('footer'), c = r('.lecture-credit'), p = r('.lecture-page');
+              if (f.children.length !== 1 || !f.firstElementChild.matches('.lecture-signature') ||
+                  f.textContent.trim() !== f.firstElementChild.textContent.trim()) return [-10];
+              const content = f.previousElementSibling.getBoundingClientRect();
               const separate = (left, right) => Math.max(right.left - left.right, right.top - left.bottom);
-              return [separate(t,c), separate(c,p), frame.right - p.right, frame.bottom - Math.max(c.bottom,p.bottom)];
+              return [f.getBoundingClientRect().top - content.bottom, separate(c,p), frame.right - p.right, frame.bottom - Math.max(c.bottom,p.bottom)];
             }""")
             assert min(margins) >= -1, (action, n, i, margins)
             if i == 0:
@@ -41,6 +46,17 @@ def verify(page, url, action):
                 expect(page).to_have_url(re.compile(rf"#/{n + 1}\?clicks={i}$"))
             if n == 1:
                 expect(article.locator("[data-album-cat]")).to_have_count(1)
+                expect(article.locator("[data-album-answer]")).to_have_count(i)
+                expect(article.locator(".method-card")).to_have_count(3 * i)
+            if n == 2:
+                expect(article.locator("[data-focus-region]")).to_have_count(int(i == 1))
+                if i < 2:
+                    expect(article.locator(".park-question image").first).to_have_attribute(
+                        "href", re.compile("park-1280"))
+                else:
+                    expect(article.locator('[data-set="ai"]')).to_have_count(1)
+            if n == 3:
+                expect(article.locator(".lecture-lead")).to_contain_text(["사과", "반점", "컴퓨터"][i])
             if n == 20:
                 expect(article.locator("[data-class-score]")).to_have_text(["정상 3", "불량 1"])
             if n == 28:
@@ -72,7 +88,27 @@ def verify(page, url, action):
             if n == 13:
                 expect(article.locator("[data-controlled-apple] figure")).to_have_count(3)
                 expect(article.locator(".apple-surface[data-crop=roi]")).to_have_count(3)
+            if n == 10:
+                samples = article.locator("[data-spot-rgb]")
+                expect(samples).to_have_count(3)
+                rgb = [[int(v) for v in re.findall(r"\d+", t)] for t in samples.all_text_contents()]
+                assert rgb[1] == [round(v * .48) for v in rgb[0]]
+                assert rgb[0] != rgb[2] and max(abs(a-b) for a,b in zip(rgb[0], rgb[2])) <= 48
+            if n == 11 and not i:
+                expect(article.locator(".lecture-lead")).to_contain_text("윤곽")
+                values = article.locator("[data-apple-rgb]")
+                expect(values).to_have_count(3)
+                readouts = [[int(v) for v in re.findall(r"\d+", t)] for t in values.all_text_contents()]
+                assert readouts == [rgb[0], rgb[1], [77, 103, 122]]
+                pixels = article.locator(".identity canvas").evaluate_all(
+                    "nodes => nodes.map(c => Array.from(c.getContext('2d').getImageData(589,224,1,1).data.slice(0,3)))")
+                assert pixels == readouts
+            if n == 11 and i:
+                expect(article.locator(".comparison-photo")).to_have_count(5)
+                expect(article.locator(".lecture-lead")).to_contain_text("가려진")
             if n == 14:
+                expect(article.locator(".task-answer")).to_have_count(3)
+                expect(article.locator(".everyday-result")).to_contain_text(["사진 앨범", "로봇청소기", "화상 회의"][i])
                 role = ["분류", "검출", "분할"][i]
                 expect(article.get_by_role("button", name=role, exact=True)).to_have_attribute("aria-pressed", "true")
                 expect(article.locator(".task-panel")).to_have_count(3)
@@ -105,9 +141,17 @@ def verify(page, url, action):
             if n == 30:
                 expect(article.locator("input")).to_have_value(["2", "7", "7"][i])
                 expect(article.locator(f'[data-response-change="{[0, 0, 5][i]}"]')).to_be_visible()
+            if n == 31:
+                for ix, total in enumerate([480, 378]):
+                    expect(article.locator(f"[data-channel-sum='{ix}']")).to_contain_text(f"= {total}")
             if n == 34 and i:
                 expect(article).to_have_attribute("data-step", str(i - 1))
                 expect(article).to_have_attribute("data-ready", "1")
+                expect(article.locator(".cnn-guide")).to_have_css("opacity", "1")
+                expect(article.locator(".cnn-guide")).to_contain_text([
+                    "과일", "색", "RGB", "4장", "음수", "16×16", "16장", "15번",
+                    "8×8", "1,024", "세 점수", "100%", "가운데"
+                ][i - 1])
                 if i == 13:
                     expect(article.locator("[data-part=cmpTake]")).to_contain_text("여전히 초록 사과")
                     expect(article.locator("[data-part=cmpScores]")).to_contain_text("81.21%")
@@ -118,7 +162,7 @@ def verify(page, url, action):
             if n == 36:
                 expect(article.locator('[data-desk-state="architecture"]')).to_be_visible()
                 expect(article.locator("[data-arch-role=classifier]")).to_be_visible()
-                expect(article.locator(".lecture-takeaway")).to_contain_text("예측: 정상")
+                expect(article.locator(".lecture-lead")).to_contain_text("정상 3 > 불량 1")
                 expect(article.locator("[data-task-mode]")).to_have_count(0)
             if n == 39:
                 expect(article.locator(f'[data-shared-groups="{[4, 0][i]}"]')).to_be_visible()
@@ -127,7 +171,10 @@ def verify(page, url, action):
             if n == 41 and i == 2:
                 expect(article.locator('[data-training-topic="counts"] .batch')).to_have_count(7)
                 expect(article.locator(".callout")).to_contain_text("21회 갱신")
-            if n == 43 and i == 1:
+            if n == 43:
+                topic = ["순전파", "순전파", "역전파", "학습률", "옵티마이저", "순전파", "손실", "손실", "손실"][i]
+                expect(article.locator(".lecture-lead")).to_contain_text(topic)
+            if n == 43 and i == 3:
                 section = article.locator('[data-training-topic="update"]')
                 expect(section).to_contain_text("W는 그대로 0.5")
                 expect(section.locator(".run strong")).to_have_text(["1.1", "1.7"])
@@ -136,19 +183,26 @@ def verify(page, url, action):
                 expect(valley).to_be_visible()
                 expect(valley.locator("[data-loss-point]")).to_have_count(1)
                 expect(valley.locator(".number")).to_contain_text(["0.36", "0.0144", "0.000576"][i-6])
-            if n == 43 and 2 <= i <= 5:
-                trace = article.locator(f'[data-weight-phase="{i - 2}"]')
+            if n == 43 and i in (1, 2, 4, 5):
+                phase = (1, 2, 4, 5).index(i)
+                trace = article.locator(f'[data-weight-phase="{phase}"]')
                 expect(trace).to_be_visible()
-                expected = [["2", "0.5", "1", "9"], ["2", "0.5", "1", "9"], ["2", "1.7", "1", "9"], ["2", "1.7", "3.4", "0.36"]][i-2]
+                expected = [["2", "0.5", "1", "9"], ["2", "0.5", "1", "9"], ["2", "1.7", "1", "9"], ["2", "1.7", "3.4", "0.36"]][phase]
                 expect(trace.locator("[data-trace-value]")).to_have_text(expected)
-                if i == 3:
+                if phase == 1:
                     expect(trace.locator(".grad")).to_contain_text("출력의 기울기 −6")
                     expect(trace.locator(".grad")).to_contain_text("가중치의 기울기 −12")
                 expect(trace.locator("button, input, [role=button]")).to_have_count(0)
             if n == 47 and i == 1:
+                expect(article.locator(".lecture-lead")).to_contain_text("과소적합")
+                expect(article.locator("[data-validation-minimum] circle")).to_be_visible()
+                expect(article.locator("[data-validation-minimum] text")).to_have_text("4")
+                expect(article.locator('[data-training-topic="fit"] .hint')).to_contain_text("0.42")
                 expect(article.locator('[data-training-topic="fit"] [data-fit-state]')).to_have_count(3)
                 expect(article.locator('[data-fit-state] polyline')).to_have_count(6)
             if n == 46:
+                expect(article.locator(".lecture-lead")).to_contain_text(
+                    ["묶음", "한 점", "반사", "전체", "정상 사진"][i])
                 expect(article.locator(f'[data-anomaly-step="{i}"]')).to_be_visible()
                 if i == 3:
                     expect(article.locator('figure[data-l2="720"]')).to_have_count(3)
@@ -164,6 +218,62 @@ def verify(page, url, action):
             states += 1
     print(f"{action}: {states} states")
 
+
+
+def verify_cnn(page, url):
+    page.goto(url + "#/35?clicks=4")
+    walk = page.locator(".cnn-walk")
+    scan = walk.locator("[data-part=scan]")
+    control = walk.locator(".cnn-controls button").first
+    finish = walk.get_by_role("button", name="결과 보기")
+    expect(control).to_have_text("일시 정지")
+    control.click()
+    expect(scan).to_have_attribute("data-state", "paused")
+    frozen = scan.get_attribute("data-filled")
+    page.wait_for_timeout(250)
+    assert scan.get_attribute("data-filled") == frozen
+    control.press("Enter")
+    expect(scan).to_have_attribute("data-state", "playing")
+    expect(scan).not_to_have_attribute("data-filled", frozen)
+    finish.click()
+    expect(control).to_have_text("다시 보기")
+    assert json.loads(scan.get_attribute("data-filled")) == [1024] * 4
+    control.click()
+    expect(scan).to_have_attribute("data-state", "playing")
+    assert json.loads(scan.get_attribute("data-filled"))[0] < 1024
+    control.press("Escape")
+    for i in range(5, 13):
+        page.keyboard.press("ArrowRight")
+        expect(walk).to_have_attribute("data-step", str(i - 1))
+        if finish.is_enabled():
+            finish.click()
+        expect(scan).to_have_attribute("data-state", "done")
+        if i in (5, 8):
+            sweep = json.loads(scan.get_attribute("data-relu-sweep"))
+            assert sweep["zeroed"] + sweep["kept"] == sweep["total"]
+        elif i in (6, 9):
+            pool = json.loads(scan.get_attribute("data-pool-flow"))
+            assert pool["output"] == [max(pool["values"])]
+            assert pool["written"] == (256 if i == 6 else 64)
+        elif i == 7:
+            assert json.loads(scan.get_attribute("data-filled")) == [256] * 16
+        elif i == 10:
+            flat = json.loads(scan.get_attribute("data-flat-flow"))
+            assert (flat["placed"], flat["total"]) == (256, 1024)
+        elif i == 11:
+            dense = json.loads(scan.get_attribute("data-fc-dense"))
+            assert dense["biasApplied"] and dense["products"] == 3072
+        elif i == 12:
+            bars = json.loads(scan.get_attribute("data-softmax-bars"))
+            weights = [math.exp(score) for score in dense["sums"]]
+            for bar, weight in zip(bars, weights):
+                assert abs(bar["prob"] - weight / sum(weights)) < 1e-6
+    page.keyboard.press("ArrowRight")
+    expect(walk.locator("[data-part=cmpScores]")).to_contain_text("81.21%")
+    page.keyboard.press("ArrowLeft")
+    expect(walk).to_have_attribute("data-step", "11")
+    expect(scan).to_be_visible()
+    print("P34 playback, map sizes, pooling, 3,072 products and Softmax: OK")
 
 
 def verify_park(page, url, action):
@@ -182,10 +292,18 @@ def verify_park(page, url, action):
         expect(p04.locator(f'[data-phase="{phase}"]')).to_be_visible()
         expect(p04.locator(".park-lesson :is(button, input, [role=button])")).to_have_count(0)
         expect(p04.locator(".park-credit")).to_be_visible()
+        expect(p04.locator(".park-bridge")).to_contain_text(
+            ["초점", "160", "빨강", "세 값", "거리", "합치면"][phase])
         expect(p04.locator(".park-visual")).to_have_css("height", "324px")
         if phase == 5:
             # Rapid advances may leave the renderer catching up to the last pose.
             expect(conclusion).to_be_visible(timeout=20000)
+            expect(p04.locator(".park-numbers")).to_contain_text("76,800")
+            cells = p04.locator(".red-tile span")
+            expect(cells).to_have_count(25)
+            red = p04.locator(".park-canvases").get_attribute("data-rgb").split(",")[0]
+            expect(cells.nth(12)).to_have_text(red)
+            expect(conclusion).to_contain_text("Vision AI의 연구 질문")
             expect(conclusion).to_contain_text("픽셀 숫자")
             expect(conclusion).to_contain_text("단서를 찾아")
         else:
@@ -260,5 +378,6 @@ if __name__ == "__main__":
             verify_park(page, base, action)
             if action == "ArrowRight":
                 verify_focus(page, base)
+                verify_cnn(page, base)
             page.close()
         browser.close()

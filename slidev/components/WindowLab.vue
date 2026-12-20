@@ -68,6 +68,6 @@ watch(choice, () => select(0, 0), { flush: 'sync' })
     <div v-if="mode === 'kernel'" class="product-row" aria-label="행별 곱셈">
       <code v-for="(row, r) in windowData" :key="r">{{ row.map((value, c) => `${value}×(${weights[r][c]})`).join(' + ') }} = {{ rowSums[r] }}</code>
     </div>
-    <p class="lab-note">출력 칸을 누르면 그 값을 계산한 입력 영역이 강조됩니다.</p>
+    <p class="lab-note">출력 칸을 누르면 그 값을 계산한 입력 영역이 강조됩니다.<template v-if="isPool">　다음 장면에서는 이 계산을 사과 사진에 적용합니다.</template></p>
   </div>
 </template>

@@ -1,11 +1,11 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
-import { useNav, useSlideContext } from '@slidev/client'
+import { computed, ref, toRef, watch } from 'vue'
+import { useNav } from '@slidev/client'
 import { anomalyCutoffs, anomalyResults, defaultAnomalyCutoff, normalReference } from '../lesson/anomaly-demo.js'
 
-const { $clicks } = useSlideContext()
+const props = defineProps({ step: { type: Number, required: true } })
 const { next, prev } = useNav()
-const step = computed(() => Math.max(0, Math.min(4, Math.trunc($clicks.value) || 0)))
+const step = toRef(props, 'step')
 const revealed = computed(() => step.value === 2)
 const letters = ['A', 'B', 'C']
 const cutoff = ref(defaultAnomalyCutoff)

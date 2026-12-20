@@ -36,7 +36,7 @@ test('P47 swaps each unaltered object across backgrounds; the background rule al
     assert.notEqual(swapped.predictedDefect, swapped.defective)
   }
   const section = read('units/F.md').split('lectureNumber: P47')[1]
-  assert.match(section, /<ShortcutComparison\s*\/>/)
+  assert.match(section, /<ShortcutComparison v-if="!step"\s*\/>/)
   assert.match(section, /실제 모델/)
   assert.doesNotMatch(section, /<ConditionComparisons/)
 })
