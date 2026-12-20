@@ -105,6 +105,14 @@ def verify(page, url, action):
             if n == 30:
                 expect(article.locator("input")).to_have_value(["2", "7", "7"][i])
                 expect(article.locator(f'[data-response-change="{[0, 0, 5][i]}"]')).to_be_visible()
+            if n == 34 and i:
+                expect(article).to_have_attribute("data-step", str(i - 1))
+                expect(article).to_have_attribute("data-ready", "1")
+                if i == 13:
+                    expect(article.locator("[data-part=cmpTake]")).to_contain_text("여전히 초록 사과")
+                    expect(article.locator("[data-part=cmpScores]")).to_contain_text("81.21%")
+                else:
+                    expect(article.locator("[data-part=scan]")).to_be_visible()
             if n == 35:
                 expect(article.locator(f'[data-step="{i}"]')).to_be_visible()
             if n == 36:

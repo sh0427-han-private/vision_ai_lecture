@@ -120,16 +120,22 @@ layout: lecture
 lectureNumber: P34
 concept: pool
 title: "최대 풀링은 영역에서 가장 큰 값을 남깁니다"
+clicks: 13
 ---
 
-<LectureSlide number="P34" concept="pool" title="최대 풀링은 영역에서 가장 큰 값을 남깁니다" lead="왼쪽 위 2×2에서 가장 큰 값 6만 출력에 남깁니다. 다른 칸을 고르면 그 값을 만든 영역도 비교할 수 있습니다." foot="최대 풀링(Max Pooling)에서는 가중치를 곱하지 않습니다. 최댓값만으로는 2×2 안에서 원래 위치를 알 수 없습니다.">
+<CnnWalkBeat v-slot="{ scene }">
+<LectureSlide v-if="scene < 0" number="P34" concept="pool" title="최대 풀링은 영역에서 가장 큰 값을 남깁니다" lead="왼쪽 위 2×2에서 가장 큰 값 6만 출력에 남깁니다. 다른 칸을 고르면 그 값을 만든 영역도 비교할 수 있습니다." foot="최대 풀링(Max Pooling)에서는 가중치를 곱하지 않습니다. 최댓값만으로는 2×2 안에서 원래 위치를 알 수 없습니다.">
 <WindowLab mode="pool" />
 </LectureSlide>
+<CnnAppleWalk v-else :scene="scene" />
+</CnnWalkBeat>
 
 <!--
 운영안: 대표 2×2 창 하나에서 최댓값과 원래 위치를 비교합니다.
 
 출력 6을 눌러 해당 창을 확인합니다. 정보 요약의 대가로 영역 안의 정확한 위치나 작은 반응이 사라질 수 있습니다.
+
+다음 장면부터는 별도의 32×32 사과 사진과 고정 가중치 교육용 CNN입니다. 사람의 단서 → 두 번의 Conv·ReLU·Pool → Flatten·FC → Softmax 순서로 넘깁니다. 마지막에는 같은 모델에서 사과 가운데만 어둡게 바꿉니다. 세 결과는 과일 종류이며 출하 판정이 아닙니다. 다음 P35에서는 실제 학습된 224×224 모델로 별도의 사진을 확인합니다.
 
 참고
 - Stanford CS231n, Conv Layer 및 Pooling Layer: https://cs231n.github.io/convolutional-networks/

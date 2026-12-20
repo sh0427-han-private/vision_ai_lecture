@@ -22,7 +22,7 @@ test('default layer slides explain the shape tradeoff before demanding optional 
 })
 test('retain all original chapter IDs and the existing compare and advance counts', () => {
   assert.deepEqual(chapters.map(([, id]) => id), Array.from({length: 18}, (_, i) => `P${i + 19}`))
-  const counts={23:1,26:1,27:1,30:2,32:1,33:1,35:4,36:0}
+  const counts={23:1,26:1,27:1,30:2,32:1,33:1,34:13,35:4,36:0}
   for (const [, id, body] of chapters)
     assert.equal(Number(body.match(/^clicks: (\d+)/m)?.[1] ?? 0), counts[Number(id.slice(1))] ?? 0)
   assert.match(get(35), /<CnnTrace \/>/)

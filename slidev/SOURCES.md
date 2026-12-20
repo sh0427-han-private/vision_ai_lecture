@@ -79,3 +79,9 @@
 - 기존 투명 PNG `docs/assets/generated/apple_studio_preview.png`를 공통 사과로 재사용. 새 `slidev/components/AppleSurface.vue`는 SVG에서 픽셀 공간 좌표 (184,108,84,84)를 점선 박스와 확대 화면에 공통 적용합니다. 껍질이 벗겨진 찍힘과 빛 반사는 SVG 국소 합성으로 그렸습니다. 두 예 모두 실제 촬영·학습·검사 결과가 아닙니다.
 - P13 개념 참고: Stanford CS231n, Image Classification, 조명 변화와 클래스 내 변화: https://cs231n.github.io/classification/#image-classification
 - P47 개념 참고: Geirhos 외, Shortcut Learning in Deep Neural Networks: https://arxiv.org/abs/2004.07780 . 학습/새 사진의 사과와 손상 레이어는 그대로 두고 배경만 바꾸며, 가상의 '파랑=정상 / 초록=불량' 규칙으로 설명합니다.
+
+### P34 · 사과 CNN 3D 실습
+
+- [Amanda Mills / CDC, Public Health Image Library #13652](https://wwwn.cdc.gov/phil/Details.aspx?pid=13652): CDC에서 무료로 배포하는 공개 도메인 사진. 정사각형 자르기 및 32×32 축소.
+- v15 단독본에서 두 PNG와 수치 자료의 바이트를 보존했습니다. 학습한 모델이 아니라 직접 정한 가중치의 교육용 계산입니다.
+- 개념 참고: [Stanford CS231n](https://cs231n.github.io/convolutional-networks/), [CNN Explainer](https://poloclub.github.io/cnn-explainer/), [3D CNN Visualization](https://adamharley.com/nn_vis/cnn/3d.html). 시각화 코드는 자체 제작입니다.
